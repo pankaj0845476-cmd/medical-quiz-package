@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Quiz Package</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #222;
+}
+header {
+  background: #123b67;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.subject {
+  display: block;
+  background: white;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #123b67;
+  font-weight: bold;
+  box-shadow: 0 2px 7px #ddd;
+}
+#loginBox {
+  max-width: 400px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px #ddd;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  background: #123b67;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-size: 16px;
+}
+#subjectsBox, #logoutBtn {
+  display: none;
+}
+#message {
+  color: #b00020;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#userInfo {
+  text-align: center;
+  color: #123b67;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Medical Quiz Package</h2>
+<p>Practice • Learn • Improve</p>
+</header>
+
+<div id="loginBox">
+<h3>Login to Continue</h3>
+
+<input type="email" id="email"
+placeholder="Enter Email" autocomplete="username">
+
+<input type="password" id="password"
+placeholder="Enter Password" autocomplete="current-password">
+
+<button id="loginBtn">Login</button>
+
+<p id="message"></p>
+</div>
+
+<div class="container" id="subjectsBox">
+<h3 id="userInfo"></h3>
+<h3>Select Your Subject</h3>
+
+<a class="subject" href="Hematology110.html">Hematology</a>
+<a class="subject" href="ClinicalBiochemistry.html">Clinical Biochemistry</a>
+<a class="subject" href="Humananatomy.html">Human Anatomy & Physiology</a>
+<a class="subject" href="Immunology.html">Immunology</a>
+<a class="subject" href="Microbiol.html">Microbiology</a>
+<a class="subject" href="Pathology.html">Pathology</a>
+
+<button id="logoutBtn">Logout</button>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+query,
+where,
+getDocs
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDDkdtQlJhe-3di8Rov8yrhI_nG1enDM0Q",
+  authDomain: "hematology-quiz.firebaseapp.com",
+  projectId: "hematology-quiz",
+  storageBucket: "hematology-quiz.firebasestorage.app",
+  messagingSenderId: "721196958087",
+  appId: "1:721196958087:web:85a1c67390606397fd5322",
+  measurementId: "G-CX6DTJG7Y3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginBox = document.getElementById("loginBox");
+const subjectsBox = document.getElementById("subjectsBox");
+const message = document.getElementById("message");
+const userInfo = document.getElementById("userInfo");
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+async function checkUser(user) {
+
+  loginBox.style.display = "none";
+  subjectsBox.style.display = "none";
+  logoutBtn.style.display = "none";
+
+  try {
+
+    const q = query(
+      collection(db, "users"),
+      where("email", "==", user.email)
+    );
+
+    const result = await getDocs(q);
+
+    if (result.empty) {
+      await signOut(auth);
+      message.textContent = "User record not found.";
+      loginBox.style.display = "block";
+      return;
+    }
+
+    const userData = result.docs[0].data();
+
+    if (userData.active !== true) {
+      await signOut(auth);
+      message.textContent = "Your account is inactive.";
+      loginBox.style.display = "block";
+      return;
+    }
+
+    if (userData.role !== "admin" &&
+        userData.role !== "user") {
+      await signOut(auth);
+      message.textContent = "Invalid user role.";
+      loginBox.style.display = "block";
+      return;
+    }
+
+    userInfo.textContent =
+      userData.role.toUpperCase() + " LOGIN: " + user.email;
+
+    subjectsBox.style.display = "block";
+    logoutBtn.style.display = "block";
+
+  } catch (error) {
+
+    message.textContent = "Database Error: " + error.message;
+    await signOut(auth);
+    loginBox.style.display = "block";
+
+  }
+}
+
+loginBtn.addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.textContent = "";
+
+  if (!email || !password) {
+    message.textContent = "Enter email and password.";
+    return;
+  }
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Please wait...";
+
+  try {
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+  } catch (error) {
+
+    message.textContent = "Login Error: " + error.message;
+
+  } finally {
+
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Login";
+
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+
+  if (user) {
+    await checkUser(user);
+  } else {
+    loginBox.style.display = "block";
+    subjectsBox.style.display = "none";
+    logoutBtn.style.display = "none";
+  }
+
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+</script>
+
+</body>
+</html>

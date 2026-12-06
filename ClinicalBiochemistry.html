@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Biochemistry - 110 MCQ Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:linear-gradient(135deg,#0b1020,#121826 50%,#1e293b);
+color:#fff;min-height:100vh;padding-bottom:60px
+}
+.container{width:min(1100px,94%);margin:auto}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(11,16,32,.92);backdrop-filter:blur(16px);
+border-bottom:1px solid rgba(0,212,255,.25);padding:18px 0
+}
+.brand{text-align:center}
+.brand h1{font-size:clamp(22px,5vw,36px);color:#00d4ff;text-shadow:0 0 18px rgba(0,212,255,.45)}
+.brand p{margin-top:6px;color:#b8c4d8}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:9px 15px;border-radius:30px;font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button,input{
+font:inherit;border:none;outline:none
+}
+input{
+flex:1;min-width:180px;background:rgba(255,255,255,.08);
+border:1px solid rgba(0,212,255,.25);color:#fff;padding:13px 16px;border-radius:12px
+}
+input::placeholder{color:#9aa7bb}
+button{
+background:linear-gradient(135deg,#00d4ff,#087ea4);color:#03131b;
+font-weight:bold;padding:11px 15px;border-radius:10px;cursor:pointer;
+transition:.25s;box-shadow:0 5px 18px rgba(0,212,255,.15)
+}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,212,255,.3)}
+.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.progress{height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.progress-bar{height:100%;width:0;background:#00d4ff;transition:.3s}
+.question-card{
+background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+border-radius:20px;padding:22px;margin:18px 0;
+box-shadow:0 10px 35px rgba(0,0,0,.22);transition:.3s
+}
+.question-card:hover{border-color:rgba(0,212,255,.45);transform:translateY(-2px)}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.badge{
+background:linear-gradient(135deg,#00d4ff,#1261d6);color:#04111c;
+padding:7px 11px;border-radius:10px;font-weight:bold;font-size:13px
+}
+.qtext{font-size:17px;line-height:1.55;font-weight:600}
+.hi{color:#b9c9dc;font-weight:normal;font-size:14px;display:block;margin-top:5px}
+.options{display:grid;gap:10px;margin-top:17px}
+.option{
+width:100%;text-align:left;background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.14);color:#fff;
+padding:13px 15px;border-radius:12px;cursor:pointer;
+transition:.2s;line-height:1.45
+}
+.option:hover{background:rgba(0,212,255,.1);border-color:#00d4ff}
+.option.correct{background:rgba(0,255,136,.15);border-color:#00ff88;color:#eafff5}
+.option.wrong{background:rgba(255,77,109,.15);border-color:#ff4d6d;color:#ffecef}
+.answer{
+display:none;margin-top:15px;padding:12px 15px;border-radius:10px;
+background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.3);color:#8fffc4
+}
+.answer.show{display:block}
+.hidden{display:none!important}
+footer{text-align:center;margin:40px 0;color:#8996aa}
+#topBtn{position:fixed;right:20px;bottom:20px;display:none;border-radius:50%;width:48px;height:48px;padding:0}
+@media(max-width:600px){
+header{position:relative}
+.question-card{padding:17px}
+.qtext{font-size:15px}
+.controls{flex-direction:column}
+input,button{width:100%}
+}
+</style>
+</head>
+<body><header>
+<div class="container">
+<div class="brand">
+<h1>Clinical Biochemistry Quiz</h1>
+<p>क्लिनिकल बायोकैमिस्ट्री • 110 Exam-Oriented MCQs</p>
+</div>
+<div class="stats">
+<div class="stat">Total: <b id="total">110</b></div>
+<div class="stat">Answered: <b id="answered">0</b></div>
+<div class="stat">Remaining: <b id="remaining">110</b></div>
+<div class="stat">Score: <b id="score">0</b></div>
+</div>
+</div>
+</header><main class="container">
+<div class="controls">
+<input id="search" type="text" placeholder="Search questions / प्रश्न खोजें..." oninput="searchQuestions()">
+<button onclick="redoQuiz()">↻ Redo</button>
+<button onclick="showAll()">✓ Show All Answers</button>
+<button class="secondary" onclick="hideAll()">Hide All Answers</button>
+<button class="secondary" onclick="toggleDark()">Dark Mode</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back To Top</button>
+</div><div class="progress"><div class="progress-bar" id="progress"></div></div>
+<div id="quiz"></div><section class="question-card">
+<h2 style="color:#00d4ff;margin-bottom:15px">FULL ANSWER KEY</h2>
+<div id="answerKey" style="line-height:2;color:#d7e2f1"></div>
+<button onclick="copyAnswerKey()" style="margin-top:15px">COPY ANSWER KEY</button>
+</section>
+</main><footer>Clinical Biochemistry • Interactive Educational Practice Quiz</footer>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button><script>
+const questions=[
+["Which organ is the primary site of urea synthesis?","यूरिया संश्लेषण का मुख्य स्थान कौन-सा अंग है?","A. Kidney / वृक्क","B. Liver / यकृत","C. Heart / हृदय","D. Spleen / प्लीहा","B"],
+["The normal fasting plasma glucose range in adults is approximately:","वयस्कों में सामान्य उपवास प्लाज्मा ग्लूकोज़ की सीमा लगभग क्या है?","A. 20–40 mg/dL","B. 40–60 mg/dL","C. 70–99 mg/dL","D. 140–180 mg/dL","C"],
+["Which enzyme converts glucose-6-phosphate to glucose in the liver?","यकृत में ग्लूकोज़-6-फॉस्फेट को ग्लूकोज़ में कौन-सा एंजाइम बदलता है?","A. Hexokinase","B. Glucose-6-phosphatase","C. Aldolase","D. Pyruvate kinase","B"],
+["The major extracellular buffer system is:","मुख्य बाह्यकोशिकीय बफर प्रणाली कौन-सी है?","A. Phosphate buffer","B. Protein buffer","C. Bicarbonate buffer","D. Ammonia buffer","C"],
+["Which lipoprotein is commonly called the good cholesterol carrier?","किस लिपोप्रोटीन को सामान्यतः अच्छा कोलेस्ट्रॉल कहा जाता है?","A. HDL","B. LDL","C. VLDL","D. Chylomicron","A"],
+["The end product of purine metabolism in humans is:","मनुष्य में प्यूरीन चयापचय का अंतिम उत्पाद क्या है?","A. Urea","B. Uric acid","C. Creatinine","D. Ammonia","B"],
+["Which enzyme is most specific for hepatocellular injury?","हेपेटोसेल्युलर चोट के लिए कौन-सा एंजाइम अधिक विशिष्ट है?","A. ALT","B. ALP","C. Amylase","D. CK-MB","A"],
+["Which analyte is most commonly used to assess glomerular filtration?","ग्लोमेरुलर फिल्ट्रेशन के आकलन के लिए कौन-सा विश्लेषक सबसे अधिक उपयोग होता है?","A. Bilirubin","B. Creatinine","C. Amylase","D. Albumin","B"],
+["The hormone that lowers blood glucose is:","रक्त ग्लूकोज़ को कम करने वाला हार्मोन कौन-सा है?","A. Glucagon","B. Cortisol","C. Insulin","D. Adrenaline","C"],
+["Which plasma protein maintains most of the colloid osmotic pressure?","कौन-सा प्लाज्मा प्रोटीन अधिकांश कोलॉइड ऑस्मोटिक प्रेशर बनाए रखता है?","A. Albumin","B. Fibrinogen","C. Globulin","D. Transferrin","A"],
+
+["The major carbohydrate storage form in humans is:","मनुष्य में कार्बोहाइड्रेट का मुख्य भंडारण रूप क्या है?","A. Cellulose","B. Glycogen","C. Lactose","D. Fructose","B"],
+["Which enzyme is a marker of cholestatic liver disease?","कोलेस्टेटिक लिवर रोग का मार्कर कौन-सा एंजाइम है?","A. ALP","B. CK","C. LDH","D. Amylase","A"],
+["A raised HbA1c primarily indicates:","बढ़ा हुआ HbA1c मुख्यतः क्या दर्शाता है?","A. Acute hypoglycemia","B. Long-term glycemic status","C. Renal failure only","D. Acute anemia only","B"],
+["Which test is commonly used to assess pancreatic exocrine injury?","पैंक्रियाटिक एक्सोक्राइन चोट के आकलन के लिए कौन-सा टेस्ट सामान्यतः उपयोग होता है?","A. Lipase","B. Troponin","C. ALP","D. GGT","A"],
+["The principal plasma cation is:","प्लाज्मा का प्रमुख धनायन कौन-सा है?","A. Potassium","B. Sodium","C. Calcium","D. Magnesium","B"],
+["The principal intracellular cation is:","कोशिका के अंदर का प्रमुख धनायन कौन-सा है?","A. Sodium","B. Potassium","C. Chloride","D. Bicarbonate","B"],
+["Which electrolyte is the major extracellular anion?","मुख्य बाह्यकोशिकीय ऋणायन कौन-सा है?","A. Chloride","B. Potassium","C. Calcium","D. Magnesium","A"],
+["Which hormone increases blood calcium concentration?","कौन-सा हार्मोन रक्त कैल्शियम बढ़ाता है?","A. Calcitonin","B. Parathyroid hormone","C. Insulin","D. Aldosterone","B"],
+["Vitamin D mainly promotes intestinal absorption of:","विटामिन D मुख्यतः आंत में किसके अवशोषण को बढ़ाता है?","A. Calcium and phosphate","B. Sodium only","C. Iron only","D. Glucose only","A"],
+["The biologically active form of vitamin D is:","विटामिन D का जैविक रूप से सक्रिय रूप कौन-सा है?","A. Cholecalciferol","B. Ergocalciferol","C. Calcitriol","D. Calcidiol","C"],
+
+["Which protein transports iron in plasma?","प्लाज्मा में आयरन का परिवहन कौन-सा प्रोटीन करता है?","A. Albumin","B. Transferrin","C. Ferritin","D. Ceruloplasmin","B"],
+["Ferritin primarily reflects:","फेरिटिन मुख्यतः किसे दर्शाता है?","A. Body iron stores","B. Plasma glucose","C. Liver enzymes","D. Calcium stores","A"],
+["Ceruloplasmin is primarily associated with transport of:","सेरुलोप्लास्मिन मुख्यतः किसके परिवहन से संबंधित है?","A. Iron","B. Copper","C. Sodium","D. Zinc","B"],
+["The main plasma protein synthesized by the liver is:","यकृत द्वारा संश्लेषित मुख्य प्लाज्मा प्रोटीन कौन-सा है?","A. Albumin","B. Immunoglobulin G","C. Hemoglobin","D. Myoglobin","A"],
+["Which bilirubin is water-soluble?","कौन-सा बिलीरुबिन जल में घुलनशील होता है?","A. Unconjugated bilirubin","B. Conjugated bilirubin","C. Free bilirubin only","D. Albumin-bound bilirubin","B"],
+["Unconjugated bilirubin is transported in blood mainly bound to:","अनकंजुगेटेड बिलीरुबिन रक्त में मुख्यतः किससे बंधा रहता है?","A. Albumin","B. Hemoglobin","C. Transferrin","D. Fibrinogen","A"],
+["The yellow pigment formed from heme breakdown is:","हीम के टूटने से बनने वाला पीला पिगमेंट कौन-सा है?","A. Bilirubin","B. Creatinine","C. Urea","D. Lactate","A"],
+["Which enzyme is particularly useful in detecting biliary obstruction?","बिलियरी ऑब्स्ट्रक्शन की पहचान में कौन-सा एंजाइम विशेष रूप से उपयोगी है?","A. GGT","B. CK","C. AST","D. LDH","A"],
+["The normal major source of plasma ammonia is:","प्लाज्मा अमोनिया का सामान्य प्रमुख स्रोत क्या है?","A. Amino acid metabolism","B. Fat oxidation only","C. DNA replication","D. Calcium metabolism","A"],
+["Ammonia is detoxified in the liver mainly by formation of:","यकृत में अमोनिया मुख्यतः किसके निर्माण द्वारा विषहरित होता है?","A. Urea","B. Glucose","C. Cholesterol","D. Bilirubin","A"],
+
+["Which enzyme catalyzes the first step of glycolysis?","ग्लाइकोलाइसिस के पहले चरण को कौन-सा एंजाइम उत्प्रेरित करता है?","A. Hexokinase","B. Aldolase","C. Enolase","D. Lactate dehydrogenase","A"],
+["The end product of anaerobic glycolysis is:","एनेरोबिक ग्लाइकोलाइसिस का अंतिम उत्पाद क्या है?","A. Pyruvate","B. Lactate","C. Acetyl-CoA","D. Citrate","B"],
+["The rate-limiting enzyme of glycolysis is:","ग्लाइकोलाइसिस का दर-सीमित एंजाइम कौन-सा है?","A. Hexokinase","B. Phosphofructokinase-1","C. Enolase","D. Pyruvate carboxylase","B"],
+["The citric acid cycle occurs mainly in the:","साइट्रिक एसिड चक्र मुख्यतः कहाँ होता है?","A. Nucleus","B. Mitochondria","C. Lysosome","D. Golgi apparatus","B"],
+["The immediate product formed from pyruvate before entering TCA cycle is:","TCA चक्र में प्रवेश से पहले पाइरूवेट से बनने वाला उत्पाद क्या है?","A. Acetyl-CoA","B. Lactose","C. Oxaloacetate only","D. Urea","A"],
+["Gluconeogenesis is the synthesis of glucose from:","ग्लूकोनियोजेनेसिस में ग्लूकोज़ किससे बनता है?","A. Non-carbohydrate precursors","B. Cholesterol only","C. Bilirubin","D. Oxygen","A"],
+["Glycogenesis refers to:","ग्लाइकोजेनेसिस का अर्थ है:","A. Glycogen breakdown","B. Glycogen synthesis","C. Glucose oxidation","D. Fat breakdown","B"],
+["Glycogenolysis refers to:","ग्लाइकोजेनोलिसिस का अर्थ है:","A. Glycogen synthesis","B. Glycogen breakdown","C. Protein synthesis","D. Ketone synthesis","B"],
+["The Cori cycle primarily involves transport of:","कोरी चक्र मुख्यतः किसके परिवहन से संबंधित है?","A. Lactate between muscle and liver","B. Bilirubin between kidney and liver","C. Calcium between bone and blood","D. Urea between brain and muscle","A"],
+["The pentose phosphate pathway generates:","पेंटोज़ फॉस्फेट मार्ग से क्या बनता है?","A. NADPH","B. Urea","C. Creatinine","D. Bilirubin","A"],
+
+["The major energy-producing lipid is:","ऊर्जा उत्पन्न करने वाला प्रमुख लिपिड कौन-सा है?","A. Triglyceride","B. Cholesterol","C. Phospholipid","D. Bile pigment","A"],
+["The major site of fatty acid beta-oxidation is:","फैटी एसिड बीटा-ऑक्सीकरण का मुख्य स्थान कौन-सा है?","A. Mitochondria","B. Nucleus","C. Ribosome","D. Golgi body","A"],
+["Ketone bodies are produced mainly in the:","कीटोन बॉडीज़ मुख्यतः कहाँ बनती हैं?","A. Liver","B. Kidney","C. Brain","D. Spleen","A"],
+["Which of the following is a ketone body?","निम्न में से कौन-सा कीटोन बॉडी है?","A. Acetoacetate","B. Cholesterol","C. Glycerol","D. Palmitate","A"],
+["The enzyme that hydrolyzes triglycerides in chylomicrons is:","काइलोमाइक्रॉन के ट्राइग्लिसराइड को हाइड्रोलाइज करने वाला एंजाइम कौन-सा है?","A. Lipoprotein lipase","B. Hexokinase","C. Amylase","D. Pepsin","A"],
+["LDL primarily transports:","LDL मुख्यतः किसका परिवहन करता है?","A. Cholesterol to tissues","B. Oxygen to tissues","C. Urea to kidney","D. Calcium to bone","A"],
+["HDL is involved in:","HDL किस प्रक्रिया में शामिल है?","A. Reverse cholesterol transport","B. Glycolysis","C. Urea synthesis","D. Protein digestion","A"],
+["Chylomicrons primarily transport:","काइलोमाइक्रॉन मुख्यतः क्या परिवहन करते हैं?","A. Dietary triglycerides","B. Urea","C. Bilirubin","D. Creatinine","A"],
+["VLDL primarily transports:","VLDL मुख्यतः क्या परिवहन करता है?","A. Endogenous triglycerides","B. Oxygen","C. Iron","D. Calcium","A"],
+["The major sterol in human plasma is:","मानव प्लाज्मा का प्रमुख स्टेरॉल कौन-सा है?","A. Cholesterol","B. Glucose","C. Urea","D. Lactate","A"],
+
+["Which amino acid is strictly ketogenic?","कौन-सा अमीनो एसिड पूर्णतः कीटोजेनिक है?","A. Leucine","B. Alanine","C. Glycine","D. Serine","A"],
+["The urea cycle occurs mainly in the:","यूरिया चक्र मुख्यतः कहाँ होता है?","A. Liver","B. Brain","C. Muscle","D. Spleen","A"],
+["Phenylalanine is converted to:","फेनाइलएलानिन किसमें परिवर्तित होता है?","A. Tyrosine","B. Tryptophan","C. Glycine","D. Alanine","A"],
+["A deficiency of phenylalanine hydroxylase causes:","फेनाइलएलानिन हाइड्रॉक्सिलेज की कमी से क्या होता है?","A. Phenylketonuria","B. Alkaptonuria","C. Cystinuria","D. Galactosemia","A"],
+["Tyrosine is a precursor for:","टायरोसीन किसका अग्रदूत है?","A. Catecholamines","B. Urea only","C. Bile salts only","D. Lactate","A"],
+["The plasma protein electrophoresis fraction that migrates fastest is:","प्लाज्मा प्रोटीन इलेक्ट्रोफोरेसिस में सबसे तेज़ माइग्रेट करने वाला फ्रैक्शन कौन-सा है?","A. Albumin","B. Gamma globulin","C. Fibrinogen","D. Beta globulin","A"],
+["Immunoglobulins are mainly found in which electrophoretic fraction?","इम्युनोग्लोबुलिन मुख्यतः किस इलेक्ट्रोफोरेटिक फ्रैक्शन में पाए जाते हैं?","A. Gamma","B. Albumin","C. Alpha-1","D. Alpha-2","A"],
+["C-reactive protein is classified as a:","C-reactive protein किस प्रकार का प्रोटीन है?","A. Acute-phase protein","B. Structural protein","C. Enzyme","D. Hormone","A"],
+["The main plasma protein responsible for iron binding is:","आयरन बाइंडिंग के लिए मुख्य प्लाज्मा प्रोटीन कौन-सा है?","A. Transferrin","B. Albumin","C. Fibrinogen","D. Ceruloplasmin","A"],
+["A decrease in albumin commonly causes:","एल्बुमिन की कमी से सामान्यतः क्या होता है?","A. Edema","B. Hyperglycemia","C. Jaundice always","D. Polycythemia","A"],
+
+["Which marker is most specific for myocardial injury?","मायोकार्डियल चोट के लिए सबसे विशिष्ट मार्कर कौन-सा है?","A. Cardiac troponin","B. Amylase","C. ALP","D. Bilirubin","A"],
+["CK-MB is associated particularly with:","CK-MB विशेष रूप से किससे संबंधित है?","A. Cardiac muscle injury","B. Liver failure","C. Renal failure","D. Pancreatitis","A"],
+["LDH-1 is traditionally associated with:","LDH-1 परंपरागत रूप से किससे संबंधित है?","A. Heart tissue","B. Liver only","C. Pancreas only","D. Bone only","A"],
+["BNP is useful in evaluation of:","BNP का उपयोग किसके मूल्यांकन में होता है?","A. Heart failure","B. Diabetes only","C. Hepatitis","D. Pancreatitis","A"],
+["Which enzyme is elevated in acute pancreatitis?","एक्यूट पैंक्रियाटाइटिस में कौन-सा एंजाइम बढ़ता है?","A. Lipase","B. ALP only","C. CK-MB","D. GGT only","A"],
+["A high AST/ALT ratio may be seen in:","उच्च AST/ALT अनुपात किस स्थिति में देखा जा सकता है?","A. Alcohol-associated liver injury","B. Iron deficiency only","C. Hypothyroidism only","D. Diabetes insipidus","A"],
+["GGT is often useful for confirming the hepatic origin of elevated:","GGT बढ़े हुए किस एंजाइम के हेपेटिक स्रोत की पुष्टि में उपयोगी है?","A. ALP","B. CK","C. Amylase","D. Troponin","A"],
+["The best laboratory marker for long-term glycemic control is:","दीर्घकालिक ग्लाइसेमिक नियंत्रण का सबसे अच्छा प्रयोगशाला मार्कर कौन-सा है?","A. HbA1c","B. Random glucose only","C. Urine ketones only","D. Serum sodium","A"],
+["Fructosamine reflects average glucose over approximately:","फ्रक्टोसामाइन लगभग कितने समय की औसत ग्लूकोज़ स्थिति दर्शाता है?","A. 2–3 weeks","B. 6 months","C. 1 year","D. 1 day","A"],
+["A positive urine ketone test may occur in:","पॉज़िटिव यूरिन कीटोन टेस्ट किस स्थिति में हो सकता है?","A. Diabetic ketoacidosis","B. Hypercalcemia only","C. Hypothyroidism only","D. Cholestasis only","A"],
+
+["The principal extracellular fluid buffer is:","बाह्यकोशिकीय द्रव का प्रमुख बफर कौन-सा है?","A. Bicarbonate","B. Phosphate","C. Hemoglobin only","D. Ammonia","A"],
+["Normal arterial blood pH is approximately:","सामान्य धमनी रक्त का pH लगभग कितना होता है?","A. 6.8","B. 7.4","C. 8.2","D. 9.0","B"],
+["Respiratory acidosis is primarily caused by:","रेस्पिरेटरी एसिडोसिस मुख्यतः किस कारण होता है?","A. CO₂ retention","B. Bicarbonate loss","C. Excess insulin","D. Low calcium","A"],
+["Metabolic acidosis is characterized by a primary decrease in:","मेटाबोलिक एसिडोसिस में प्राथमिक रूप से किसमें कमी होती है?","A. Bicarbonate","B. Sodium","C. Chloride","D. Albumin","A"],
+["Respiratory alkalosis results from:","रेस्पिरेटरी अल्कलोसिस किससे होता है?","A. Hyperventilation","B. Hypoventilation","C. Renal failure only","D. Diarrhea only","A"],
+["Metabolic alkalosis may occur due to:","मेटाबोलिक अल्कलोसिस किस कारण हो सकता है?","A. Prolonged vomiting","B. Severe diarrhea","C. Lactic acidosis","D. Ketoacidosis","A"],
+["The Henderson-Hasselbalch equation relates pH to:","हेंडरसन-हैसलबाल्च समीकरण pH को किससे संबंधित करता है?","A. Bicarbonate and carbonic acid","B. Sodium and potassium","C. Calcium and phosphate only","D. Urea and creatinine","A"],
+["An increased anion gap commonly suggests accumulation of:","बढ़ा हुआ एनायन गैप सामान्यतः किसके संचय का संकेत देता है?","A. Unmeasured acids","B. Sodium","C. Albumin only","D. Chloride only","A"],
+["Severe lactic acidosis is associated with increased:","गंभीर लैक्टिक एसिडोसिस में क्या बढ़ता है?","A. Lactate","B. Albumin","C. Calcium","D. HDL","A"],
+["The major buffer inside red blood cells is:","लाल रक्त कोशिकाओं के अंदर प्रमुख बफर कौन-सा है?","A. Hemoglobin","B. Albumin","C. Bicarbonate only","D. Amylase","A"],
+
+["The major extracellular calcium fraction is:","बाह्यकोशिकीय कैल्शियम का प्रमुख रूप कौन-सा है?","A. Ionized calcium","B. Calcium bound to hemoglobin","C. Calcium in RBCs","D. Calcium in bilirubin","A"],
+["Hypocalcemia may cause:","हाइपोकैल्सीमिया से क्या हो सकता है?","A. Tetany","B. Jaundice","C. Hyperglycemia","D. Polyuria only","A"],
+["Hyperkalemia primarily affects:","हाइपरकलीमिया मुख्यतः किसे प्रभावित करता है?","A. Cardiac conduction","B. Bilirubin metabolism","C. Protein digestion","D. Iron absorption","A"],
+["The hormone that promotes sodium reabsorption in the kidney is:","किडनी में सोडियम पुनःअवशोषण बढ़ाने वाला हार्मोन कौन-सा है?","A. Aldosterone","B. Insulin","C. Calcitonin","D. Thyroxine","A"],
+["Aldosterone promotes renal excretion of:","एल्डोस्टेरोन गुर्दे से किसके उत्सर्जन को बढ़ाता है?","A. Potassium","B. Sodium","C. Glucose","D. Albumin","A"],
+["ADH primarily increases renal reabsorption of:","ADH मुख्यतः गुर्दे में किसके पुनःअवशोषण को बढ़ाता है?","A. Water","B. Calcium","C. Protein","D. Urea only","A"],
+["The major extracellular divalent cation is:","मुख्य बाह्यकोशिकीय द्विसंयोजक धनायन कौन-सा है?","A. Calcium","B. Sodium","C. Potassium","D. Chloride","A"],
+["Phosphate is important in:","फॉस्फेट किसमें महत्वपूर्ण है?","A. Bone mineralization","B. Bilirubin conjugation only","C. Hemoglobin destruction","D. Bile formation only","A"],
+["Magnesium is an important cofactor for many:","मैग्नीशियम कई किस प्रकार की प्रतिक्रियाओं के लिए महत्वपूर्ण सहकारक है?","A. Enzymatic reactions","B. Antibody reactions only","C. Bilirubin reactions only","D. Oxygen binding only","A"],
+["Hypernatremia usually indicates a relative excess of:","हाइपरनैट्रेमिया सामान्यतः किसकी सापेक्ष अधिकता दर्शाता है?","A. Sodium relative to water","B. Potassium relative to calcium","C. Glucose relative to protein","D. Albumin relative to sodium","A"],
+
+["Creatinine is formed mainly from metabolism of:","क्रिएटिनिन मुख्यतः किसके चयापचय से बनता है?","A. Creatine in muscle","B. Bilirubin","C. Cholesterol","D. Albumin","A"],
+["Blood urea nitrogen is commonly abbreviated as:","ब्लड यूरिया नाइट्रोजन का संक्षिप्त रूप क्या है?","A. BUN","B. BNP","C. BMR","D. BMC","A"],
+["An elevated serum creatinine generally suggests reduced:","सीरम क्रिएटिनिन बढ़ना सामान्यतः किसमें कमी का संकेत देता है?","A. GFR","B. Liver protein synthesis","C. Insulin secretion","D. Bile flow only","A"],
+["The best routine indicator of glomerular filtration is:","ग्लोमेरुलर फिल्ट्रेशन का सामान्य सर्वोत्तम संकेतक कौन-सा है?","A. eGFR","B. Serum bilirubin","C. Serum amylase","D. HDL","A"],
+["Proteinuria means presence of excess:","प्रोटीन्यूरिया का अर्थ मूत्र में किसकी अधिक मात्रा की उपस्थिति है?","A. Protein","B. Glucose only","C. Bilirubin only","D. Calcium only","A"],
+["Microalbuminuria is especially important in early detection of:","माइक्रोएल्बुमिन्यूरिया किस रोग की शुरुआती पहचान में महत्वपूर्ण है?","A. Diabetic kidney disease","B. Acute hepatitis","C. Pancreatitis","D. Hyperthyroidism","A"],
+["Uric acid is the final product of:","यूरिक एसिड किसके चयापचय का अंतिम उत्पाद है?","A. Purines","B. Pyrimidines","C. Proteins only","D. Fatty acids","A"],
+["Hyperuricemia is associated with:","हाइपरयूरिसीमिया किससे संबंधित है?","A. Gout","B. Rickets","C. Scurvy","D. Beriberi","A"],
+["Creatinine clearance is used to estimate:","क्रिएटिनिन क्लियरेंस का उपयोग किसका अनुमान लगाने में होता है?","A. GFR","B. Blood glucose","C. Liver mass","D. Hemoglobin","A"],
+["The kidney contributes to acid-base balance by excreting:","गुर्दा एसिड-बेस संतुलन में किसके उत्सर्जन द्वारा योगदान देता है?","A. Hydrogen ions","B. Oxygen","C. Hemoglobin","D. Albumin","A"],
+
+["TSH is secreted by the:","TSH किस ग्रंथि से स्रावित होता है?","A. Pituitary gland","B. Thyroid gland","C. Adrenal cortex","D. Pancreas","A"],
+["The main thyroid hormone secreted by the thyroid gland is:","थायरॉयड ग्रंथि द्वारा मुख्यतः कौन-सा हार्मोन स्रावित होता है?","A. T4","B. TSH","C. ACTH","D. Insulin","A"],
+["The biologically more active thyroid hormone is:","जैविक रूप से अधिक सक्रिय थायरॉयड हार्मोन कौन-सा है?","A. T3","B. T4","C. TSH","D. Thyroglobulin","A"],
+["Cortisol is produced by the:","कॉर्टिसोल किससे बनता है?","A. Adrenal cortex","B. Adrenal medulla","C. Thyroid","D. Pancreas","A"],
+["Aldosterone is produced mainly by the:","एल्डोस्टेरोन मुख्यतः कहाँ बनता है?","A. Adrenal zona glomerulosa","B. Adrenal medulla","C. Thyroid","D. Pituitary","A"],
+["Insulin is produced by pancreatic:","इंसुलिन अग्न्याशय की किन कोशिकाओं द्वारा बनाया जाता है?","A. Beta cells","B. Alpha cells","C. Delta cells","D. Acinar cells","A"],
+["Glucagon is produced by pancreatic:","ग्लूकागॉन अग्न्याशय की किन कोशिकाओं द्वारा बनाया जाता है?","A. Alpha cells","B. Beta cells","C. Delta cells","D. Acinar cells","A"],
+["Calcitonin is secreted by:","कैल्सिटोनिन किससे स्रावित होता है?","A. Thyroid C cells","B. Pancreatic beta cells","C. Parathyroid chief cells","D. Adrenal cortex","A"],
+["Parathyroid hormone primarily increases serum:","पैराथायरॉयड हार्मोन मुख्यतः सीरम में किसे बढ़ाता है?","A. Calcium","B. Sodium","C. Chloride","D. Glucose","A"],
+["The hormone responsible for milk production is:","दूध उत्पादन के लिए मुख्य हार्मोन कौन-सा है?","A. Prolactin","B. Oxytocin","C. TSH","D. ACTH","A"],
+
+["Which specimen is preferred for many routine chemistry tests?","कई नियमित बायोकेमिस्ट्री परीक्षणों के लिए कौन-सा नमूना सामान्यतः उपयोग होता है?","A. Serum","B. Sweat","C. Saliva only","D. Bone marrow","A"],
+["Hemolysis can falsely increase serum:","हीमोलाइसिस से सीरम में कौन-सा पदार्थ गलत रूप से बढ़ सकता है?","A. Potassium","B. Sodium","C. Chloride","D. Glucose always","A"],
+["Lipemic serum is characterized by increased:","लिपेमिक सीरम में किसकी मात्रा अधिक होती है?","A. Lipids","B. Bilirubin only","C. Urea only","D. Calcium only","A"],
+["Icteric serum is associated with increased:","इक्टेरिक सीरम किसकी अधिकता से संबंधित है?","A. Bilirubin","B. Creatinine","C. Sodium","D. Potassium","A"],
+["EDTA is generally unsuitable for many chemistry tests because it binds:","EDTA कई बायोकैमिस्ट्री परीक्षणों के लिए अनुपयुक्त है क्योंकि यह किसे बांधता है?","A. Calcium","B. Glucose","C. Urea","D. Bilirubin","A"],
+["Fluoride in blood collection tubes helps preserve glucose by inhibiting:","फ्लोराइड ग्लूकोज़ को संरक्षित करने के लिए किस प्रक्रिया को रोकता है?","A. Glycolysis","B. Gluconeogenesis","C. Lipolysis","D. Urea cycle","A"],
+["The reference interval usually includes approximately:","सामान्य रेफरेंस इंटरवल में लगभग कितने स्वस्थ व्यक्तियों के परिणाम आते हैं?","A. 95%","B. 50%","C. 10%","D. 100%","A"],
+["Internal quality control primarily monitors:","इंटरनल क्वालिटी कंट्रोल मुख्यतः किसकी निगरानी करता है?","A. Analytical performance","B. Patient identity only","C. Hospital billing","D. Drug dosage","A"],
+["Calibration of an analyzer establishes the relationship between:","एनालाइज़र का कैलिब्रेशन किसके बीच संबंध स्थापित करता है?","A. Measurement signal and analyte concentration","B. Patient age and weight","C. Blood group and disease","D. Sample color and diagnosis","A"],
+["A control chart is commonly used to monitor:","कंट्रोल चार्ट का उपयोग सामान्यतः किसकी निगरानी के लिए होता है?","A. Analytical quality over time","B. Patient diet","C. Hospital attendance","D. Drug prescription","A"],
+
+["Beer-Lambert law is fundamental to:","Beer-Lambert law किस तकनीक का मूल सिद्धांत है?","A. Spectrophotometry","B. Electrophoresis","C. Chromatography only","D. Centrifugation","A"],
+["Absorbance is inversely related to:","एब्जॉर्बेंस किसके व्युत्क्रमानुपाती होती है?","A. Transmittance","B. Concentration","C. Path length","D. Molar absorptivity","A"],
+["A wavelength of maximum absorbance is called:","अधिकतम अवशोषण वाली तरंगदैर्ध्य को क्या कहते हैं?","A. λmax","B. pHmax","C. Tmax","D. Cmax","A"],
+["Electrophoresis separates molecules primarily according to their:","इलेक्ट्रोफोरेसिस मुख्यतः अणुओं को किस आधार पर अलग करता है?","A. Charge and mobility","B. Color only","C. Temperature only","D. Taste","A"],
+["Chromatography separates substances based on differences in:","क्रोमैटोग्राफी पदार्थों को मुख्यतः किस अंतर के आधार पर अलग करती है?","A. Distribution between phases","B. Blood group","C. Cell size only","D. pH only","A"],
+["Ion-selective electrodes are commonly used to measure:","आयन-सेलेक्टिव इलेक्ट्रोड का उपयोग सामान्यतः किसे मापने के लिए होता है?","A. Electrolytes","B. Proteins only","C. Enzymes only","D. Lipids only","A"],
+["Potentiometry measures:","पोटेंशियोमेट्री क्या मापती है?","A. Electrical potential difference","B. Light absorption only","C. Mass only","D. Temperature only","A"],
+["Osmometry is used to measure:","ऑस्मोमेट्री का उपयोग किसे मापने के लिए होता है?","A. Osmolality","B. Enzyme activity","C. Hemoglobin concentration only","D. Bilirubin only","A"],
+["A spectrophotometer measures the intensity of:","स्पेक्ट्रोफोटोमीटर किसकी तीव्रता मापता है?","A. Light","B. Sound","C. Heat only","D. Pressure","A"],
+["The main purpose of a blank in spectrophotometry is to correct for:","स्पेक्ट्रोफोटोमेट्री में ब्लैंक का मुख्य उद्देश्य किसका सुधार करना है?","A. Background absorbance","B. Patient age","C. Blood pressure","D. Sample volume only","A"]
+];
+
+const quiz=document.getElementById("quiz");
+let score=0,answered=0;
+
+function render(){
+quiz.innerHTML="";
+questions.forEach((q,i)=>{
+const card=document.createElement("div");
+card.className="question-card";
+card.dataset.search=(q[0]+" "+q[1]+" "+q.slice(2,6).join(" ")).toLowerCase();
+card.innerHTML=`
+<div class="qhead"><span class="badge">Question ${i+1}</span></div>
+<div class="qtext">${q[0]}<span class="hi">${q[1]}</span></div>
+<div class="options">
+${q.slice(2,6).map((o,j)=>`<button class="option" data-index="${j}" onclick="checkAnswer(${i},${j},this)">${o}</button>`).join("")}
+</div>
+<div class="answer" id="ans-${i}">Answer: ${q[6]}. ${q[2+["A","B","C","D"].indexOf(q[6])]}</div>`;
+quiz.appendChild(card);
+});
+updateKey();
+updateStats();
+}
+
+function checkAnswer(qi,oi,btn){
+const card=btn.closest(".question-card");
+if(card.dataset.done==="1")return;
+const correct=["A","B","C","D"].indexOf(questions[qi][6]);
+const buttons=card.querySelectorAll(".option");
+buttons.forEach(b=>b.disabled=true);
+if(oi===correct){btn.classList.add("correct");score++}
+else{
+btn.classList.add("wrong");
+buttons[correct].classList.add("correct");
+}
+document.getElementById("ans-"+qi).classList.add("show");
+card.dataset.done="1";
+answered++;
+updateStats();
+}
+
+function updateStats(){
+document.getElementById("score").textContent=score;
+document.getElementById("answered").textContent=answered;
+document.getElementById("remaining").textContent=questions.length-answered;
+document.getElementById("progress").style.width=(answered/questions.length*100)+"%";
+}
+
+function updateKey(){
+document.getElementById("answerKey").innerHTML=questions.map((q,i)=>`<span style="display:inline-block;width:100px">Q${i+1} → <b>${q[6]}</b></span>`).join("");
+}
+
+function searchQuestions(){
+const term=document.getElementById("search").value.toLowerCase().trim();
+document.querySelectorAll(".question-card").forEach((card,i)=>{
+if(i<questions.length)card.classList.toggle("hidden",term && !card.dataset.search.includes(term));
+});
+}
+
+function showAll(){
+document.querySelectorAll(".answer").forEach(a=>a.classList.add("show"));
+}
+function hideAll(){
+document.querySelectorAll(".answer").forEach(a=>a.classList.remove("show"));
+}
+function redoQuiz(){
+score=0;answered=0;render();window.scrollTo({top:0,behavior:"smooth"});
+}
+function copyAnswerKey(){
+const text=questions.map((q,i)=>`Q${i+1} → ${q[6]}`).join("\n");
+navigator.clipboard.writeText(text).then(()=>alert("Answer key copied successfully."));
+}
+function toggleDark(){
+document.body.classList.toggle("light");
+if(document.body.classList.contains("light")){
+document.body.style.background="linear-gradient(135deg,#e8f1fa,#dbeafe)";
+document.body.style.color="#102033";
+}else{
+document.body.style.background="linear-gradient(135deg,#0b1020,#121826 50%,#1e293b)";
+document.body.style.color="#fff";
+}
+}
+window.addEventListener("scroll",()=>{
+document.getElementById("topBtn").style.display=window.scrollY>300?"block":"none";
+});
+render();
+</script></body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathology MCQ Quiz - 110 Questions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:linear-gradient(135deg,#0b1020,#121826 55%,#1e293b);
+color:#fff;min-height:100vh;padding-bottom:60px
+}
+body.light{background:#eef3f8;color:#111827}
+.container{max-width:1200px;margin:auto;padding:20px}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(11,16,32,.88);backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(0,212,255,.25);padding:18px 20px
+}
+.header-inner{max-width:1200px;margin:auto}
+h1{font-size:28px;color:#00d4ff;text-shadow:0 0 18px rgba(0,212,255,.4)}
+.subtitle{margin-top:5px;color:#b8c7d9;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.stat{
+background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+padding:8px 14px;border-radius:20px;font-size:13px
+}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+input{
+flex:1;min-width:200px;padding:12px 15px;border-radius:10px;
+border:1px solid rgba(0,212,255,.35);outline:none;
+background:rgba(255,255,255,.07);color:#fff
+}
+button{
+border:0;border-radius:9px;padding:11px 15px;background:#00d4ff;
+color:#06121a;font-weight:bold;cursor:pointer;transition:.2s
+}
+button:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(0,212,255,.35)}
+button.secondary{background:#334155;color:#fff}
+button.success{background:#00ff88;color:#06121a}
+button.danger{background:#ff4d6d;color:#fff}
+#progress{
+height:6px;background:rgba(255,255,255,.1);margin-top:15px;border-radius:10px;overflow:hidden
+}
+#progressBar{height:100%;width:0;background:#00d4ff;transition:.3s}
+.question-card{
+margin:22px 0;padding:22px;border-radius:18px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 10px 35px rgba(0,0,0,.25);
+transition:.25s;animation:fade .4s ease
+}
+.question-card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.5)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q-badge{
+display:inline-block;background:linear-gradient(135deg,#00d4ff,#7c3aed);
+padding:7px 13px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:14px
+}
+.question{font-size:18px;font-weight:bold;line-height:1.55;margin-bottom:7px}
+.hindi{color:#b9c8d8;font-size:15px;line-height:1.5;margin-bottom:16px}
+.option{
+display:block;width:100%;text-align:left;margin:9px 0;padding:13px 15px;
+border-radius:10px;border:1px solid rgba(255,255,255,.13);
+background:rgba(255,255,255,.055);color:#fff;font-size:15px;
+cursor:pointer;transition:.2s
+}
+.option:hover{background:rgba(0,212,255,.13);border-color:#00d4ff}
+.option.correct{background:rgba(0,255,136,.2)!important;border-color:#00ff88!important;color:#fff}
+.option.wrong{background:rgba(255,77,109,.22)!important;border-color:#ff4d6d!important}
+.answer{
+margin-top:14px;padding:11px 14px;border-radius:9px;
+background:rgba(0,255,136,.08);border-left:4px solid #00ff88;
+display:none;color:#fff
+}
+.answer.show{display:block}
+.answer-hindi{color:#b8c7d9;font-size:13px;margin-top:4px}
+#topBtn{position:fixed;right:18px;bottom:18px;border-radius:50%;width:48px;height:48px;padding:0;z-index:20}
+.answer-key{
+margin-top:35px;padding:25px;border-radius:18px;background:rgba(255,255,255,.08);
+border:1px solid rgba(0,212,255,.25)
+}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:18px}
+.key-item{padding:9px;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px}
+.empty{text-align:center;padding:35px;color:#9caec2}
+@media(max-width:600px){
+header{position:relative}
+.container{padding:12px}
+h1{font-size:22px}
+.question-card{padding:17px}
+.question{font-size:16px}
+.controls button{flex:1}
+input{min-width:100%}
+}
+</style>
+</head>
+<body><header>
+<div class="header-inner">
+<h1>PATHOLOGY MCQ QUIZ</h1>
+<div class="subtitle">पैथोलॉजी बहुविकल्पीय प्रश्न अभ्यास | Pathology Multiple Choice Questions</div><div class="stats">
+<div class="stat">Topic: Pathology</div>
+<div class="stat">Total Questions: <span id="total">110</span></div>
+<div class="stat">Attempted: <span id="attempted">0</span></div>
+<div class="stat">Score: <span id="score">0</span></div>
+</div><div class="controls">
+<input id="search" type="search" placeholder="Search questions... / प्रश्न खोजें...">
+<button onclick="redoQuiz()">✓ Redo</button>
+<button onclick="showAll()">✓ Show All Answers</button>
+<button class="secondary" onclick="hideAll()">✓ Hide All Answers</button>
+<button class="secondary" onclick="toggleMode()">✓ Dark Mode</button>
+<button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Answer Key</button>
+</div><div id="progress"><div id="progressBar"></div></div>
+</div>
+</header><main class="container">
+<div id="quiz"></div><section class="answer-key">
+<h2>FULL ANSWER KEY</h2>
+<div class="controls">
+<button class="success" onclick="copyKey()">COPY ANSWER KEY</button>
+</div>
+<div id="answerKey" class="answer-grid"></div>
+</section>
+</main><button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const questions=[
+{q:"Which branch of pathology deals primarily with disease mechanisms and structural changes in tissues?",h:"पैथोलॉजी की कौन-सी शाखा मुख्य रूप से रोग की क्रियाविधि और ऊतकों में संरचनात्मक परिवर्तनों का अध्ययन करती है?",o:["Clinical pathology / क्लिनिकल पैथोलॉजी","General pathology / जनरल पैथोलॉजी","Forensic pathology / फॉरेंसिक पैथोलॉजी","Molecular genetics / आणविक आनुवंशिकी"],a:1},
+{q:"Which cellular change is commonly associated with reversible injury?",h:"कौन-सा कोशिकीय परिवर्तन सामान्यतः प्रतिवर्ती चोट से संबंधित है?",o:["Cell swelling / कोशिका में सूजन","Nuclear fragmentation / नाभिक विखंडन","Membrane rupture / झिल्ली टूटना","Complete nuclear dissolution / नाभिक का पूर्ण विघटन"],a:0},
+{q:"The most common cause of cellular injury is:",h:"कोशिकीय क्षति का सबसे सामान्य कारण क्या है?",o:["Radiation / विकिरण","Hypoxia / हाइपोक्सिया","Genetic mutation / आनुवंशिक उत्परिवर्तन","Autoimmunity / स्वप्रतिरक्षा"],a:1},
+{q:"Failure of the Na+/K+ ATPase pump during cell injury causes:",h:"कोशिकीय क्षति के दौरान Na+/K+ ATPase पंप की विफलता से क्या होता है?",o:["Cell shrinkage / कोशिका सिकुड़ना","Cell swelling / कोशिका में सूजन","Increased DNA synthesis / DNA संश्लेषण बढ़ना","Increased protein secretion / प्रोटीन स्राव बढ़ना"],a:1},
+{q:"Which organelle is most directly affected by ATP depletion during cellular injury?",h:"कोशिकीय क्षति में ATP की कमी से कौन-सा कोशिकांग सबसे सीधे प्रभावित होता है?",o:["Mitochondria / माइटोकॉन्ड्रिया","Lysosome / लाइसोसोम","Golgi apparatus / गोल्जी तंत्र","Centrosome / सेंट्रोसोम"],a:0},
+{q:"Coagulative necrosis is classically associated with infarction of:",h:"कोएगुलेटिव नेक्रोसिस सामान्यतः किस अंग के इन्फार्क्शन से संबंधित है?",o:["Brain / मस्तिष्क","Heart / हृदय","Liver only / केवल यकृत","Pancreas only / केवल अग्न्याशय"],a:1},
+{q:"Liquefactive necrosis is characteristic of infarction in the:",h:"लिक्विफैक्टिव नेक्रोसिस किस अंग के इन्फार्क्शन में विशिष्ट है?",o:["Brain / मस्तिष्क","Kidney / गुर्दा","Spleen / प्लीहा","Heart / हृदय"],a:0},
+{q:"Caseous necrosis is strongly associated with:",h:"केसीयस नेक्रोसिस किस रोग से विशेष रूप से संबंधित है?",o:["Tuberculosis / क्षय रोग","Hypertension / उच्च रक्तचाप","Osteoarthritis / ऑस्टियोआर्थराइटिस","Diabetes mellitus / मधुमेह"],a:0},
+{q:"Fat necrosis is commonly seen in acute pancreatitis because of:",h:"तीव्र अग्न्याशयशोथ में फैट नेक्रोसिस किस कारण से होता है?",o:["Lipase release / लाइपेज का स्राव","Insulin excess / इंसुलिन की अधिकता","Bile obstruction alone / केवल पित्त अवरोध","Low calcium intake / कम कैल्शियम सेवन"],a:0},
+{q:"Apoptosis is best described as:",h:"एपोप्टोसिस का सर्वोत्तम वर्णन क्या है?",o:["Uncontrolled cell death / अनियंत्रित कोशिका मृत्यु","Programmed cell death / क्रमादेशित कोशिका मृत्यु","Acute inflammation / तीव्र सूजन","Cellular infection / कोशिकीय संक्रमण"],a:1},
+
+{q:"Which enzyme group is central to the execution phase of apoptosis?",h:"एपोप्टोसिस के execution phase में कौन-सा एंजाइम समूह मुख्य भूमिका निभाता है?",o:["Kinases / काइनेज","Caspases / कैस्पेस","Lipases / लाइपेज","Phosphatases / फॉस्फेटेज"],a:1},
+{q:"Which finding favors apoptosis rather than necrosis?",h:"कौन-सा निष्कर्ष नेक्रोसिस की बजाय एपोप्टोसिस के पक्ष में है?",o:["Marked inflammation / तीव्र सूजन","Cell swelling / कोशिका सूजन","Cell shrinkage with apoptotic bodies / कोशिका सिकुड़ना व apoptotic bodies","Membrane rupture / झिल्ली टूटना"],a:2},
+{q:"Hypertrophy refers to:",h:"हाइपरट्रॉफी का अर्थ है:",o:["Increase in cell number / कोशिका संख्या बढ़ना","Increase in cell size / कोशिका आकार बढ़ना","Decrease in cell size / कोशिका आकार घटना","Replacement by connective tissue / संयोजी ऊतक द्वारा प्रतिस्थापन"],a:1},
+{q:"Hyperplasia means:",h:"हाइपरप्लासिया का अर्थ क्या है?",o:["Increase in cell number / कोशिका संख्या में वृद्धि","Increase in cell size only / केवल कोशिका आकार में वृद्धि","Cell death / कोशिका मृत्यु","Fat accumulation / वसा संचय"],a:0},
+{q:"Metaplasia is:",h:"मेटाप्लासिया क्या है?",o:["Irreversible malignant transformation / अपरिवर्तनीय घातक परिवर्तन","Reversible replacement of one mature cell type by another / एक परिपक्व कोशिका प्रकार का दूसरे से प्रतिवर्ती प्रतिस्थापन","Cell death / कोशिका मृत्यु","Vascular thrombosis / संवहनी थ्रोम्बोसिस"],a:1},
+{q:"Atrophy is characterized by:",h:"एट्रोफी की विशेषता क्या है?",o:["Increased cell size / कोशिका आकार में वृद्धि","Decreased cell size and function / कोशिका आकार और कार्य में कमी","Increased cell number / कोशिका संख्या में वृद्धि","Malignant transformation / घातक परिवर्तन"],a:1},
+{q:"Which pigment is known as the wear-and-tear pigment?",h:"किस पिगमेंट को wear-and-tear pigment कहा जाता है?",o:["Melanin / मेलेनिन","Hemosiderin / हेमोसिडेरिन","Lipofuscin / लिपोफुसिन","Bilirubin / बिलीरुबिन"],a:2},
+{q:"Hemosiderin is primarily derived from:",h:"हेमोसिडेरिन मुख्यतः किससे बनता है?",o:["Iron / आयरन","Calcium / कैल्शियम","Copper / कॉपर","Sodium / सोडियम"],a:0},
+{q:"Metastatic calcification usually occurs in tissues with:",h:"मेटास्टेटिक कैल्सीफिकेशन सामान्यतः किन ऊतकों में होता है?",o:["Normal calcium concentration / सामान्य कैल्शियम स्तर","Hypercalcemia / हाइपरकैल्सीमिया","Severe hypoglycemia / गंभीर हाइपोग्लाइसीमिया","Hypothermia / हाइपोथर्मिया"],a:1},
+{q:"Dystrophic calcification occurs most commonly in:",h:"डिस्ट्रॉफिक कैल्सीफिकेशन सामान्यतः कहाँ होता है?",o:["Dead or damaged tissues / मृत या क्षतिग्रस्त ऊतक","Only healthy tissue / केवल स्वस्थ ऊतक","Blood plasma only / केवल रक्त प्लाज्मा","Bone marrow only / केवल अस्थि मज्जा"],a:0},
+
+{q:"The four classical cardinal signs of acute inflammation include all EXCEPT:",h:"तीव्र सूजन के चार प्रमुख लक्षणों में निम्न में से कौन शामिल नहीं है?",o:["Rubor / लालिमा","Calor / गर्माहट","Tumor / सूजन","Cyanosis / सायनोसिस"],a:3},
+{q:"The predominant leukocyte during the early phase of acute inflammation is:",h:"तीव्र सूजन के प्रारंभिक चरण में प्रमुख ल्यूकोसाइट कौन-सा होता है?",o:["Neutrophil / न्यूट्रोफिल","Lymphocyte / लिम्फोसाइट","Plasma cell / प्लाज्मा कोशिका","Eosinophil / ईओसिनोफिल"],a:0},
+{q:"The predominant cells in most chronic inflammatory reactions are:",h:"अधिकांश chronic inflammatory reactions में प्रमुख कोशिकाएँ कौन-सी होती हैं?",o:["Neutrophils / न्यूट्रोफिल","Mononuclear cells / मोनोन्यूक्लियर कोशिकाएँ","Platelets / प्लेटलेट्स","Erythrocytes / RBC"],a:1},
+{q:"The first step in leukocyte recruitment is:",h:"ल्यूकोसाइट भर्ती का पहला चरण क्या है?",o:["Diapedesis / डायापेडेसिस","Rolling / रोलिंग","Phagocytosis / फैगोसाइटोसिस","Chemotaxis / केमोटैक्सिस"],a:1},
+{q:"Which molecule is important in leukocyte rolling?",h:"ल्यूकोसाइट rolling में कौन-सा अणु महत्वपूर्ण है?",o:["Selectins / सेलेक्टिन","Immunoglobulin G only / केवल IgG","Collagen / कोलेजन","Fibrin / फाइब्रिन"],a:0},
+{q:"Firm adhesion of leukocytes to endothelium mainly involves:",h:"एंडोथीलियम से ल्यूकोसाइट का firm adhesion मुख्यतः किससे होता है?",o:["Integrins / इंटीग्रिन","Histamine / हिस्टामिन","Hemoglobin / हीमोग्लोबिन","Albumin / एल्ब्यूमिन"],a:0},
+{q:"Chemotaxis means:",h:"Chemotaxis का अर्थ क्या है?",o:["Random cell death / अनियमित कोशिका मृत्यु","Directed movement toward a chemical stimulus / रासायनिक उत्तेजना की ओर निर्देशित गति","Red cell production / RBC उत्पादन","Platelet destruction / प्लेटलेट विनाश"],a:1},
+{q:"Which is a potent chemotactic factor for neutrophils?",h:"न्यूट्रोफिल के लिए potent chemotactic factor कौन-सा है?",o:["C5a / C5a","Albumin / एल्ब्यूमिन","Insulin / इंसुलिन","Hemoglobin / हीमोग्लोबिन"],a:0},
+{q:"Histamine is mainly responsible for:",h:"हिस्टामिन मुख्यतः किसके लिए जिम्मेदार है?",o:["Vasodilation and increased vascular permeability / वासोडाइलेशन और vascular permeability बढ़ना","RBC maturation / RBC maturation","Collagen synthesis / कोलेजन संश्लेषण","Bone formation / अस्थि निर्माण"],a:0},
+{q:"Prostaglandins are important mediators of:",h:"प्रोस्टाग्लैंडिन किसके महत्वपूर्ण mediator हैं?",o:["Pain and fever / दर्द और बुखार","Hemoglobin synthesis / हीमोग्लोबिन संश्लेषण","DNA replication only / केवल DNA replication","Bone resorption only / केवल अस्थि अवशोषण"],a:0},
+
+{q:"Which complement component is a major opsonin?",h:"कौन-सा complement component प्रमुख opsonin है?",o:["C3b / C3b","C1 only / केवल C1","C9 only / केवल C9","Factor XII / Factor XII"],a:0},
+{q:"The membrane attack complex of complement is composed mainly of:",h:"Complement का membrane attack complex मुख्यतः किन घटकों से बनता है?",o:["C1-C4 / C1-C4","C3a-C3b / C3a-C3b","C5b-C9 / C5b-C9","Factor B-D / Factor B-D"],a:2},
+{q:"Which cell is a major professional phagocyte?",h:"कौन-सी कोशिका प्रमुख professional phagocyte है?",o:["Neutrophil / न्यूट्रोफिल","Erythrocyte / एरिथ्रोसाइट","Platelet / प्लेटलेट","Adipocyte / एडिपोसाइट"],a:0},
+{q:"The respiratory burst in phagocytes generates:",h:"फैगोसाइट्स में respiratory burst से क्या उत्पन्न होता है?",o:["Reactive oxygen species / Reactive oxygen species","Insulin / इंसुलिन","Bile salts / bile salts","Thyroxine / थायरॉक्सिन"],a:0},
+{q:"Myeloperoxidase in neutrophils helps produce:",h:"न्यूट्रोफिल में myeloperoxidase किसके निर्माण में मदद करता है?",o:["Hypochlorous acid / हाइपोक्लोरस एसिड","Uric acid / यूरिक एसिड","Lactic acid only / केवल लैक्टिक एसिड","Bilirubin / बिलीरुबिन"],a:0},
+{q:"A granuloma is composed mainly of:",h:"ग्रैन्युलोमा मुख्यतः किन कोशिकाओं से बना होता है?",o:["Epithelioid macrophages / एपिथेलियोइड मैक्रोफेज","Red blood cells / लाल रक्त कोशिकाएँ","Adipocytes / वसा कोशिकाएँ","Platelets / प्लेटलेट्स"],a:0},
+{q:"Tuberculous granulomas often contain:",h:"Tuberculous granulomas में अक्सर क्या पाया जाता है?",o:["Caseous necrosis / केसीयस नेक्रोसिस","Fat necrosis only / केवल फैट नेक्रोसिस","Fibrinoid necrosis only / केवल फाइब्रिनॉइड नेक्रोसिस","No macrophages / कोई मैक्रोफेज नहीं"],a:0},
+{q:"Which cytokine is strongly associated with activation of macrophages?",h:"कौन-सा cytokine macrophage activation से strongly associated है?",o:["IFN-gamma / IFN-gamma","Insulin / इंसुलिन","Erythropoietin / एरिथ्रोपोइटिन","Calcitonin / कैल्सीटोनिन"],a:0},
+{q:"Which mediator is a major endogenous pyrogen?",h:"कौन-सा mediator प्रमुख endogenous pyrogen है?",o:["IL-1 / IL-1","Albumin / एल्ब्यूमिन","Fibrinogen only / केवल फाइब्रिनोजन","Collagen / कोलेजन"],a:0},
+{q:"Chronic inflammation commonly results in:",h:"Chronic inflammation में सामान्यतः क्या परिणाम होता है?",o:["Fibrosis / फाइब्रोसिस","Only immediate vasoconstriction / केवल immediate vasoconstriction","Complete absence of tissue damage / ऊतक क्षति का पूर्ण अभाव","Only thrombocytosis / केवल thrombocytosis"],a:0},
+
+{q:"Edema is an abnormal accumulation of:",h:"एडेमा किसका असामान्य संचय है?",o:["Fluid in interstitial tissues / interstitial tissues में द्रव","Air in alveoli / alveoli में हवा","Blood cells in bone / हड्डी में रक्त कोशिकाएँ","Bile in gallbladder / पित्ताशय में पित्त"],a:0},
+{q:"The most important plasma protein maintaining oncotic pressure is:",h:"Oncotic pressure बनाए रखने वाला प्रमुख plasma protein कौन-सा है?",o:["Albumin / एल्ब्यूमिन","Globulin / ग्लोब्युलिन","Fibrin / फाइब्रिन","Hemoglobin / हीमोग्लोबिन"],a:0},
+{q:"A thrombus is:",h:"थ्रोम्बस क्या है?",o:["A clot formed within the vascular system / रक्तवाहिका के अंदर बना clot","A tumor of epithelial cells / epithelial cells का tumor","An infectious organism / infectious organism","A normal blood component / सामान्य रक्त घटक"],a:0},
+{q:"Virchow's triad includes all EXCEPT:",h:"Virchow triad में निम्न में से कौन शामिल नहीं है?",o:["Endothelial injury / endothelial injury","Abnormal blood flow / abnormal blood flow","Hypercoagulability / hypercoagulability","Hypoglycemia / hypoglycemia"],a:3},
+{q:"Which is a major natural anticoagulant?",h:"प्रमुख प्राकृतिक anticoagulant कौन-सा है?",o:["Antithrombin / एंटीथ्रोम्बिन","Fibrinogen / फाइब्रिनोजन","Thrombin / थ्रोम्बिन","Factor X / Factor X"],a:0},
+{q:"An embolus is best defined as:",h:"Embolus की सर्वोत्तम परिभाषा क्या है?",o:["A detached intravascular mass carried by blood / रक्त द्वारा ले जाया गया detached intravascular mass","A fixed tissue scar / स्थिर tissue scar","A normal platelet / सामान्य platelet","A red blood cell / लाल रक्त कोशिका"],a:0},
+{q:"The most common type of embolism is:",h:"सबसे सामान्य प्रकार का embolism कौन-सा है?",o:["Thromboembolism / थ्रोम्बोएम्बोलिज्म","Fat embolism / फैट एम्बोलिज्म","Air embolism / एयर एम्बोलिज्म","Tumor embolism / ट्यूमर एम्बोलिज्म"],a:0},
+{q:"Shock caused by severe blood loss is called:",h:"गंभीर रक्तस्राव के कारण होने वाले shock को क्या कहते हैं?",o:["Hypovolemic shock / हाइपोवोलेमिक शॉक","Cardiogenic shock / कार्डियोजेनिक शॉक","Septic shock / सेप्टिक शॉक","Neurogenic shock / न्यूरोजेनिक शॉक"],a:0},
+{q:"Septic shock is primarily associated with:",h:"Septic shock मुख्यतः किससे संबंधित है?",o:["Severe systemic infection / गंभीर systemic infection","Simple dehydration only / केवल dehydration","Bone fracture / bone fracture","Mild anemia / mild anemia"],a:0},
+{q:"An infarct is an area of:",h:"Infarct किस क्षेत्र को कहते हैं?",o:["Ischemic necrosis due to loss of blood supply / रक्त आपूर्ति के अभाव से ischemic necrosis","Normal tissue growth / सामान्य ऊतक वृद्धि","Hyperplasia only / केवल hyperplasia","Acute edema only / केवल acute edema"],a:0},
+
+{q:"Atherosclerosis primarily affects:",h:"Atherosclerosis मुख्यतः किसे प्रभावित करता है?",o:["Large and medium arteries / बड़ी और मध्यम arteries","Veins only / केवल veins","Lymphatics only / केवल lymphatics","Capillaries only / केवल capillaries"],a:0},
+{q:"The earliest visible lesion of atherosclerosis is:",h:"Atherosclerosis का सबसे प्रारंभिक visible lesion क्या है?",o:["Fatty streak / fatty streak","Fibrous plaque / fibrous plaque","Aneurysm / aneurysm","Thrombus / thrombus"],a:0},
+{q:"Hypertension is an important risk factor for:",h:"Hypertension किसका महत्वपूर्ण risk factor है?",o:["Atherosclerosis and vascular injury / atherosclerosis और vascular injury","Scurvy / scurvy","Hemophilia / hemophilia","Malaria / malaria"],a:0},
+{q:"An aneurysm is:",h:"Aneurysm क्या है?",o:["Localized abnormal dilation of a blood vessel / रक्तवाहिका का localized abnormal dilation","A complete vascular blockage / पूर्ण vascular blockage","A blood infection / blood infection","A normal vascular branch / सामान्य vascular branch"],a:0},
+{q:"The most common cause of abdominal aortic aneurysm is:",h:"Abdominal aortic aneurysm का सबसे सामान्य कारण क्या है?",o:["Atherosclerosis / एथेरोस्क्लेरोसिस","Tuberculosis / tuberculosis","Malaria / malaria","Vitamin C deficiency / vitamin C deficiency"],a:0},
+{q:"What is the major cellular component of an acute inflammatory exudate?",h:"Acute inflammatory exudate में प्रमुख cellular component कौन-सा है?",o:["Neutrophils / न्यूट्रोफिल","Erythrocytes / RBC","Osteocytes / osteocytes","Adipocytes / adipocytes"],a:0},
+{q:"Transudate is usually characterized by:",h:"Transudate की सामान्य विशेषता क्या है?",o:["Low protein content / कम protein content","High protein content / अधिक protein content","Many neutrophils / बहुत से neutrophils","Purulent appearance always / हमेशा purulent appearance"],a:0},
+{q:"Exudate generally results from:",h:"Exudate सामान्यतः किसके कारण बनता है?",o:["Increased vascular permeability / vascular permeability बढ़ना","Reduced blood pressure only / केवल blood pressure घटना","Normal capillary function / सामान्य capillary function","Low plasma protein only / केवल low plasma protein"],a:0},
+{q:"Pus mainly contains:",h:"Pus में मुख्यतः क्या पाया जाता है?",o:["Neutrophils and necrotic debris / neutrophils और necrotic debris","Only RBCs / केवल RBCs","Only platelets / केवल platelets","Only adipocytes / केवल adipocytes"],a:0},
+{q:"Fibrinous inflammation is characterized by accumulation of:",h:"Fibrinous inflammation में किसका accumulation होता है?",o:["Fibrin / फाइब्रिन","Hemoglobin / हीमोग्लोबिन","Melanin / मेलेनिन","Bile / bile"],a:0},
+
+{q:"Which tissue is least capable of regeneration?",h:"कौन-सा tissue regeneration की क्षमता में सबसे कम है?",o:["Cardiac muscle / cardiac muscle","Liver / liver","Intestinal epithelium / intestinal epithelium","Bone marrow / bone marrow"],a:0},
+{q:"Granulation tissue contains abundant:",h:"Granulation tissue में प्रचुर मात्रा में क्या पाया जाता है?",o:["New capillaries and fibroblasts / नई capillaries और fibroblasts","Mature bone only / केवल mature bone","Neurons only / केवल neurons","Cartilage only / केवल cartilage"],a:0},
+{q:"The principal cell responsible for collagen production in wound healing is:",h:"Wound healing में collagen production के लिए प्रमुख cell कौन-सी है?",o:["Fibroblast / fibroblast","Neutrophil / neutrophil","Platelet / platelet","Erythrocyte / erythrocyte"],a:0},
+{q:"Vitamin C is important for collagen synthesis because it is required for:",h:"Collagen synthesis में Vitamin C किसके लिए आवश्यक है?",o:["Hydroxylation of proline and lysine / proline और lysine का hydroxylation","DNA fragmentation / DNA fragmentation","Hemolysis / hemolysis","Glycogen breakdown / glycogen breakdown"],a:0},
+{q:"Wound contraction is mainly mediated by:",h:"Wound contraction मुख्यतः किसके द्वारा होती है?",o:["Myofibroblasts / myofibroblasts","Neutrophils / neutrophils","Erythrocytes / erythrocytes","Osteoclasts / osteoclasts"],a:0},
+{q:"A keloid is caused by:",h:"Keloid किसके कारण होता है?",o:["Excessive collagen deposition / excessive collagen deposition","Complete absence of collagen / collagen की पूर्ण अनुपस्थिति","Loss of epithelium only / केवल epithelium की कमी","Excessive RBC production / RBC production की अधिकता"],a:0},
+{q:"Primary intention healing occurs in:",h:"Primary intention healing कब होती है?",o:["Clean surgical incision with closely opposed edges / साफ surgical incision में closely opposed edges","Large infected wound / बड़े infected wound","Deep ulcer / deep ulcer","Extensive burn / extensive burn"],a:0},
+{q:"Secondary intention healing is associated with:",h:"Secondary intention healing किससे संबंधित है?",o:["Large tissue defects and more granulation tissue / बड़े tissue defects और अधिक granulation tissue","No scar formation / scar formation नहीं","No inflammation / inflammation नहीं","Immediate closure only / केवल immediate closure"],a:0},
+{q:"Which factor delays wound healing?",h:"कौन-सा factor wound healing को delay करता है?",o:["Infection / infection","Adequate nutrition / पर्याप्त nutrition","Good blood supply / अच्छी blood supply","Proper oxygenation / उचित oxygenation"],a:0},
+{q:"Diabetes mellitus can impair wound healing mainly through:",h:"Diabetes mellitus wound healing को मुख्यतः किस प्रकार impair करता है?",o:["Poor circulation and increased infection risk / poor circulation और increased infection risk","Increased collagen quality / collagen quality बढ़ना","Improved immunity / immunity बेहतर होना","Excessive oxygen delivery / oxygen delivery बढ़ना"],a:0},
+
+{q:"A benign tumor is generally characterized by:",h:"Benign tumor की सामान्य विशेषता क्या है?",o:["Slow growth and localized behavior / slow growth और localized behavior","Early metastasis / early metastasis","Marked invasion always / हमेशा marked invasion","Severe cellular atypia always / हमेशा severe cellular atypia"],a:0},
+{q:"A malignant tumor is also called:",h:"Malignant tumor को और किस नाम से जाना जाता है?",o:["Cancer / कैंसर","Hamartoma / hamartoma","Polyp / polyp","Cyst / cyst"],a:0},
+{q:"A malignant tumor of epithelial origin is called:",h:"Epithelial origin के malignant tumor को क्या कहते हैं?",o:["Carcinoma / carcinoma","Sarcoma / sarcoma","Lymphoma / lymphoma","Melanoma only / केवल melanoma"],a:0},
+{q:"A malignant tumor arising from mesenchymal tissue is called:",h:"Mesenchymal tissue से उत्पन्न malignant tumor को क्या कहते हैं?",o:["Sarcoma / sarcoma","Carcinoma / carcinoma","Papilloma / papilloma","Adenoma / adenoma"],a:0},
+{q:"A benign tumor of glandular epithelium is called:",h:"Glandular epithelium के benign tumor को क्या कहते हैं?",o:["Adenoma / adenoma","Adenocarcinoma / adenocarcinoma","Sarcoma / sarcoma","Lymphoma / lymphoma"],a:0},
+{q:"The spread of malignant tumor to a distant site is called:",h:"Malignant tumor के distant site तक spread को क्या कहते हैं?",o:["Metastasis / मेटास्टेसिस","Hyperplasia / हाइपरप्लासिया","Atrophy / एट्रोफी","Dysplasia / डिस्प्लेसिया"],a:0},
+{q:"The most common route of metastasis for carcinomas is:",h:"Carcinomas में metastasis का सबसे common route क्या है?",o:["Lymphatic spread / lymphatic spread","Direct blood spread only / केवल direct blood spread","CSF only / केवल CSF","Airborne spread / airborne spread"],a:0},
+{q:"Sarcomas most commonly spread through:",h:"Sarcomas सामान्यतः किस route से spread करते हैं?",o:["Hematogenous route / hematogenous route","Lymphatic route only / केवल lymphatic route","Bile ducts / bile ducts","Respiratory droplets / respiratory droplets"],a:0},
+{q:"Anaplasia refers to:",h:"Anaplasia का अर्थ क्या है?",o:["Lack of differentiation / differentiation की कमी","Normal maturation / सामान्य maturation","Increased tissue repair / tissue repair बढ़ना","Physiological hyperplasia / physiological hyperplasia"],a:0},
+{q:"Dysplasia refers to:",h:"Dysplasia का अर्थ क्या है?",o:["Disordered cellular growth and maturation / cellular growth और maturation में disorder","Complete tissue death / पूर्ण tissue death","Normal regeneration / सामान्य regeneration","Simple edema / simple edema"],a:0},
+
+{q:"The most important feature distinguishing malignant from benign tumors is:",h:"Malignant और benign tumors में सबसे महत्वपूर्ण distinguishing feature क्या है?",o:["Ability to invade and metastasize / invade और metastasize करने की क्षमता","Presence of blood vessels / blood vessels की उपस्थिति","Cellular growth / cellular growth","Presence of a nucleus / nucleus की उपस्थिति"],a:0},
+{q:"Carcinoma in situ means:",h:"Carcinoma in situ का अर्थ क्या है?",o:["Full-thickness epithelial dysplasia without invasion through basement membrane / basement membrane को पार किए बिना full-thickness epithelial dysplasia","Distant metastasis / distant metastasis","Benign tumor / benign tumor","Inflammatory lesion / inflammatory lesion"],a:0},
+{q:"Which tumor marker is commonly associated with hepatocellular carcinoma?",h:"Hepatocellular carcinoma से commonly associated tumor marker कौन-सा है?",o:["AFP / AFP","PSA / PSA","CA-125 / CA-125","Calcitonin / calcitonin"],a:0},
+{q:"PSA is commonly used in evaluation of:",h:"PSA का उपयोग मुख्यतः किसकी evaluation में किया जाता है?",o:["Prostate disease / prostate disease","Liver cancer / liver cancer","Ovarian cancer / ovarian cancer","Pancreatic cancer only / केवल pancreatic cancer"],a:0},
+{q:"CA-125 is commonly associated with:",h:"CA-125 किससे commonly associated है?",o:["Ovarian epithelial tumors / ovarian epithelial tumors","Prostate carcinoma / prostate carcinoma","Hepatocellular carcinoma / hepatocellular carcinoma","Thyroid medullary carcinoma / thyroid medullary carcinoma"],a:0},
+{q:"A tumor that arises from melanocytes is called:",h:"Melanocytes से उत्पन्न tumor को क्या कहते हैं?",o:["Melanoma / melanoma","Fibroma / fibroma","Lipoma / lipoma","Chondroma / chondroma"],a:0},
+{q:"A lipoma is a benign tumor of:",h:"Lipoma किस tissue का benign tumor है?",o:["Adipose tissue / adipose tissue","Cartilage / cartilage","Bone / bone","Smooth muscle / smooth muscle"],a:0},
+{q:"A fibroma is a benign tumor composed primarily of:",h:"Fibroma मुख्यतः किस tissue से बना benign tumor है?",o:["Fibrous connective tissue / fibrous connective tissue","Adipose tissue / adipose tissue","Nerve tissue / nerve tissue","Glandular epithelium / glandular epithelium"],a:0},
+{q:"A papilloma is a benign tumor showing:",h:"Papilloma किस प्रकार की growth दिखाता है?",o:["Finger-like epithelial projections / finger-like epithelial projections","Malignant gland formation / malignant gland formation","Bone destruction only / केवल bone destruction","Diffuse muscle necrosis / diffuse muscle necrosis"],a:0},
+
+{q:"Which virus is strongly associated with cervical carcinoma?",h:"Cervical carcinoma से कौन-सा virus strongly associated है?",o:["High-risk HPV / high-risk HPV","Hepatitis A virus / hepatitis A virus","Influenza virus / influenza virus","Rabies virus / rabies virus"],a:0},
+{q:"Chronic hepatitis B and C infections increase the risk of:",h:"Chronic hepatitis B और C infection से किसका risk बढ़ता है?",o:["Hepatocellular carcinoma / hepatocellular carcinoma","Osteosarcoma / osteosarcoma","Glioblastoma / glioblastoma","Lipoma / lipoma"],a:0},
+{q:"Which cancer is strongly associated with cigarette smoking?",h:"Cigarette smoking किस cancer से strongly associated है?",o:["Lung carcinoma / lung carcinoma","Thyroid adenoma / thyroid adenoma","Lipoma / lipoma","Osteoma / osteoma"],a:0},
+{q:"The most common type of lung cancer is:",h:"Lung cancer का सबसे common type कौन-सा है?",o:["Adenocarcinoma / adenocarcinoma","Small cell carcinoma / small cell carcinoma","Large cell carcinoma / large cell carcinoma","Squamous papilloma / squamous papilloma"],a:0},
+{q:"Small cell carcinoma of lung is strongly associated with:",h:"Lung का small cell carcinoma किससे strongly associated है?",o:["Smoking / smoking","Vitamin C deficiency / vitamin C deficiency","Trauma / trauma","Iron deficiency / iron deficiency"],a:0},
+{q:"A common route of transmission of hepatitis B virus is:",h:"Hepatitis B virus का common transmission route क्या है?",o:["Blood and body fluids / blood और body fluids","Mosquito bite / mosquito bite","Airborne spores / airborne spores","Contaminated soil only / केवल contaminated soil"],a:0},
+{q:"Which type of hypersensitivity is IgE-mediated?",h:"कौन-सा hypersensitivity type IgE-mediated है?",o:["Type I / Type I","Type II / Type II","Type III / Type III","Type IV / Type IV"],a:0},
+{q:"Type II hypersensitivity is primarily mediated by:",h:"Type II hypersensitivity मुख्यतः किससे mediated होती है?",o:["Antibodies against cell or tissue antigens / cell या tissue antigens के विरुद्ध antibodies","T cells only / केवल T cells","IgE only / केवल IgE","Immune complexes only / केवल immune complexes"],a:0},
+{q:"Type III hypersensitivity involves:",h:"Type III hypersensitivity में क्या शामिल होता है?",o:["Immune complex deposition / immune complex deposition","IgE-mediated mast cell activation only / केवल IgE-mediated mast cell activation","Direct T-cell killing only / केवल direct T-cell killing","No antibodies / antibodies नहीं"],a:0},
+{q:"Type IV hypersensitivity is mediated mainly by:",h:"Type IV hypersensitivity मुख्यतः किससे mediated होती है?",o:["T lymphocytes / T lymphocytes","IgE / IgE","IgM only / केवल IgM","Complement alone / केवल complement"],a:0},
+
+{q:"Systemic lupus erythematosus is an example of:",h:"Systemic lupus erythematosus किसका example है?",o:["Autoimmune disease / autoimmune disease","Primary immunodeficiency only / केवल primary immunodeficiency","Traumatic disease / traumatic disease","Inherited bleeding disorder / inherited bleeding disorder"],a:0},
+{q:"Amyloidosis is characterized by deposition of:",h:"Amyloidosis की विशेषता किसके deposition से है?",o:["Abnormal extracellular protein / abnormal extracellular protein","Calcium only / केवल calcium","Hemoglobin only / केवल hemoglobin","Glucose only / केवल glucose"],a:0},
+{q:"The Congo red stain is used to identify:",h:"Congo red stain का उपयोग किसकी पहचान के लिए किया जाता है?",o:["Amyloid / amyloid","Glycogen / glycogen","Melanin / melanin","Calcium / calcium"],a:0},
+{q:"Amyloid shows which characteristic appearance under polarized light after Congo red staining?",h:"Congo red staining के बाद polarized light में amyloid कैसी characteristic appearance दिखाता है?",o:["Apple-green birefringence / apple-green birefringence","Blue fluorescence only / केवल blue fluorescence","Black pigment / black pigment","Red fluorescence / red fluorescence"],a:0},
+{q:"A thrombus attached to the vessel wall is called:",h:"Vessel wall से attached thrombus को क्या कहा जाता है?",o:["Mural thrombus / mural thrombus","Embolus / embolus","Aneurysm / aneurysm","Hematoma / hematoma"],a:0},
+{q:"Disseminated intravascular coagulation is characterized by:",h:"Disseminated intravascular coagulation की विशेषता क्या है?",o:["Widespread activation of coagulation with consumption of clotting factors / widespread coagulation activation और clotting factors का consumption","Only thrombocytosis / केवल thrombocytosis","Only increased RBC production / केवल RBC production बढ़ना","Complete absence of fibrin / fibrin का पूर्ण अभाव"],a:0},
+{q:"A hemorrhage into the skin is called:",h:"Skin में hemorrhage को क्या कहा जाता है?",o:["Petechiae or purpura depending on size / size के अनुसार petechiae या purpura","Hydrothorax / hydrothorax","Ascites / ascites","Edema / edema"],a:0},
+{q:"Petechiae are:",h:"Petechiae क्या होते हैं?",o:["Tiny pinpoint hemorrhages / छोटे pinpoint hemorrhages","Large hematomas / बड़े hematomas","Tumors / tumors","Ulcers / ulcers"],a:0},
+{q:"Purpura are generally larger than:",h:"Purpura सामान्यतः किससे बड़े होते हैं?",o:["Petechiae / petechiae","Hematomas / hematomas","Aneurysms / aneurysms","Abscesses / abscesses"],a:0},
+
+{q:"A hematoma is:",h:"Hematoma क्या है?",o:["A localized collection of blood outside blood vessels / blood vessels के बाहर blood का localized collection","A tumor of blood vessels / blood vessels का tumor","An infectious abscess / infectious abscess","A lymph node / lymph node"],a:0},
+{q:"Iron deficiency anemia typically shows:",h:"Iron deficiency anemia में सामान्यतः क्या पाया जाता है?",o:["Microcytic hypochromic RBCs / microcytic hypochromic RBCs","Macrocytic RBCs / macrocytic RBCs","Spherocytes only / केवल spherocytes","Sickle cells only / केवल sickle cells"],a:0},
+{q:"Vitamin B12 deficiency commonly causes:",h:"Vitamin B12 deficiency commonly causes:",o:["Megaloblastic anemia / megaloblastic anemia","Microcytic anemia only / केवल microcytic anemia","Polycythemia / polycythemia","Thrombocytosis / thrombocytosis"],a:0},
+{q:"Auer rods are characteristically seen in:",h:"Auer rods किसमें characteristically पाए जाते हैं?",o:["Myeloid blasts / myeloid blasts","Mature RBCs / mature RBCs","Plasma cells only / केवल plasma cells","Lymphocytes only / केवल lymphocytes"],a:0},
+{q:"The Philadelphia chromosome is classically associated with:",h:"Philadelphia chromosome किससे classically associated है?",o:["Chronic myeloid leukemia / chronic myeloid leukemia","Acute lymphoblastic leukemia only / केवल acute lymphoblastic leukemia","Hodgkin lymphoma / Hodgkin lymphoma","Multiple myeloma / multiple myeloma"],a:0},
+{q:"Reed-Sternberg cells are characteristic of:",h:"Reed-Sternberg cells किस disease की characteristic हैं?",o:["Hodgkin lymphoma / Hodgkin lymphoma","Iron deficiency anemia / iron deficiency anemia","Aplastic anemia / aplastic anemia","Multiple myeloma only / केवल multiple myeloma"],a:0},
+{q:"Multiple myeloma arises from:",h:"Multiple myeloma किस cells से arise होता है?",o:["Plasma cells / plasma cells","Neutrophils / neutrophils","Platelets / platelets","Erythrocytes / erythrocytes"],a:0},
+{q:"Bence Jones proteins are:",h:"Bence Jones proteins क्या होते हैं?",o:["Free immunoglobulin light chains in urine / urine में free immunoglobulin light chains","Hemoglobin fragments / hemoglobin fragments","Albumin aggregates / albumin aggregates","Bacterial toxins / bacterial toxins"],a:0},
+{q:"Aplastic anemia is characterized by:",h:"Aplastic anemia की characteristic क्या है?",o:["Bone marrow failure with pancytopenia / bone marrow failure with pancytopenia","Isolated thrombocytosis / isolated thrombocytosis","Excessive RBC production / excessive RBC production","Only eosinophilia / केवल eosinophilia"],a:0},
+{q:"The classic diagnostic triad of nephrotic syndrome includes heavy proteinuria, hypoalbuminemia and:",h:"Nephrotic syndrome की classic triad में heavy proteinuria और hypoalbuminemia के साथ क्या होता है?",o:["Edema / edema","Hemoptysis / hemoptysis","Jaundice / jaundice","Cyanosis / cyanosis"],a:0},
+
+{q:"Nephritic syndrome is typically associated with:",h:"Nephritic syndrome सामान्यतः किससे associated है?",o:["Hematuria / hematuria","Massive proteinuria alone / केवल massive proteinuria","Severe hyperlipidemia only / केवल severe hyperlipidemia","Absence of inflammation / inflammation का अभाव"],a:0},
+{q:"The functional unit of the kidney is the:",h:"Kidney की functional unit क्या है?",o:["Nephron / nephron","Alveolus / alveolus","Hepatocyte / hepatocyte","Osteon / osteon"],a:0},
+{q:"Cirrhosis is characterized by:",h:"Cirrhosis की characteristic क्या है?",o:["Diffuse fibrosis with regenerative nodules / diffuse fibrosis with regenerative nodules","Only fatty change / केवल fatty change","Acute inflammation only / केवल acute inflammation","Complete liver regeneration / complete liver regeneration"],a:0},
+{q:"A common cause of cirrhosis worldwide is:",h:"Worldwide cirrhosis का common cause क्या है?",o:["Chronic viral hepatitis / chronic viral hepatitis","Acute appendicitis / acute appendicitis","Simple skin infection / simple skin infection","Fracture / fracture"],a:0},
+{q:"Fatty change in the liver is also called:",h:"Liver में fatty change को क्या कहा जाता है?",o:["Hepatic steatosis / hepatic steatosis","Hepatic fibrosis only / केवल hepatic fibrosis","Cholestasis / cholestasis","Hemochromatosis / hemochromatosis"],a:0},
+{q:"Which organ is commonly affected by myocardial infarction?",h:"Myocardial infarction किस organ को प्रभावित करता है?",o:["Heart / heart","Kidney / kidney","Liver / liver","Spleen / spleen"],a:0},
+{q:"The most common cause of myocardial infarction is:",h:"Myocardial infarction का most common cause क्या है?",o:["Coronary atherosclerotic plaque rupture with thrombosis / coronary atherosclerotic plaque rupture with thrombosis","Viral infection / viral infection","Vitamin deficiency / vitamin deficiency","Bone fracture / bone fracture"],a:0},
+{q:"An area of myocardial necrosis caused by ischemia is called:",h:"Ischemia के कारण myocardial necrosis के area को क्या कहा जाता है?",o:["Myocardial infarct / myocardial infarct","Aneurysm / aneurysm","Granuloma / granuloma","Fibroma / fibroma"],a:0},
+{q:"The most common site of atherosclerotic plaque rupture leading to coronary thrombosis is:",h:"Coronary thrombosis leading to MI में plaque rupture किस process से जुड़ा होता है?",o:["Atherosclerotic coronary plaque / atherosclerotic coronary plaque","Normal venous valve / normal venous valve","Lymph node / lymph node","Bone marrow / bone marrow"],a:0},
+{q:"Pulmonary edema is commonly associated with failure of the:",h:"Pulmonary edema commonly किस organ failure से associated है?",o:["Left ventricle / left ventricle","Right atrium only / केवल right atrium","Spleen / spleen","Pancreas / pancreas"],a:0},
+
+{q:"The most common cause of bacterial meningitis in adults is:",h:"Adults में bacterial meningitis का common cause कौन-सा organism हो सकता है?",o:["Streptococcus pneumoniae / Streptococcus pneumoniae","Plasmodium vivax / Plasmodium vivax","Candida albicans / Candida albicans","Ascaris lumbricoides / Ascaris lumbricoides"],a:0},
+{q:"An abscess is a localized collection of:",h:"Abscess किसका localized collection है?",o:["Purulent inflammatory material / purulent inflammatory material","Serous fluid only / केवल serous fluid","Bile / bile","Urine / urine"],a:0},
+{q:"The most common cause of an abscess is:",h:"Abscess का common cause क्या है?",o:["Pyogenic bacterial infection / pyogenic bacterial infection","Vitamin deficiency / vitamin deficiency","Trauma alone / केवल trauma","Autoimmune disease always / हमेशा autoimmune disease"],a:0},
+{q:"Gangrene refers to:",h:"Gangrene किस condition को कहते हैं?",o:["Necrosis of tissue, often with superimposed infection in wet gangrene / tissue necrosis, often with infection in wet gangrene","Normal tissue repair / normal tissue repair","Benign tumor / benign tumor","Physiological apoptosis / physiological apoptosis"],a:0},
+{q:"Dry gangrene is usually associated with:",h:"Dry gangrene सामान्यतः किससे associated है?",o:["Ischemic coagulative necrosis / ischemic coagulative necrosis","Purulent liquefaction only / केवल purulent liquefaction","Immediate bacterial infection always / हमेशा immediate bacterial infection","Allergic reaction / allergic reaction"],a:0},
+{q:"Wet gangrene differs from dry gangrene because it commonly includes:",h:"Wet gangrene, dry gangrene से किस प्रकार अलग है?",o:["Bacterial infection and liquefaction / bacterial infection और liquefaction","No tissue necrosis / tissue necrosis नहीं","Only calcification / केवल calcification","Only apoptosis / केवल apoptosis"],a:0},
+{q:"A granulomatous response is commonly associated with:",h:"Granulomatous response commonly किससे associated है?",o:["Tuberculosis / tuberculosis","Acute appendicitis only / केवल acute appendicitis","Simple dehydration / simple dehydration","Iron deficiency / iron deficiency"],a:0},
+{q:"Which stain is commonly used to demonstrate acid-fast bacilli?",h:"Acid-fast bacilli को demonstrate करने के लिए कौन-सा stain commonly used है?",o:["Ziehl-Neelsen stain / Ziehl-Neelsen stain","Hematoxylin only / केवल hematoxylin","Gram iodine only / केवल Gram iodine","Congo red / Congo red"],a:0},
+{q:"PAS stain is particularly useful for demonstrating:",h:"PAS stain किसको demonstrate करने में particularly useful है?",o:["Glycogen and basement membranes / glycogen और basement membranes","Iron only / केवल iron","Calcium only / केवल calcium","Amyloid only / केवल amyloid"],a:0},
+{q:"The routine stain used to examine general tissue architecture is:",h:"General tissue architecture देखने के लिए routine stain कौन-सा है?",o:["Hematoxylin and eosin / hematoxylin and eosin","Ziehl-Neelsen / Ziehl-Neelsen","Congo red / Congo red","Prussian blue only / केवल Prussian blue"],a:0},
+
+{q:"Hematoxylin primarily stains nuclei:",h:"Hematoxylin मुख्यतः nuclei को किस रंग में stain करता है?",o:["Blue-purple / blue-purple","Yellow / yellow","Green / green","Orange only / orange"],a:0},
+{q:"Eosin primarily stains cytoplasm:",h:"Eosin मुख्यतः cytoplasm को किस रंग में stain करता है?",o:["Pink to red / pink to red","Blue / blue","Black / black","Green / green"],a:0},
+{q:"Prussian blue stain is used to demonstrate:",h:"Prussian blue stain किसकी पहचान के लिए प्रयोग होता है?",o:["Iron / iron","Calcium / calcium","Amyloid / amyloid","Glycogen / glycogen"],a:0},
+{q:"Sudan stains are used primarily to demonstrate:",h:"Sudan stains मुख्यतः किसे demonstrate करते हैं?",o:["Lipids / lipids","DNA / DNA","Calcium only / केवल calcium","Bacteria only / केवल bacteria"],a:0},
+{q:"The main purpose of fixation in histopathology is to:",h:"Histopathology में fixation का मुख्य उद्देश्य क्या है?",o:["Preserve tissue structure and prevent autolysis / tissue structure preserve करना और autolysis रोकना","Remove all cells / सभी cells हटाना","Dissolve nuclei / nuclei dissolve करना","Increase bacterial growth / bacterial growth बढ़ाना"],a:0},
+{q:"The most commonly used fixative in routine histopathology is:",h:"Routine histopathology में सबसे commonly used fixative कौन-सा है?",o:["10% neutral buffered formalin / 10% neutral buffered formalin","Distilled water / distilled water","Ethanol only / केवल ethanol","Normal saline only / केवल normal saline"],a:0},
+{q:"Biopsy means:",h:"Biopsy का अर्थ क्या है?",o:["Removal of tissue for examination / examination के लिए tissue removal","Removal of blood only / केवल blood removal","Removal of urine / urine removal","Imaging without tissue / tissue के बिना imaging"],a:0},
+{q:"Frozen section is mainly used for:",h:"Frozen section मुख्यतः किसके लिए used है?",o:["Rapid intraoperative diagnosis / rapid intraoperative diagnosis","Long-term storage only / केवल long-term storage","Blood grouping / blood grouping","Urine analysis / urine analysis"],a:0},
+{q:"Autopsy is performed primarily to:",h:"Autopsy मुख्यतः किस उद्देश्य से की जाती है?",o:["Determine cause of death and study disease / cause of death determine करना और disease study करना","Treat living patients / living patients का treatment","Perform blood grouping / blood grouping","Measure blood pressure / blood pressure measure करना"],a:0},
+{q:"Forensic pathology focuses mainly on:",h:"Forensic pathology मुख्यतः किसका अध्ययन करती है?",o:["Disease and injury related to legal investigations / legal investigations से संबंधित disease और injury","Routine chemistry tests / routine chemistry tests","Nutrition only / केवल nutrition","Genetics only / केवल genetics"],a:0},
+
+{q:"The term 'pathogenesis' refers to:",h:"'Pathogenesis' का अर्थ क्या है?",o:["Mechanism by which a disease develops / disease के develop होने की mechanism","Study of normal anatomy / normal anatomy का study","Treatment of disease only / केवल disease treatment","Measurement of blood cells / blood cells measurement"],a:0},
+{q:"Etiology means:",h:"Etiology का अर्थ क्या है?",o:["Cause or causes of a disease / disease का cause या causes","Morphology only / केवल morphology","Treatment response / treatment response","Disease prognosis only / केवल prognosis"],a:0},
+{q:"Morphology in pathology refers to:",h:"Pathology में morphology का अर्थ क्या है?",o:["Structural changes in cells and tissues / cells और tissues में structural changes","Drug dosage / drug dosage","Patient history only / केवल patient history","Blood pressure / blood pressure"],a:0},
+{q:"A lesion is best described as:",h:"Lesion का सर्वोत्तम वर्णन क्या है?",o:["An abnormal change in tissue caused by disease or injury / disease या injury से tissue में abnormal change","A normal tissue / normal tissue","A laboratory reagent / laboratory reagent","A medication / medication"],a:0},
+{q:"Which term describes a disease that develops suddenly and is usually short in duration?",h:"जो disease अचानक विकसित होती है और सामान्यतः short duration की होती है उसे क्या कहते हैं?",o:["Acute / acute","Chronic / chronic","Latent / latent","Congenital / congenital"],a:0},
+{q:"A chronic disease generally persists for:",h:"Chronic disease सामान्यतः कितने समय तक persist करती है?",o:["A long period / लंबे समय तक","Only minutes / केवल minutes","Only seconds / केवल seconds","Exactly one day / exactly one day"],a:0},
+{q:"Which is an example of an adaptive cellular response?",h:"निम्न में से कौन adaptive cellular response का example है?",o:["Hypertrophy / hypertrophy","Cell rupture / cell rupture","Necrosis / necrosis","Membrane destruction / membrane destruction"],a:0},
+{q:"The term 'prognosis' refers to:",h:"'Prognosis' का अर्थ क्या है?",o:["Expected outcome of a disease / disease का expected outcome","Cause of disease / disease का cause","Microscopic stain / microscopic stain","Tissue fixation / tissue fixation"],a:0},
+{q:"A disease occurring in many people in a community at the same time is described as:",h:"एक community में एक ही समय बहुत से लोगों में होने वाली disease को क्या कहते हैं?",o:["Epidemic / epidemic","Sporadic / sporadic","Congenital / congenital","Iatrogenic only / केवल iatrogenic"],a:0},
+{q:"A disease constantly present in a population at a relatively stable frequency is called:",h:"Population में relatively stable frequency पर लगातार present disease को क्या कहते हैं?",o:["Endemic / endemic","Pandemic / pandemic","Epidemic / epidemic","Sporadic / sporadic"],a:0}
+];
+
+const quiz=document.getElementById("quiz");
+const key=document.getElementById("answerKey");
+const attemptedEl=document.getElementById("attempted");
+const scoreEl=document.getElementById("score");
+
+function render(list=questions){
+quiz.innerHTML="";
+if(!list.length){
+quiz.innerHTML='<div class="empty">No questions found. / कोई प्रश्न नहीं मिला।</div>';
+return;
+}
+list.forEach((item,index)=>{
+const realIndex=questions.indexOf(item);
+const card=document.createElement("div");
+card.className="question-card";
+card.dataset.index=realIndex;
+card.innerHTML=`
+<div class="q-badge">Question ${realIndex+1}</div>
+<div class="question">${item.q}</div>
+<div class="hindi">${item.h}</div>
+<div class="options">
+${item.o.map((op,i)=>`<button class="option" data-i="${i}" onclick="checkAnswer(${realIndex},${i},this)">${String.fromCharCode(65+i)}. ${op}</button>`).join("")}
+</div>
+<div class="answer" id="ans-${realIndex}">
+<strong>Answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</strong>
+<div class="answer-hindi">सही उत्तर: ${String.fromCharCode(65+item.a)}. ${item.o[item.a].split(" / ")[1]||item.o[item.a]}</div>
+</div>`;
+quiz.appendChild(card);
+});
+updateProgress();
+}
+
+function checkAnswer(qi,choice,btn){
+const card=btn.closest(".question-card");
+if(card.dataset.answered==="true")return;
+card.dataset.answered="true";
+const item=questions[qi];
+const opts=card.querySelectorAll(".option");
+opts.forEach((b,i)=>{
+if(i===item.a)b.classList.add("correct");
+});
+if(choice!==item.a)btn.classList.add("wrong");
+document.getElementById(`ans-${qi}`).classList.add("show");
+updateProgress();
+}
+
+function updateProgress(){
+const cards=document.querySelectorAll(".question-card");
+let attempted=0,score=0;
+cards.forEach(card=>{
+if(card.dataset.answered==="true"){
+attempted++;
+const qi=Number(card.dataset.index);
+if(card.querySelector(".option.wrong")===null)score++;
+}
+});
+attemptedEl.textContent=attempted;
+scoreEl.textContent=score;
+document.getElementById("progressBar").style.width=(attempted/questions.length*100)+"%";
+}
+
+function showAll(){
+questions.forEach((item,qi)=>{
+const card=document.querySelector(`[data-index="${qi}"]`);
+if(!card)return;
+card.querySelectorAll(".option").forEach((b,i)=>{
+if(i===item.a)b.classList.add("correct");
+});
+document.getElementById(`ans-${qi}`).classList.add("show");
+});
+}
+
+function hideAll(){
+questions.forEach((item,qi)=>{
+const card=document.querySelector(`[data-index="${qi}"]`);
+if(!card)return;
+document.getElementById(`ans-${qi}`).classList.remove("show");
+});
+}
+
+function redoQuiz(){
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+
+document.getElementById("search").addEventListener("input",function(){
+const term=this.value.toLowerCase().trim();
+if(!term){render();return;}
+const filtered=questions.filter(x=>
+(x.q+" "+x.h+" "+x.o.join(" ")).toLowerCase().includes(term)
+);
+render(filtered);
+});
+
+function copyKey(){
+const text=questions.map((q,i)=>`Q${i+1} → ${String.fromCharCode(65+q.a)}`).join("\n");
+navigator.clipboard.writeText(text).then(()=>{
+alert("Answer key copied successfully.");
+});
+}
+
+questions.forEach((q,i)=>{
+const d=document.createElement("div");
+d.className="key-item";
+d.textContent=`Q${i+1} → ${String.fromCharCode(65+q.a)}`;
+key.appendChild(d);
+});
+
+render();
+</script></body>
+</html>

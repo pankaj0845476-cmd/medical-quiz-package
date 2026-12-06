@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Immunology - 110 MCQ Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:linear-gradient(135deg,#0b1020 0%,#121826 55%,#1e293b 100%);
+color:#fff;min-height:100vh;line-height:1.6;
+}
+body.light{
+background:linear-gradient(135deg,#eef6ff,#dbeafe,#f8fafc);
+color:#111827;
+}
+.container{max-width:1200px;margin:auto;padding:20px}
+header{
+position:sticky;top:0;z-index:1000;
+background:rgba(5,10,25,.88);backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(0,212,255,.25);
+padding:16px 20px;
+}
+body.light header{background:rgba(255,255,255,.88)}
+.header-inner{max-width:1200px;margin:auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font-size:clamp(22px,5vw,34px);color:#00d4ff}
+.subtitle{font-size:14px;opacity:.8}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.stat{
+padding:9px 14px;border:1px solid rgba(0,212,255,.3);
+border-radius:999px;background:rgba(255,255,255,.07);
+font-size:13px;
+}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button{
+border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.1);
+color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;
+font-weight:600;transition:.2s;
+}
+body.light button{color:#111827}
+button:hover{transform:translateY(-2px);background:rgba(0,212,255,.22);box-shadow:0 0 18px rgba(0,212,255,.18)}
+.search{
+width:100%;margin-top:15px;padding:13px 16px;border-radius:12px;
+border:1px solid rgba(0,212,255,.35);outline:none;
+background:rgba(255,255,255,.08);color:#fff;font-size:15px;
+}
+body.light .search{color:#111827;background:rgba(255,255,255,.8)}
+.search::placeholder{color:#9ca3af}
+.progress-wrap{margin-top:15px}
+.progress{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#00d4ff;transition:.3s}
+.quiz{padding-top:25px}
+.card{
+background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(15px);border-radius:18px;padding:22px;margin-bottom:20px;
+box-shadow:0 10px 35px rgba(0,0,0,.25);transition:.25s;
+}
+body.light .card{background:rgba(255,255,255,.75);border-color:rgba(0,100,180,.15)}
+.card:hover{transform:translateY(-2px);border-color:rgba(0,212,255,.45)}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.badge{
+background:#00d4ff;color:#06101b;border-radius:999px;padding:5px 11px;
+font-size:12px;font-weight:bold;white-space:nowrap;
+}
+.difficulty{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
+.question{font-size:17px;font-weight:700;margin-bottom:6px}
+.hindi{font-size:14px;color:#a7f3d0;margin-bottom:16px}
+body.light .hindi{color:#047857}
+.option{
+display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+margin:9px 0;padding:13px;border-radius:12px;
+border:1px solid rgba(255,255,255,.13);
+background:rgba(0,0,0,.15);color:inherit;cursor:pointer;
+transition:.2s;font-weight:500;
+}
+body.light .option{background:rgba(255,255,255,.65)}
+.option:hover{border-color:#00d4ff;transform:translateX(3px)}
+.option.correct{background:rgba(0,255,136,.18);border-color:#00ff88;color:#00ff88}
+.option.wrong{background:rgba(255,77,109,.18);border-color:#ff4d6d;color:#ff4d6d}
+.option.disabled{cursor:default}
+.answer{
+margin-top:13px;padding:11px 14px;border-radius:10px;
+background:rgba(0,212,255,.08);border-left:3px solid #00d4ff;
+min-height:42px;
+}
+.answer strong{color:#00ff88}
+.hidden{display:none!important}
+.empty{text-align:center;padding:40px;opacity:.7}
+.answer-key{
+margin-top:35px;background:rgba(255,255,255,.07);border:1px solid rgba(0,212,255,.2);
+border-radius:18px;padding:25px;
+}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:18px}
+.key-item{padding:8px;border-radius:8px;background:rgba(0,0,0,.18);font-size:13px}
+footer{text-align:center;padding:35px 15px;opacity:.6;font-size:12px}
+.top-btn{position:fixed;right:18px;bottom:18px;border-radius:50%;width:48px;height:48px;padding:0;z-index:999}
+@media(max-width:600px){
+.container{padding:12px}
+header{padding:13px}
+.card{padding:16px}
+.question{font-size:15px}
+.option{font-size:13px;padding:11px}
+.controls button{flex:1}
+.brand{align-items:flex-start}
+}
+</style>
+</head><body>
+<header>
+<div class="header-inner">
+<div class="brand">
+<div>
+<h1>🧬 Immunology Quiz</h1>
+<div class="subtitle">Immunology • प्रतिरक्षा विज्ञान • Exam-Oriented MCQ Practice</div>
+</div>
+</div><div class="stats">
+<div class="stat">📚 Total Questions: <span id="totalQ">110</span></div>
+<div class="stat">🎯 Attempted: <span id="attempted">0</span></div>
+<div class="stat">🏆 Correct: <span id="correctCount">0</span></div>
+<div class="stat">📊 Progress: <span id="progressText">0%</span></div>
+</div><input id="search" class="search" type="search" placeholder="Search questions... / प्रश्न खोजें..."><div class="controls">
+<button onclick="redoQuiz()">↻ Redo</button>
+<button onclick="showAllAnswers()">✓ Show All Answers</button>
+<button onclick="hideAllAnswers()">✕ Hide All Answers</button>
+<button onclick="toggleTheme()">☀ Dark/Light Mode</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back To Top</button>
+</div><div class="progress-wrap">
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+</div>
+</header><main class="container">
+<section id="quiz" class="quiz"></section><section class="answer-key">
+<h2>📋 FULL ANSWER KEY</h2>
+<button onclick="copyAnswerKey()" style="margin-top:15px">📋 Copy Answer Key</button>
+<div id="answerGrid" class="answer-grid"></div>
+</section>
+</main><button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>
+Immunology MCQ Practice • 110 Questions • English + Hindi
+</footer><script>
+const questions = [
+["Which cells produce antibodies?", "कौन-सी कोशिकाएँ antibodies बनाती हैं?",["T lymphocytes","Plasma cells","Neutrophils","Macrophages"],"B","Easy"],
+["What is the primary lymphoid organ where T cells mature?", "T cells का maturation मुख्य रूप से कहाँ होता है?",["Thymus","Spleen","Lymph node","Bone marrow"],"A","Easy"],
+["Which immunoglobulin is the first antibody produced in a primary immune response?", "Primary immune response में सबसे पहले कौन-सी immunoglobulin बनती है?",["IgA","IgG","IgM","IgE"],"C","Easy"],
+["Which immunoglobulin is most abundant in normal serum?", "Normal serum में सबसे अधिक कौन-सी immunoglobulin होती है?",["IgG","IgM","IgA","IgE"],"A","Easy"],
+["Which immunoglobulin is predominantly present in secretions?", "Secretions में मुख्य रूप से कौन-सी immunoglobulin पाई जाती है?",["IgG","IgA","IgM","IgD"],"C","Easy"],
+["Which antibody is mainly associated with allergic reactions?", "Allergic reactions से मुख्य रूप से कौन-सी antibody संबंधित है?",["IgM","IgE","IgG","IgD"],"B","Easy"],
+["Which immunoglobulin is present on the surface of naive B cells along with IgM?", "Naive B cells की surface पर IgM के साथ कौन-सी immunoglobulin होती है?",["IgD","IgA","IgE","IgG"],"A","Easy"],
+["Which organ filters blood and removes aged erythrocytes?", "कौन-सा organ blood को filter करता और aged RBCs हटाता है?",["Thymus","Spleen","Lymph node","Tonsil"],"B","Easy"],
+["Which leukocytes are major phagocytic cells in acute inflammation?", "Acute inflammation में प्रमुख phagocytic cells कौन हैं?",["Neutrophils","Basophils","Plasma cells","Eosinophils"],"A","Easy"],
+["Which cells are the main professional antigen-presenting cells?", "मुख्य professional antigen-presenting cells कौन हैं?",["RBCs","Dendritic cells","Platelets","Erythrocytes"],"B","Easy"],
+
+["What is the basic function of the immune system?", "Immune system का मूल कार्य क्या है?",["Oxygen transport","Defense against foreign substances","Hormone production","Blood clotting"],"B","Easy"],
+["Which molecule is recognized by an antibody?", "Antibody किस molecule को recognize करती है?",["Antigenic epitope","Hemoglobin","ATP only","Collagen only"],"A","Easy"],
+["The specific region of an antigen recognized by an antibody is called:", "Antigen के जिस specific region को antibody पहचानती है उसे क्या कहते हैं?",["Centromere","Epitope","Telomere","Codon"],"B","Easy"],
+["The antigen-binding part of an antibody is located in the:", "Antibody का antigen-binding भाग कहाँ स्थित होता है?",["Constant region","Variable region","Fc tail only","Hinge only"],"B","Easy"],
+["Which antibody region binds Fc receptors?", "Fc receptors से antibody का कौन-सा region bind करता है?",["Variable region","Fab region","Fc region","Epitope"],"C","Medium"],
+["What is the main function of complement component C3b?", "Complement component C3b का प्रमुख कार्य क्या है?",["Opsonization","Histamine synthesis","DNA replication","Antibody synthesis"],"A","Medium"],
+["Which complement fragment is a powerful chemotactic factor?", "कौन-सा complement fragment powerful chemotactic factor है?",["C3a","C5a","C1q","C9"],"B","Medium"],
+["Which complement complex causes membrane attack?", "कौन-सा complement complex membrane attack करता है?",["C1 complex","MAC","MHC-I","BCR"],"B","Easy"],
+["MAC stands for:", "MAC का full form क्या है?",["Major Antibody Complex","Membrane Attack Complex","Mucosal Antigen Cell","Molecular Activation Chain"],"B","Easy"],
+["Which complement pathway is activated directly by microbial surfaces?", "Microbial surfaces से कौन-सा complement pathway directly activate हो सकता है?",["Alternative pathway","Classical pathway","Intrinsic pathway","Extrinsic pathway"],"A","Medium"],
+
+["The classical complement pathway is typically initiated by:", "Classical complement pathway सामान्यतः किससे initiate होता है?",["Antigen-antibody complexes","RBCs","Insulin","Histamine alone"],"A","Easy"],
+["Which immunoglobulin is most efficient at activating the classical complement pathway?", "Classical complement pathway को activate करने में कौन-सी immunoglobulin सबसे efficient है?",["IgM","IgD","IgE","IgA"],"A","Medium"],
+["Which complement pathway uses mannose-binding lectin?", "Mannose-binding lectin किस pathway में कार्य करता है?",["Classical","Lectin","Alternative","Terminal"],"B","Medium"],
+["Which cells kill target cells by releasing perforin and granzymes?", "Perforin और granzymes release करके target cells को कौन मारता है?",["Cytotoxic T cells","RBCs","B cells only","Mast cells"],"A","Easy"],
+["CD8+ T cells are primarily:", "CD8+ T cells मुख्य रूप से क्या होते हैं?",["Helper cells","Cytotoxic cells","Plasma cells","Antibody molecules"],"B","Easy"],
+["CD4+ T cells mainly recognize antigen presented with:", "CD4+ T cells antigen को किस MHC के साथ recognize करते हैं?",["MHC class II","MHC class I","IgM","Complement C9"],"A","Easy"],
+["CD8+ T cells recognize antigen presented with:", "CD8+ T cells antigen को किस MHC के साथ recognize करते हैं?",["MHC class II","MHC class I","IgA","C3b"],"B","Easy"],
+["MHC class I molecules are expressed on:", "MHC class I molecules कहाँ expressed होते हैं?",["Most nucleated cells","Only RBCs","Only plasma cells","Only macrophages"],"A","Medium"],
+["MHC class II molecules are mainly expressed on:", "MHC class II molecules मुख्य रूप से किन cells पर होते हैं?",["Professional APCs","RBCs","Platelets","Skeletal muscle only"],"A","Easy"],
+["Which cell presents antigen through MHC II and is highly effective at initiating naive T-cell responses?", "MHC II के द्वारा antigen present करके naive T-cell response initiate करने में कौन highly effective है?",["Dendritic cell","RBC","Platelet","Erythrocyte"],"A","Medium"],
+
+["Which cytokine promotes differentiation of B cells into antibody-secreting cells?", "कौन-सा cytokine B-cell differentiation में सहायता करता है?",["IL-4","IL-10","IL-21","All may contribute"],"D","Hard"],
+["Which cytokine is strongly associated with fever and acute inflammation?", "कौन-सा cytokine fever और acute inflammation से strongly associated है?",["IL-1","IL-4","IL-7","IL-13"],"A","Easy"],
+["Which cytokine is a major endogenous pyrogen?", "Major endogenous pyrogen कौन है?",["IL-1","IL-2","IL-5","IL-8"],"A","Medium"],
+["Which cytokine is a major growth factor for T cells?", "T cells के लिए major growth factor कौन-सा cytokine है?",["IL-2","IL-3","IL-6","IL-10"],"A","Easy"],
+["IL-5 is particularly associated with activation of:", "IL-5 विशेष रूप से किसके activation से associated है?",["Eosinophils","RBCs","Platelets","Neutrophils only"],"A","Medium"],
+["Which cytokine is strongly associated with Th2 responses?", "कौन-सा cytokine Th2 response से strongly associated है?",["IL-4","IL-12","IFN-γ","TNF-α"],"A","Medium"],
+["Which cytokine promotes Th1 differentiation?", "कौन-सा cytokine Th1 differentiation को promote करता है?",["IL-12","IL-4","IL-5","IL-13"],"A","Medium"],
+["Which cytokine is characteristic of Th17 cells?", "Th17 cells का characteristic cytokine कौन-सा है?",["IL-17","IL-4","IL-5","IL-10"],"A","Easy"],
+["Which cytokine is strongly associated with regulatory T-cell function?", "Regulatory T-cell function से कौन-सा cytokine strongly associated है?",["IL-10","IL-17","IL-4","IL-8"],"A","Medium"],
+["Interferon-gamma is mainly associated with:", "Interferon-gamma मुख्य रूप से किससे associated है?",["Cell-mediated immunity and macrophage activation","IgE production only","RBC formation","Platelet aggregation"],"A","Medium"],
+
+["Which antibody class crosses the placenta most effectively?", "Placenta को सबसे effectively कौन-सी antibody cross करती है?",["IgG","IgM","IgA","IgE"],"A","Easy"],
+["Which immunoglobulin is a pentamer in its secreted form?", "Secreted form में कौन-सी immunoglobulin pentamer होती है?",["IgM","IgG","IgA","IgE"],"A","Easy"],
+["Secretory IgA is commonly found in:", "Secretory IgA सामान्यतः कहाँ मिलती है?",["Saliva and tears","Bone marrow only","Cytosol","RBC membrane"],"A","Easy"],
+["IgE is primarily involved in:", "IgE मुख्य रूप से किसमें involved है?",["Immediate hypersensitivity and helminth defense","Blood clotting","Oxygen transport","DNA repair"],"A","Easy"],
+["Which immunoglobulin has the longest serum half-life?", "Serum में longest half-life किस immunoglobulin की होती है?",["IgG","IgM","IgA","IgE"],"A","Medium"],
+["Which antibody is generally the most effective agglutinating antibody?", "कौन-सी antibody generally सबसे effective agglutinating antibody है?",["IgM","IgG","IgE","IgD"],"A","Medium"],
+["What is class switching?", "Class switching क्या है?",["Change in antibody isotype without changing antigen specificity","Change in antigen itself","Loss of B cells","Mutation of RBCs"],"A","Medium"],
+["Somatic hypermutation mainly contributes to:", "Somatic hypermutation मुख्य रूप से किसमें योगदान देता है?",["Affinity maturation","Complement activation only","T-cell deletion","Phagocytosis"],"A","Hard"],
+["Affinity maturation occurs mainly in:", "Affinity maturation मुख्य रूप से कहाँ होती है?",["Germinal centers","Thymic cortex","Bone cortex","RBC membrane"],"A","Hard"],
+["The antibody class most associated with mucosal immunity is:", "Mucosal immunity से सबसे अधिक associated antibody कौन-सी है?",["IgA","IgM","IgE","IgD"],"A","Easy"],
+
+["Which cells are responsible for immunological memory after vaccination?", "Vaccination के बाद immunological memory में कौन-सी cells responsible हैं?",["Memory B and T cells","RBCs","Platelets","Neutrophils only"],"A","Easy"],
+["A secondary immune response is usually:", "Secondary immune response सामान्यतः कैसी होती है?",["Faster and stronger","Slower and weaker","Absent","Non-specific only"],"A","Easy"],
+["The primary immune response is characterized initially by increased:", "Primary immune response में initially किस antibody में increase होता है?",["IgM","IgE only","IgA only","IgD only"],"A","Easy"],
+["Which cells provide long-term antibody production?", "Long-term antibody production में कौन-सी cells योगदान देती हैं?",["Long-lived plasma cells","Neutrophils","Basophils","RBCs"],"A","Medium"],
+["Clonal selection theory explains:", "Clonal selection theory क्या explain करती है?",["Activation and expansion of antigen-specific lymphocytes","RBC maturation","Platelet production","Hemoglobin synthesis"],"A","Medium"],
+["B-cell receptors are primarily:", "B-cell receptors मुख्य रूप से क्या होते हैं?",["Membrane-bound immunoglobulins","Complement proteins","Cytokines","MHC molecules only"],"A","Easy"],
+["T-cell receptors recognize:", "T-cell receptors क्या recognize करते हैं?",["Peptide antigen presented by MHC","Free antigen in all cases","Hemoglobin","Complement C9"],"A","Medium"],
+["T-cell receptor diversity is generated partly by:", "T-cell receptor diversity partly किस mechanism से generate होती है?",["V(D)J recombination","DNA replication only","Glycolysis","Translation only"],"A","Medium"],
+["B-cell receptor diversity is generated partly by:", "B-cell receptor diversity partly किस mechanism से generate होती है?",["V(D)J recombination","RNA splicing only","Mitosis only","Phagocytosis"],"A","Medium"],
+["Which enzyme is essential for V(D)J recombination?", "V(D)J recombination के लिए कौन-सा enzyme essential है?",["RAG1/RAG2","Amylase","Pepsin","DNA ligase only"],"A","Hard"],
+
+["Positive selection of T cells occurs mainly in the:", "T cells का positive selection मुख्य रूप से कहाँ होता है?",["Thymic cortex","Thymic medulla","Spleen","Lymph node"],"A","Hard"],
+["Negative selection of developing T cells mainly prevents:", "Developing T cells का negative selection मुख्य रूप से किसे रोकता है?",["Autoimmunity","Vaccination","Phagocytosis","Complement activation"],"A","Medium"],
+["AIRE protein in the thymus is important for:", "Thymus में AIRE protein का प्रमुख कार्य क्या है?",["Expression of tissue-restricted antigens for central tolerance","Antibody secretion","Complement activation","RBC production"],"A","Hard"],
+["Central tolerance of B cells occurs primarily in the:", "B cells की central tolerance मुख्य रूप से कहाँ होती है?",["Bone marrow","Spleen","Thymus","Lymph node"],"A","Medium"],
+["Peripheral tolerance helps prevent:", "Peripheral tolerance किसे prevent करने में सहायता करती है?",["Autoimmune reactions","Oxygen deficiency","Blood clotting","Hemolysis only"],"A","Easy"],
+["Regulatory T cells commonly express:", "Regulatory T cells commonly क्या express करती हैं?",["CD4 and CD25","CD8 only","CD19 only","CD56 only"],"A","Medium"],
+["A major transcription factor associated with Treg development is:", "Treg development से associated major transcription factor कौन है?",["FOXP3","RAG2","AIRE only","p53 only"],"A","Hard"],
+["Which lymphocyte is usually CD19-positive?", "कौन-सा lymphocyte सामान्यतः CD19-positive होता है?",["B cell","T cell","NK cell","Neutrophil"],"A","Easy"],
+["Which marker is characteristic of mature T lymphocytes?", "Mature T lymphocytes का characteristic marker कौन है?",["CD3","CD19","CD20 only","CD14"],"A","Easy"],
+["Which marker is commonly associated with NK cells?", "NK cells से commonly associated marker कौन है?",["CD16/CD56","CD3/CD4","CD19/CD20","CD14/CD15"],"A","Easy"],
+
+["Natural killer cells are especially important for killing:", "NK cells विशेष रूप से किन cells को kill करती हैं?",["Virus-infected and some tumor cells","RBCs only","Platelets only","Healthy neurons only"],"A","Easy"],
+["NK cells can recognize cells with reduced expression of:", "NK cells reduced expression of किस molecule को पहचानने में सक्षम होती हैं?",["MHC class I","IgA","C3b","IgM"],"A","Medium"],
+["Antibody-dependent cellular cytotoxicity is commonly mediated by NK cells through:", "ADCC में NK cells किस receptor का उपयोग करती हैं?",["CD16","CD3","CD4","CD19"],"A","Medium"],
+["Macrophages originate from circulating:", "Macrophages primarily किस circulating cells से originate होते हैं?",["Monocytes","Eosinophils","Basophils","Platelets"],"A","Easy"],
+["Which cell is the most efficient APC for naive T cells?", "Naive T cells के लिए सबसे efficient APC कौन है?",["Dendritic cell","Neutrophil","RBC","Platelet"],"A","Easy"],
+["Mast cells are important in:", "Mast cells किसमें important हैं?",["Immediate hypersensitivity","Antibody gene rearrangement","RBC maturation","Clotting factor synthesis"],"A","Easy"],
+["Eosinophils are especially important in defense against:", "Eosinophils विशेष रूप से किसके defense में important हैं?",["Helminths","RBCs","Viruses only","Platelets"],"A","Easy"],
+["Basophils contain significant amounts of:", "Basophils में significant amount में क्या पाया जाता है?",["Histamine","Hemoglobin","Insulin","Bile"],"A","Easy"],
+["Neutrophils are typically the first major leukocytes recruited during:", "Neutrophils आमतौर पर किस condition में early recruited होते हैं?",["Acute bacterial inflammation","Chronic antibody production","Memory formation only","Thymic selection"],"A","Medium"],
+["Which phagocyte produces reactive oxygen species during respiratory burst?", "Respiratory burst के दौरान reactive oxygen species कौन produce कर सकता है?",["Neutrophils","RBCs","Platelets","Plasma cells"],"A","Easy"],
+
+["What is opsonization?", "Opsonization क्या है?",["Coating of microbes to enhance phagocytosis","Destruction of RBCs","Formation of antibodies only","T-cell maturation"],"A","Easy"],
+["Which complement component is a major opsonin?", "Major complement opsonin कौन-सा component है?",["C3b","C1q only","C9 only","C5a only"],"A","Easy"],
+["Chemotaxis refers to:", "Chemotaxis का अर्थ क्या है?",["Directed movement of cells toward chemical signals","Antibody production","Cell division","Antigen mutation"],"A","Easy"],
+["Histamine is mainly responsible for:", "Histamine मुख्य रूप से किस effect के लिए responsible है?",["Vasodilation and increased vascular permeability","Antibody gene rearrangement","RBC synthesis","T-cell receptor formation"],"A","Medium"],
+["Which complement fragment causes mast-cell degranulation and vascular effects?", "कौन-सा complement fragment anaphylatoxin के रूप में कार्य करता है?",["C3a","C3b","C9","Factor B"],"A","Medium"],
+["Which complement fragment is considered the most potent anaphylatoxin?", "सबसे potent anaphylatoxin कौन-सा है?",["C5a","C1q","C3b","C9"],"A","Hard"],
+["Which complement protein binds antibody in the classical pathway?", "Classical pathway में antibody से कौन-सा complement component bind करता है?",["C1q","C3b","C5b","C9"],"A","Medium"],
+["Deficiency of terminal complement components predisposes particularly to infections with:", "Terminal complement deficiency से किस infection का risk बढ़ता है?",["Neisseria species","Staphylococcus only","Candida only","Mycobacteria only"],"A","Hard"],
+["C3 deficiency can lead to:", "C3 deficiency से क्या हो सकता है?",["Recurrent severe bacterial infections","Isolated IgE excess","Thymic enlargement only","Hemophilia"],"A","Hard"],
+["Which complement regulator prevents excessive complement activation on host cells?", "Host cells पर excessive complement activation को कौन regulate करता है?",["CD55/DAF","Hemoglobin","IgD","CD8"],"A","Hard"],
+
+["Type I hypersensitivity is mediated mainly by:", "Type I hypersensitivity मुख्य रूप से किससे mediated होती है?",["IgE","IgG","IgM","IgD"],"A","Easy"],
+["Type I hypersensitivity usually occurs:", "Type I hypersensitivity सामान्यतः कब होती है?",["Rapidly after re-exposure","Only after months","Only after vaccination","Only after tissue injury"],"A","Easy"],
+["Anaphylaxis is an example of:", "Anaphylaxis किस hypersensitivity का example है?",["Type I hypersensitivity","Type II","Type III","Type IV"],"A","Easy"],
+["Type II hypersensitivity is primarily mediated by:", "Type II hypersensitivity मुख्य रूप से किससे mediated होती है?",["Antibodies against cell-surface or matrix antigens","T cells only","IgE only","NK cells only"],"A","Medium"],
+["Autoimmune hemolytic anemia can involve:", "Autoimmune hemolytic anemia में कौन-सी hypersensitivity शामिल हो सकती है?",["Type II","Type I only","Type IV only","No immune mechanism"],"A","Medium"],
+["Type III hypersensitivity involves:", "Type III hypersensitivity में क्या involved होता है?",["Immune complex deposition","IgE-mediated mast-cell activation only","Direct T-cell killing only","RBC production"],"A","Medium"],
+["Serum sickness is classically associated with:", "Serum sickness classically किससे associated है?",["Type III hypersensitivity","Type I","Type II only","Type IV only"],"A","Medium"],
+["Type IV hypersensitivity is primarily mediated by:", "Type IV hypersensitivity मुख्य रूप से किससे mediated होती है?",["T cells","IgE","IgM","Complement alone"],"A","Easy"],
+["Contact dermatitis is an example of:", "Contact dermatitis किस hypersensitivity का example है?",["Type IV","Type I","Type II","Type III"],"A","Easy"],
+["Tuberculin skin test represents mainly:", "Tuberculin skin test मुख्य रूप से किस hypersensitivity को दर्शाता है?",["Type IV","Type I","Type II","Type III"],"A","Medium"],
+
+["Rheumatoid arthritis is best described as:", "Rheumatoid arthritis को best किस रूप में describe किया जाता है?",["Autoimmune disease","Primary immunodeficiency","Allergic disease only","Congenital infection"],"A","Easy"],
+["Systemic lupus erythematosus is associated with:", "SLE किससे associated है?",["Autoantibodies and immune complexes","IgE only","Absence of antibodies","Only neutrophil deficiency"],"A","Easy"],
+["Which autoantibody is strongly associated with SLE?", "SLE से strongly associated autoantibody कौन-सी है?",["Anti-dsDNA","Anti-CCP only","Anti-GBM only","Anti-mitochondrial only"],"A","Medium"],
+["Which antibody is strongly associated with rheumatoid arthritis?", "Rheumatoid arthritis से कौन-सी antibody strongly associated है?",["Anti-CCP","Anti-dsDNA only","Anti-GBM","Anti-AChR"],"A","Medium"],
+["Myasthenia gravis is associated with antibodies against:", "Myasthenia gravis में antibodies किसके विरुद्ध होती हैं?",["Acetylcholine receptor","Insulin receptor","MHC I","C3"],"A","Medium"],
+["Graves disease involves antibodies that stimulate the:", "Graves disease में antibodies किस receptor को stimulate करती हैं?",["TSH receptor","Insulin receptor","Acetylcholine receptor","Fc receptor"],"A","Medium"],
+["Hashimoto thyroiditis is an example of:", "Hashimoto thyroiditis किसका example है?",["Autoimmune disease","Primary immunodeficiency","Type I allergy only","Parasitic infection"],"A","Easy"],
+["Goodpasture syndrome involves antibodies against:", "Goodpasture syndrome में antibodies किसके विरुद्ध होती हैं?",["Glomerular and alveolar basement membrane","RBC membrane only","Thyroid receptor","Platelet factor"],"A","Hard"],
+["Multiple sclerosis primarily involves immune-mediated damage to:", "Multiple sclerosis में immune-mediated damage मुख्य रूप से किसे होता है?",["Myelin in the CNS","RBCs","Platelets","Renal tubules only"],"A","Medium"],
+["Type 1 diabetes mellitus involves autoimmune destruction of:", "Type 1 diabetes में autoimmune destruction किस cells का होता है?",["Pancreatic beta cells","Alpha cells only","RBCs","Neutrophils"],"A","Easy"],
+
+["SCID stands for:", "SCID का full form क्या है?",["Severe Combined Immunodeficiency","Severe Cellular Infection Disorder","Systemic Complement Immune Disease","Specific Cytokine Immunodeficiency"],"A","Easy"],
+["SCID is characterized by severe defects in:", "SCID में severe defects किसमें होते हैं?",["Adaptive immunity","Red blood cells","Platelets","Coagulation factors only"],"A","Medium"],
+["X-linked agammaglobulinemia is caused by mutation in:", "X-linked agammaglobulinemia किस gene/protein defect से associated है?",["BTK","FOXP3","AIRE","RAG only"],"A","Hard"],
+["X-linked agammaglobulinemia mainly results in deficiency of:", "X-linked agammaglobulinemia में मुख्य deficiency किसकी होती है?",["Mature B cells and immunoglobulins","T cells only","Neutrophils only","Complement C9 only"],"A","Medium"],
+["DiGeorge syndrome is associated with abnormal development of the:", "DiGeorge syndrome में किस organ का development abnormal होता है?",["Thymus","Spleen only","Liver","Kidney"],"A","Medium"],
+["A major consequence of DiGeorge syndrome is deficiency of:", "DiGeorge syndrome में प्रमुख deficiency किसकी हो सकती है?",["T cells","RBCs","Platelets","Hemoglobin"],"A","Easy"],
+["Chronic granulomatous disease involves defective:", "Chronic granulomatous disease में defect किस process में होता है?",["Respiratory burst","Antibody class switching only","T-cell receptor binding","Complement C9 synthesis only"],"A","Medium"],
+["Chronic granulomatous disease is commonly associated with recurrent infections by:", "CGD में recurrent infections किन organisms से हो सकते हैं?",["Catalase-positive organisms","All viruses only","Only helminths","Only RBC parasites"],"A","Hard"],
+["Complement deficiency is an example of:", "Complement deficiency किस प्रकार की condition है?",["Primary immunodeficiency when inherited","Autoimmune disease always","Allergy always","Cancer always"],"A","Easy"],
+["HIV primarily infects cells expressing:", "HIV primarily किन cells को infect करता है?",["CD4","CD8 only","CD19 only","CD16 only"],"A","Easy"],
+
+["The major route of HIV transmission is through:", "HIV transmission का major route क्या है?",["Blood and sexual exposure","Casual touching","Mosquito bites","Sharing food"],"A","Easy"],
+["AIDS is caused by:", "AIDS किससे caused होता है?",["HIV","HBV","HCV","EBV"],"A","Easy"],
+["Which viral enzyme converts viral RNA into DNA?", "कौन-सा viral enzyme viral RNA को DNA में convert करता है?",["Reverse transcriptase","Protease","Integrase","DNA polymerase"],"A","Medium"],
+["Which HIV enzyme integrates viral DNA into the host genome?", "कौन-सा HIV enzyme viral DNA को host genome में integrate करता है?",["Integrase","Protease","Reverse transcriptase","Helicase"],"A","Medium"],
+["Which immune response is central to protection against intracellular pathogens?", "Intracellular pathogens के विरुद्ध कौन-सी immunity central है?",["Cell-mediated immunity","Humoral immunity only","Complement only","IgE only"],"A","Medium"],
+["Humoral immunity is primarily mediated by:", "Humoral immunity मुख्य रूप से किससे mediated होती है?",["B cells and antibodies","Neutrophils only","CD8 cells only","Platelets"],"A","Easy"],
+["Cell-mediated immunity is primarily mediated by:", "Cell-mediated immunity मुख्य रूप से किससे mediated होती है?",["T lymphocytes","B cells only","RBCs","Platelets"],"A","Easy"],
+["Which immune response is particularly important against extracellular bacteria?", "Extracellular bacteria के विरुद्ध कौन-सी immune response important है?",["Antibody and complement-mediated immunity","CD8 cytotoxicity only","IgE only","NK cells only"],"A","Medium"],
+["Which immune response is especially important against helminths?", "Helminths के विरुद्ध कौन-सी response important है?",["Th2/IgE/eosinophil response","Th1 only","CD8 only","IgM only"],"A","Medium"],
+["Which immune response is especially important against many viruses?", "Many viruses के विरुद्ध कौन-सी response important है?",["Type I interferons and cytotoxic T cells","IgE only","Eosinophils only","Platelets"],"A","Medium"],
+
+["Interferon-alpha and interferon-beta are classified as:", "Interferon-alpha और beta किस type के interferons हैं?",["Type I interferons","Type II interferon","Type III antibodies","Complement proteins"],"A","Easy"],
+["Interferon-gamma is classified as:", "Interferon-gamma किस type का interferon है?",["Type II interferon","Type I interferon","Immunoglobulin","Complement protein"],"A","Easy"],
+["The main function of interferon-gamma includes:", "Interferon-gamma का प्रमुख function क्या है?",["Macrophage activation","IgE degradation","RBC formation","Platelet production"],"A","Medium"],
+["Which cytokine is a major mediator of septic shock?", "Septic shock में कौन-सा cytokine major mediator हो सकता है?",["TNF-alpha","IL-4","IL-5","IL-13"],"A","Hard"],
+["IL-8 is primarily known for recruiting:", "IL-8 मुख्य रूप से किसे recruit करता है?",["Neutrophils","B cells","RBCs","Platelets"],"A","Medium"],
+["Which molecule is a major acute-phase protein?", "Major acute-phase protein कौन-सा है?",["C-reactive protein","Hemoglobin","Albumin only","Insulin"],"A","Easy"],
+["CRP is produced mainly by the:", "CRP मुख्य रूप से किस organ द्वारा produced होता है?",["Liver","Thymus","Spleen","Bone marrow"],"A","Easy"],
+["Which acute-phase protein can activate complement?", "कौन-सा acute-phase protein complement activate कर सकता है?",["CRP","Hemoglobin","Insulin","Myosin"],"A","Medium"],
+["The innate immune response is generally:", "Innate immune response सामान्यतः कैसी होती है?",["Rapid and non-specific","Slow and highly antigen-specific","Dependent on memory cells","Only antibody-mediated"],"A","Easy"],
+["Adaptive immunity is characterized by:", "Adaptive immunity की characteristic क्या है?",["Specificity and immunological memory","No specificity","No lymphocytes","Immediate response only"],"A","Easy"],
+
+["The skin acts as an example of:", "Skin किस प्रकार की immune defense का example है?",["Physical barrier of innate immunity","Adaptive antibody","Complement only","Autoimmunity"],"A","Easy"],
+["Lysozyme is found in:", "Lysozyme कहाँ पाया जाता है?",["Tears and saliva","Hemoglobin","Bone marrow only","RBC nucleus"],"A","Easy"],
+["Lysozyme primarily damages bacterial:", "Lysozyme bacterial किस component को damage करता है?",["Peptidoglycan","DNA only","Lipid membrane only","RNA only"],"A","Medium"],
+["The normal microbiota can protect against pathogens by:", "Normal microbiota pathogens से कैसे protect कर सकती है?",["Colonization resistance","Producing RBCs","Activating T cells only","Making hemoglobin"],"A","Medium"],
+["Toll-like receptors recognize:", "Toll-like receptors क्या recognize करते हैं?",["Microbial-associated molecular patterns","Antibodies only","Hemoglobin only","Hormones only"],"A","Medium"],
+["Lipopolysaccharide is a component of:", "Lipopolysaccharide किस organism का important component है?",["Gram-negative bacterial outer membrane","Gram-positive capsule only","Viruses","Fungi only"],"A","Easy"],
+["TLR4 recognizes primarily:", "TLR4 primarily किसे recognize करता है?",["Lipopolysaccharide","Double-stranded RNA only","Flagellin only","Peptidoglycan only"],"A","Hard"],
+["TLR3 recognizes:", "TLR3 किस microbial component को recognize करता है?",["Double-stranded RNA","LPS","Flagellin","Peptidoglycan"],"A","Hard"],
+["TLR5 recognizes:", "TLR5 किसे recognize करता है?",["Flagellin","LPS","dsRNA","CpG DNA only"],"A","Hard"],
+["TLR9 recognizes:", "TLR9 किस microbial component को recognize करता है?",["Unmethylated CpG DNA","LPS","Flagellin","dsRNA"],"A","Hard"],
+
+["A vaccine is designed primarily to induce:", "Vaccine का primary उद्देश्य क्या है?",["Protective adaptive immunity","Disease itself","Permanent inflammation","Autoimmunity"],"A","Easy"],
+["Live attenuated vaccines contain organisms that are:", "Live attenuated vaccines में organisms कैसे होते हैं?",["Weakened but immunogenic","Always dead","Only purified antibodies","Only toxins"],"A","Easy"],
+["Inactivated vaccines contain pathogens that are:", "Inactivated vaccines में pathogens कैसे होते हैं?",["Killed or inactivated","Fully virulent","Only bacterial DNA","Only antibodies"],"A","Easy"],
+["Toxoid vaccines are prepared from:", "Toxoid vaccines किससे prepared होती हैं?",["Inactivated bacterial toxins","Live viruses","RBCs","Complement proteins"],"A","Easy"],
+["A booster dose primarily helps to:", "Booster dose मुख्य रूप से क्या करती है?",["Enhance immune memory and antibody response","Destroy memory cells","Suppress all immunity","Cause primary infection"],"A","Medium"],
+["Passive immunity involves transfer of:", "Passive immunity में किसका transfer होता है?",["Preformed antibodies","Memory T cells only","Bone marrow","Antigens only"],"A","Easy"],
+["An example of natural passive immunity is:", "Natural passive immunity का example क्या है?",["Maternal IgG transferred across placenta","Vaccination","Natural infection followed by memory","Antibiotic therapy"],"A","Easy"],
+["An example of artificial passive immunity is:", "Artificial passive immunity का example क्या है?",["Administration of immunoglobulin","Vaccination with toxoid","Natural infection","Exposure to sunlight"],"A","Easy"],
+["An example of active natural immunity is:", "Active natural immunity का example क्या है?",["Immunity after infection","Injected immunoglobulin","Maternal IgG","Antibody infusion"],"A","Easy"],
+["An example of active artificial immunity is:", "Active artificial immunity का example क्या है?",["Vaccination","Maternal antibody","Antibody injection","Placental transfer"],"A","Easy"],
+
+["Which immunoglobulin is dominant in breast milk?", "Breast milk में dominant immunoglobulin कौन-सी है?",["Secretory IgA","IgM","IgE","IgD"],"A","Easy"],
+["Colostrum is particularly rich in:", "Colostrum विशेष रूप से किसमें rich होता है?",["Secretory IgA","IgE","IgD","C9"],"A","Easy"],
+["The J chain is associated with polymeric:", "J chain polymeric किस immunoglobulins से associated है?",["IgM and IgA","IgG only","IgE only","IgD only"],"A","Medium"],
+["The secretory component mainly protects IgA from:", "Secretory component IgA को किससे protect करता है?",["Proteolytic degradation","Complement activation","DNA damage","Phagocytosis"],"A","Medium"],
+["Which immunoglobulin has four subclasses in humans?", "Humans में किस immunoglobulin की four subclasses होती हैं?",["IgG","IgA","IgM","IgE"],"A","Easy"],
+["Which immunoglobulin has two major subclasses in humans?", "Humans में किस immunoglobulin की two major subclasses होती हैं?",["IgA","IgM","IgD","IgE"],"A","Medium"],
+["Which antibody is most efficient in activating classical complement on a per-molecule basis?", "Per molecule classical complement activation में कौन सबसे efficient है?",["IgM","IgG4","IgA","IgE"],"A","Hard"],
+["IgG can cross the placenta using:", "IgG placenta को cross करने के लिए किस receptor का उपयोग करती है?",["FcRn","CD4","CD8","TLR4"],"A","Hard"],
+["The Fc portion of IgG is important for:", "IgG का Fc portion किसमें important है?",["Effector functions and Fc receptor binding","Antigen gene rearrangement","DNA synthesis","Ribosome formation"],"A","Medium"],
+["Fab fragments of antibodies contain:", "Antibody के Fab fragments में क्या होता है?",["Antigen-binding sites","Fc receptors","Complement C9","T-cell receptors"],"A","Easy"],
+
+["Which laboratory test detects antigen-antibody precipitation in a gel?", "Gel में antigen-antibody precipitation detect करने वाला test कौन-सा है?",["Immunodiffusion","PCR","Gram stain","CBC"],"A","Medium"],
+["ELISA is commonly used to detect:", "ELISA commonly किसे detect करने के लिए use होता है?",["Antigen or antibody","RBC count only","Electrolytes only","DNA sequence only"],"A","Easy"],
+["Western blot is mainly used to detect:", "Western blot मुख्य रूप से क्या detect करता है?",["Specific proteins","Glucose","Electrolytes","Whole cells only"],"A","Easy"],
+["Flow cytometry is especially useful for analyzing:", "Flow cytometry किसके analysis में useful है?",["Cell surface markers and cell populations","Serum sodium only","Blood pressure","DNA sequence only"],"A","Medium"],
+["CD4 count is clinically important in monitoring:", "CD4 count monitoring में clinically important है:",["HIV infection","Diabetes only","Hypertension","Anemia only"],"A","Easy"],
+["Immunofluorescence uses:", "Immunofluorescence में क्या use होता है?",["Fluorescently labeled antibodies","Radioactive glucose only","Gram stain only","Hemoglobin"],"A","Easy"],
+["Direct immunofluorescence detects:", "Direct immunofluorescence क्या detect करती है?",["Antigen in tissue using labeled antibody","Serum antibody using unlabeled antibody","RBC count","Bacterial motility"],"A","Medium"],
+["Indirect immunofluorescence is commonly used to detect:", "Indirect immunofluorescence commonly किसे detect करती है?",["Patient antibodies","RBC morphology","Platelet count","Hemoglobin"],"A","Medium"],
+["A titer refers to:", "Antibody titer का अर्थ क्या है?",["Relative concentration of a detectable antibody","Total RBC count","Blood pressure","Cell size"],"A","Easy"],
+["Agglutination refers to:", "Agglutination का अर्थ क्या है?",["Clumping of particulate antigens by antibodies","Dissolution of proteins","DNA replication","Cell division"],"A","Easy"]
+];
+
+const letters=["A","B","C","D"];
+const quiz=document.getElementById("quiz");
+
+function render(){
+quiz.innerHTML="";
+questions.forEach((q,i)=>{
+const [en,hi,opts,ans,diff]=q;
+const card=document.createElement("article");
+card.className="card";
+card.dataset.index=i;
+card.innerHTML=`
+<div class="qtop">
+<span class="badge">Question ${i+1}</span>
+<span class="difficulty">${diff}</span>
+</div>
+<div class="question">${en}</div>
+<div class="hindi">${hi}</div>
+<div class="options">
+${opts.map((o,j)=>`
+<button class="option" data-letter="${letters[j]}" data-correct="${ans}" onclick="checkAnswer(${i},'${letters[j]}',this)">
+<span>☐</span><span><b>${letters[j]}.</b> ${o}</span>
+</button>`).join("")}
+</div>
+<div class="answer" id="answer-${i}">Answer: __________</div>
+`;
+quiz.appendChild(card);
+});
+buildKey();
+updateStats();
+}
+
+function checkAnswer(i,choice,btn){
+const card=document.querySelector(`.card[data-index="${i}"]`);
+if(card.dataset.answered==="true")return;
+card.dataset.answered="true";
+const q=questions[i];
+const ans=q[3];
+const buttons=card.querySelectorAll(".option");
+buttons.forEach(b=>{
+b.classList.add("disabled");
+if(b.dataset.letter===ans)b.classList.add("correct");
+});
+if(choice!==ans)btn.classList.add("wrong");
+const answer=card.querySelector(".answer");
+const correctIndex=letters.indexOf(ans);
+answer.innerHTML=`Answer: <strong>${ans}. ${q[2][correctIndex]}</strong>`;
+updateStats();
+}
+
+function updateStats(){
+let attempted=0,correct=0;
+document.querySelectorAll(".card").forEach(card=>{
+if(card.dataset.answered==="true"){
+attempted++;
+const answer=card.querySelector(".option.correct");
+const selected=card.querySelector(".option.wrong");
+if(!selected)correct++;
+}
+});
+document.getElementById("attempted").textContent=attempted;
+document.getElementById("correctCount").textContent=correct;
+const pct=Math.round(attempted/questions.length*100);
+document.getElementById("progressText").textContent=pct+"%";
+document.getElementById("progressBar").style.width=pct+"%";
+}
+
+function buildKey(){
+const grid=document.getElementById("answerGrid");
+grid.innerHTML=questions.map((q,i)=>`
+<div class="key-item"><b>Q${i+1}</b> → ${q[3]}</div>
+`).join("");
+}
+
+function showAllAnswers(){
+questions.forEach((q,i)=>{
+const card=document.querySelector(`.card[data-index="${i}"]`);
+const ans=q[3],idx=letters.indexOf(ans);
+card.querySelector(".answer").innerHTML=`Answer: <strong>${ans}. ${q[2][idx]}</strong>`;
+card.querySelectorAll(".option").forEach(b=>{
+if(b.dataset.letter===ans)b.classList.add("correct");
+});
+});
+}
+
+function hideAllAnswers(){
+questions.forEach((q,i)=>{
+const card=document.querySelector(`.card[data-index="${i}"]`);
+card.querySelector(".answer").innerHTML="Answer: __________";
+card.querySelectorAll(".option").forEach(b=>{
+b.classList.remove("correct","wrong","disabled");
+});
+delete card.dataset.answered;
+});
+updateStats();
+}
+
+function redoQuiz(){
+if(confirm("Reset all answers? / सभी answers reset करें?")){
+hideAllAnswers();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+}
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+document.getElementById("search").addEventListener("input",function(){
+const term=this.value.toLowerCase().trim();
+document.querySelectorAll(".card").forEach(card=>{
+card.classList.toggle("hidden",term && !card.innerText.toLowerCase().includes(term));
+});
+});
+
+async function copyAnswerKey(){
+const text=questions.map((q,i)=>`Q${i+1} → ${q[3]}`).join("\n");
+try{
+await navigator.clipboard.writeText(text);
+alert("Answer key copied successfully!");
+}catch(e){
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+document.execCommand("copy");
+area.remove();
+alert("Answer key copied successfully!");
+}
+}
+
+document.getElementById("totalQ").textContent=questions.length;
+render();
+</script></body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Human Anatomy & Physiology - 110 MCQs</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#0b1020,#121826 55%,#1e293b);color:#fff;min-height:100vh}
+.container{max-width:1100px;margin:auto;padding:20px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,212,255,.25);padding:18px}
+.header-inner{max-width:1100px;margin:auto}
+h1{margin:0;color:#00d4ff;font-size:clamp(22px,5vw,36px)}
+.subtitle{color:#b8c7d9;margin:7px 0 15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:8px 13px;border-radius:20px;font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input{flex:1;min-width:220px;padding:13px 16px;border-radius:12px;border:1px solid rgba(0,212,255,.35);background:rgba(255,255,255,.08);color:white;outline:none}
+input::placeholder{color:#9ba9ba}
+button{border:0;border-radius:10px;padding:11px 15px;background:#00d4ff;color:#061018;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(0,212,255,.4)}
+.secondary{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.18)}
+.progress{height:7px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.progress-bar{height:100%;width:0;background:#00d4ff;transition:.3s}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 10px 35px rgba(0,0,0,.25);transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.45)}
+.badge{display:inline-block;background:rgba(0,212,255,.15);color:#00d4ff;border:1px solid rgba(0,212,255,.35);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:bold;margin-bottom:14px}
+.question{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.hindi{font-size:15px;color:#b9c7d8;margin-bottom:16px;line-height:1.5}
+.option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.18);color:white;font-size:15px;cursor:pointer}
+.option:hover{border-color:#00d4ff;background:rgba(0,212,255,.08)}
+.option.correct{background:rgba(0,255,136,.16);border-color:#00ff88;color:#7dffb5}
+.option.wrong{background:rgba(255,77,109,.18);border-color:#ff4d6d;color:#ff9bad}
+.answer{margin-top:15px;padding:11px 14px;border-left:4px solid #00ff88;background:rgba(0,255,136,.08);border-radius:8px;color:#caffdf;font-weight:700}
+.hidden{display:none}
+#key{margin-top:35px;padding:25px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.key-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:15px}
+.key-item{padding:8px;background:rgba(0,0,0,.2);border-radius:8px;text-align:center}
+footer{text-align:center;padding:35px;color:#91a0b4}
+@media(max-width:600px){
+.container{padding:12px}.card{padding:17px}.question{font-size:16px}
+.controls{display:block}.controls>*{width:100%;margin-bottom:8px}
+input{min-width:0}.stats{font-size:12px}
+}
+</style>
+</head>
+<body><header>
+<div class="header-inner">
+<h1>Human Anatomy & Physiology</h1>
+<div class="subtitle">मानव शरीर रचना विज्ञान एवं शरीर क्रिया विज्ञान — 110 Exam-Oriented MCQs</div>
+<div class="stats">
+<div class="stat">Total Questions: <b>110</b></div>
+<div class="stat">Answered: <b id="answered">0</b></div>
+<div class="stat">Progress: <b id="counter">0 / 110</b></div>
+</div>
+</div>
+</header><main class="container">
+<div class="controls">
+<input id="search" type="text" placeholder="Search questions / प्रश्न खोजें...">
+<button onclick="redoQuiz()">↻ Redo</button>
+<button onclick="showAll()">✓ Show All Answers</button>
+<button onclick="hideAll()">✓ Hide All Answers</button>
+<button class="secondary" onclick="toggleDark()">☾ Dark Mode</button>
+<button class="secondary" onclick="topPage()">↑ Back To Top</button>
+</div><div class="progress"><div class="progress-bar" id="progress"></div></div>
+<div id="quiz"></div><section id="key">
+<h2>FULL ANSWER KEY</h2>
+<button onclick="copyKey()">COPY ANSWER KEY</button>
+<div class="key-grid" id="answerKey"></div>
+</section>
+</main><footer>Human Anatomy & Physiology Interactive MCQ Quiz • 110 Questions</footer><script>
+const questions=[
+["Which level of organization is the basic structural and functional unit of the human body?","मानव शरीर की संरचनात्मक और क्रियात्मक मूल इकाई कौन-सी है?",["Cell / कोशिका","Tissue / ऊतक","Organ / अंग","System / तंत्र"],"A"],
+["Which anatomical plane divides the body into right and left portions?","कौन-सा शारीरिक तल शरीर को दाएँ और बाएँ भागों में विभाजित करता है?",["Transverse / अनुप्रस्थ","Sagittal / सैजिटल","Frontal / ललाट","Oblique / तिरछा"],"B"],
+["The maintenance of a relatively stable internal environment is called:","आंतरिक वातावरण को अपेक्षाकृत स्थिर बनाए रखने की प्रक्रिया कहलाती है:",["Metabolism / चयापचय","Adaptation / अनुकूलन","Homeostasis / समस्थिति","Growth / वृद्धि"],"C"],
+["Which tissue covers external surfaces and lines body cavities?","कौन-सा ऊतक बाहरी सतहों को ढकता और शरीर की गुहाओं को अस्तर देता है?",["Epithelial / उपकला","Connective / संयोजी","Muscular / पेशीय","Nervous / तंत्रिका"],"A"],
+["Which connective tissue stores fat?","कौन-सा संयोजी ऊतक वसा का भंडारण करता है?",["Cartilage / उपास्थि","Adipose / वसामय","Bone / अस्थि","Blood / रक्त"],"B"],
+["Which muscle type is voluntary and attached to bones?","कौन-सी मांसपेशी ऐच्छिक होती है और हड्डियों से जुड़ी रहती है?",["Cardiac / हृदय","Smooth / चिकनी","Skeletal / कंकालीय","Visceral / आंतरिक"],"C"],
+["The functional unit of the nervous system is the:","तंत्रिका तंत्र की क्रियात्मक इकाई है:",["Neuron / न्यूरॉन","Nephron / नेफ्रॉन","Osteon / ऑस्टिओन","Alveolus / वायुकोष्ठ"],"A"],
+["Which organelle is primarily responsible for ATP production?","ATP उत्पादन के लिए मुख्य रूप से कौन-सा कोशिकांग उत्तरदायी है?",["Golgi apparatus / गोल्जी तंत्र","Ribosome / राइबोसोम","Lysosome / लाइसोसोम","Mitochondrion / माइटोकॉन्ड्रिया"],"D"],
+["DNA is primarily located in the:","DNA मुख्यतः कहाँ पाया जाता है?",["Nucleus / केंद्रक","Lysosome / लाइसोसोम","Golgi body / गोल्जी काय","Centrosome / सेंट्रोसोम"],"A"],
+["Which organelle is the major site of protein synthesis?","प्रोटीन संश्लेषण का प्रमुख स्थान कौन-सा कोशिकांग है?",["Mitochondria / माइटोकॉन्ड्रिया","Ribosome / राइबोसोम","Lysosome / लाइसोसोम","Peroxisome / पेरॉक्सीसोम"],"B"],
+
+["The adult human skeleton normally contains approximately how many bones?","वयस्क मानव कंकाल में सामान्यतः कितनी हड्डियाँ होती हैं?",["196","206","216","226"],"B"],
+["Which is the longest bone in the human body?","मानव शरीर की सबसे लंबी हड्डी कौन-सी है?",["Tibia / टिबिया","Humerus / ह्यूमरस","Femur / फीमर","Fibula / फिबुला"],"C"],
+["Which is the smallest bone in the human body?","मानव शरीर की सबसे छोटी हड्डी कौन-सी है?",["Stapes / स्टेप्स","Malleus / मैलियस","Incus / इन्कस","Patella / पटेला"],"A"],
+["The kneecap is called the:","घुटने की टोपी को क्या कहते हैं?",["Scapula / स्कैपुला","Patella / पटेला","Clavicle / हंसली","Talus / टैलस"],"B"],
+["Which bone forms the forehead?","माथे का निर्माण कौन-सी हड्डी करती है?",["Frontal bone / ललाट अस्थि","Parietal bone / पार्श्विका अस्थि","Occipital bone / पश्चकपाल अस्थि","Temporal bone / कनपटी अस्थि"],"A"],
+["The vertebral column in an adult normally has how many vertebrae?","वयस्क में कशेरुक स्तंभ में सामान्यतः कितनी कशेरुकाएँ होती हैं?",["26 separate bones","33 vertebrae","30 vertebrae","24 vertebrae"],"B"],
+["How many pairs of ribs are normally present in humans?","मनुष्य में सामान्यतः पसलियों के कितने जोड़े होते हैं?",["10","11","12","13"],"C"],
+["Which ribs are called true ribs?","कौन-सी पसलियाँ true ribs कहलाती हैं?",["First 7 pairs / पहले 7 जोड़े","First 5 pairs / पहले 5 जोड़े","Last 5 pairs / अंतिम 5 जोड़े","Pairs 8–12"],"A"],
+["The shoulder girdle consists mainly of the:","कंधे की मेखला मुख्यतः किन हड्डियों से बनी होती है?",["Femur and tibia / फीमर व टिबिया","Radius and ulna / रेडियस व अल्ना","Clavicle and scapula / हंसली व स्कैपुला","Sternum and ribs / उरोस्थि व पसलियाँ"],"C"],
+["Which bone is commonly known as the collarbone?","कौन-सी हड्डी collarbone कहलाती है?",["Scapula / स्कैपुला","Clavicle / हंसली","Sternum / उरोस्थि","Radius / रेडियस"],"B"],
+
+["A joint is best defined as a place where:","जोड़ की सर्वोत्तम परिभाषा क्या है?",["Muscles attach to skin / मांसपेशियाँ त्वचा से जुड़ती हैं","Two or more bones meet / दो या अधिक हड्डियाँ मिलती हैं","Nerves meet muscles / नसें मांसपेशियों से मिलती हैं","Blood vessels branch / रक्त वाहिकाएँ शाखित होती हैं"],"B"],
+["Which type of joint permits the greatest range of movement?","कौन-सा जोड़ सबसे अधिक गति की अनुमति देता है?",["Fibrous joint / तंतुमय जोड़","Ball-and-socket joint / गेंद-और-कटोरी जोड़","Suture / स्यूचर","Cartilaginous joint / उपास्थीय जोड़"],"B"],
+["The elbow is primarily a:","कोहनी मुख्यतः किस प्रकार का जोड़ है?",["Hinge joint / कब्जा जोड़","Pivot joint / धुरी जोड़","Ball-and-socket / गेंद-और-कटोरी","Plane joint / समतल जोड़"],"A"],
+["The joint between atlas and axis is a:","एटलस और एक्सिस के बीच का जोड़ कौन-सा है?",["Hinge / कब्जा","Pivot / धुरी","Saddle / काठी","Condyloid / अंडाकार"],"B"],
+["Which joint is found at the shoulder?","कंधे में कौन-सा जोड़ पाया जाता है?",["Ball-and-socket / गेंद-और-कटोरी","Hinge / कब्जा","Pivot / धुरी","Fibrous / तंतुमय"],"A"],
+["Synovial fluid mainly helps to:","साइनोवियल द्रव मुख्यतः किसमें सहायता करता है?",["Produce red cells / लाल कोशिकाएँ बनाना","Reduce friction / घर्षण कम करना","Digest proteins / प्रोटीन पचाना","Transmit impulses / आवेग भेजना"],"B"],
+["The cartilage covering the ends of bones in a synovial joint is mainly:","साइनोवियल जोड़ में हड्डियों के सिरों को ढकने वाला उपास्थि मुख्यतः है:",["Elastic cartilage / लोचदार उपास्थि","Fibrocartilage / तंतुपट उपास्थि","Hyaline cartilage / हायलिन उपास्थि","Calcified cartilage / कैल्सीफाइड उपास्थि"],"C"],
+["Which movement decreases the angle between two bones?","दो हड्डियों के बीच कोण को कम करने वाली गति है:",["Extension / विस्तार","Flexion / मोड़","Abduction / अपवर्तन","Rotation / घूर्णन"],"B"],
+
+["Which muscle is the main muscle of inspiration?","श्वास अंदर लेने की मुख्य मांसपेशी कौन-सी है?",["Diaphragm / डायाफ्राम","Rectus abdominis / रेक्टस एब्डोमिनिस","Trapezius / ट्रेपेज़ियस","Biceps / बाइसेप्स"],"A"],
+["Skeletal muscle is generally:","कंकालीय मांसपेशी सामान्यतः कैसी होती है?",["Involuntary and non-striated","Voluntary and striated / ऐच्छिक एवं धारित","Involuntary and striated","Voluntary and non-striated"],"B"],
+["The functional unit of skeletal muscle contraction is the:","कंकालीय मांसपेशी के संकुचन की क्रियात्मक इकाई है:",["Neuron / न्यूरॉन","Sarcomere / सार्कोमियर","Osteon / ऑस्टिओन","Nephron / नेफ्रॉन"],"B"],
+["Which protein binds calcium during skeletal muscle contraction?","कंकालीय मांसपेशी संकुचन में कैल्शियम किस प्रोटीन से जुड़ता है?",["Myosin / मायोसिन","Actin / एक्टिन","Troponin / ट्रोपोनिन","Titin / टाइटिन"],"C"],
+["The neurotransmitter released at the neuromuscular junction is:","न्यूरोमस्कुलर जंक्शन पर कौन-सा न्यूरोट्रांसमीटर निकलता है?",["Dopamine / डोपामिन","Acetylcholine / एसीटाइलकोलीन","Serotonin / सेरोटोनिन","GABA"],"B"],
+["Which muscle is found in the wall of the intestine?","आंत की दीवार में कौन-सी मांसपेशी पाई जाती है?",["Skeletal / कंकालीय","Cardiac / हृदय","Smooth / चिकनी","Striated voluntary"],"C"],
+["Cardiac muscle is found in the:","हृदय की मांसपेशी कहाँ पाई जाती है?",["Heart / हृदय","Stomach / पेट","Urinary bladder / मूत्राशय","Tongue / जीभ"],"A"],
+
+["The normal adult human heart has:","वयस्क मानव हृदय में कितने कक्ष होते हैं?",["2 chambers","3 chambers","4 chambers","5 chambers"],"C"],
+["Which chamber pumps oxygenated blood to the systemic circulation?","कौन-सा कक्ष ऑक्सीजनयुक्त रक्त को systemic circulation में पंप करता है?",["Right atrium / दायाँ आलिंद","Right ventricle / दायाँ निलय","Left atrium / बायाँ आलिंद","Left ventricle / बायाँ निलय"],"D"],
+["Which valve lies between the right atrium and right ventricle?","दाएँ आलिंद और दाएँ निलय के बीच कौन-सा वाल्व होता है?",["Mitral / माइट्रल","Tricuspid / ट्राइकस्पिड","Aortic / एओर्टिक","Pulmonary / पल्मोनरी"],"B"],
+["Which valve is located between the left atrium and left ventricle?","बाएँ आलिंद और बाएँ निलय के बीच कौन-सा वाल्व होता है?",["Mitral / माइट्रल","Tricuspid / ट्राइकस्पिड","Pulmonary / पल्मोनरी","Aortic / एओर्टिक"],"A"],
+["The natural pacemaker of the heart is the:","हृदय का प्राकृतिक पेसमेकर है:",["AV node / AV नोड","SA node / SA नोड","Bundle of His / हिस बंडल","Purkinje fibers / पर्किंजे तंतु"],"B"],
+["Which artery carries deoxygenated blood from the heart to the lungs?","कौन-सी धमनी हृदय से फेफड़ों तक ऑक्सीजनरहित रक्त ले जाती है?",["Aorta / महाधमनी","Pulmonary artery / फुफ्फुसीय धमनी","Coronary artery / कोरोनरी धमनी","Carotid artery / कैरोटिड धमनी"],"B"],
+["The largest artery in the human body is the:","मानव शरीर की सबसे बड़ी धमनी है:",["Aorta / महाधमनी","Pulmonary artery / फुफ्फुसीय धमनी","Femoral artery / फीमोरल धमनी","Carotid artery / कैरोटिड धमनी"],"A"],
+["Which blood vessels have the thinnest walls for exchange of substances?","पदार्थों के आदान-प्रदान के लिए सबसे पतली दीवार वाली रक्त वाहिकाएँ कौन-सी हैं?",["Arteries / धमनियाँ","Veins / शिराएँ","Capillaries / केशिकाएँ","Arterioles / धमनिकाएँ"],"C"],
+["Blood returning from the lungs enters the heart through the:","फेफड़ों से लौटने वाला रक्त हृदय में किसके द्वारा प्रवेश करता है?",["Pulmonary veins / फुफ्फुसीय शिराएँ","Pulmonary arteries / फुफ्फुसीय धमनियाँ","Aorta / महाधमनी","Vena cava / वेना कावा"],"A"],
+["The coronary arteries primarily supply blood to the:","कोरोनरी धमनियाँ मुख्यतः किसे रक्त की आपूर्ति करती हैं?",["Lungs / फेफड़े","Heart muscle / हृदय की मांसपेशी","Brain / मस्तिष्क","Kidneys / गुर्दे"],"B"],
+
+["The liquid component of blood is called:","रक्त के तरल भाग को क्या कहते हैं?",["Serum / सीरम","Plasma / प्लाज्मा","Lymph / लसीका","Cytoplasm / कोशिकाद्रव्य"],"B"],
+["Which blood cells carry oxygen?","कौन-सी रक्त कोशिकाएँ ऑक्सीजन ले जाती हैं?",["Leukocytes / श्वेत रक्त कोशिकाएँ","Platelets / प्लेटलेट्स","Erythrocytes / लाल रक्त कोशिकाएँ","Lymphocytes / लिम्फोसाइट्स"],"C"],
+["Hemoglobin is primarily present in:","हीमोग्लोबिन मुख्यतः किसमें पाया जाता है?",["Red blood cells / लाल रक्त कोशिकाएँ","White blood cells / श्वेत रक्त कोशिकाएँ","Platelets / प्लेटलेट्स","Plasma / प्लाज्मा"],"A"],
+["Which blood cells are mainly involved in immunity?","प्रतिरक्षा में मुख्यतः कौन-सी रक्त कोशिकाएँ शामिल होती हैं?",["Erythrocytes / लाल रक्त कोशिकाएँ","Leukocytes / श्वेत रक्त कोशिकाएँ","Platelets / प्लेटलेट्स","Reticulocytes / रेटिकुलोसाइट्स"],"B"],
+["Platelets are primarily involved in:","प्लेटलेट्स मुख्यतः किसमें भाग लेते हैं?",["Oxygen transport / ऑक्सीजन परिवहन","Digestion / पाचन","Blood clotting / रक्त का थक्का बनना","Hormone secretion / हार्मोन स्राव"],"C"],
+["The most abundant plasma protein is:","प्लाज्मा में सबसे अधिक मात्रा में पाया जाने वाला प्रोटीन है:",["Albumin / एल्ब्यूमिन","Fibrinogen / फाइब्रिनोजन","Globulin / ग्लोब्युलिन","Hemoglobin / हीमोग्लोबिन"],"A"],
+["Which vitamin is essential for normal synthesis of several clotting factors?","कई clotting factors के सामान्य संश्लेषण के लिए कौन-सा विटामिन आवश्यक है?",["Vitamin A","Vitamin C","Vitamin K","Vitamin D"],"C"],
+["The universal donor for red blood cell transfusion is generally considered:","लाल रक्त कोशिका के transfusion के लिए सामान्यतः universal donor कौन है?",["AB positive","O negative","A positive","B negative"],"B"],
+["The universal recipient for red blood cells is generally:","लाल रक्त कोशिकाओं के transfusion के लिए सामान्यतः universal recipient कौन है?",["O negative","A positive","AB positive","B positive"],"C"],
+["Which blood group antigen is present on RBCs of blood group A?","Blood group A की RBCs पर कौन-सा antigen होता है?",["A antigen / A एंटीजन","B antigen / B एंटीजन","No antigen / कोई एंटीजन नहीं","Only Rh antigen"],"A"],
+
+["The main organ of the respiratory system is the:","श्वसन तंत्र का मुख्य अंग है:",["Kidney / गुर्दा","Lung / फेफड़ा","Liver / यकृत","Pancreas / अग्न्याशय"],"B"],
+["Gas exchange between air and blood occurs mainly in the:","वायु और रक्त के बीच गैसों का आदान-प्रदान मुख्यतः कहाँ होता है?",["Bronchi / ब्रॉन्काई","Trachea / श्वासनली","Alveoli / वायुकोष्ठ","Larynx / स्वरयंत्र"],"C"],
+["The windpipe is known as the:","श्वासनली को क्या कहते हैं?",["Esophagus / अन्ननली","Trachea / ट्रेकिया","Pharynx / ग्रसनी","Bronchiole / ब्रॉन्किओल"],"B"],
+["The structure that prevents food entering the trachea during swallowing is the:","निगलते समय भोजन को श्वासनली में जाने से रोकने वाली संरचना है:",["Uvula / अलिजिह्वा","Epiglottis / एपिग्लॉटिस","Tonsil / टॉन्सिल","Diaphragm / डायाफ्राम"],"B"],
+["Most carbon dioxide is transported in blood as:","रक्त में अधिकांश कार्बन डाइऑक्साइड किस रूप में परिवहन होती है?",["Dissolved oxygen","Bicarbonate ions / बाइकार्बोनेट आयन","Carbaminohemoglobin only","Carbon monoxide"],"B"],
+["The respiratory center is primarily located in the:","श्वसन केंद्र मुख्यतः कहाँ स्थित है?",["Medulla oblongata and pons / मेडुला ऑब्लोंगाटा एवं पोंस","Cerebellum / अनुमस्तिष्क","Hypothalamus / हाइपोथैलेमस","Spinal cord only"],"A"],
+["During normal inspiration, the diaphragm:","सामान्य inspiration के दौरान डायाफ्राम:",["Relaxes and rises / शिथिल होकर ऊपर उठता है","Contracts and flattens / सिकुड़कर चपटा होता है","Does not move","Contracts and becomes dome-shaped"],"B"],
+
+["Digestion of carbohydrates begins in the:","कार्बोहाइड्रेट का पाचन कहाँ से शुरू होता है?",["Stomach / पेट","Mouth / मुख","Small intestine / छोटी आंत","Large intestine / बड़ी आंत"],"B"],
+["Which enzyme in saliva begins starch digestion?","लार में कौन-सा एंजाइम स्टार्च का पाचन शुरू करता है?",["Pepsin / पेप्सिन","Trypsin / ट्रिप्सिन","Salivary amylase / लार एमाइलेज","Lipase / लाइपेज"],"C"],
+["The main site of nutrient absorption is the:","पोषक तत्वों के अवशोषण का मुख्य स्थान है:",["Stomach / पेट","Small intestine / छोटी आंत","Large intestine / बड़ी आंत","Esophagus / अन्ननली"],"B"],
+["Which part of the small intestine comes first?","छोटी आंत का पहला भाग कौन-सा है?",["Ileum / इलियम","Jejunum / जेजुनम","Duodenum / डुओडेनम","Cecum / सीकम"],"C"],
+["Bile is produced by the:","पित्त का निर्माण किस अंग में होता है?",["Gallbladder / पित्ताशय","Liver / यकृत","Pancreas / अग्न्याशय","Stomach / पेट"],"B"],
+["Bile is stored mainly in the:","पित्त मुख्यतः कहाँ संग्रहित होता है?",["Liver / यकृत","Gallbladder / पित्ताशय","Duodenum / डुओडेनम","Pancreas / अग्न्याशय"],"B"],
+["Pepsin primarily digests:","पेप्सिन मुख्यतः किसका पाचन करता है?",["Carbohydrates / कार्बोहाइड्रेट","Proteins / प्रोटीन","Fats / वसा","Nucleic acids / न्यूक्लिक अम्ल"],"B"],
+["Which pancreatic enzyme digests fats?","अग्न्याशय का कौन-सा एंजाइम वसा का पाचन करता है?",["Lipase / लाइपेज","Amylase / एमाइलेज","Trypsin / ट्रिप्सिन","Pepsin / पेप्सिन"],"A"],
+["The large intestine primarily absorbs:","बड़ी आंत मुख्यतः किसका अवशोषण करती है?",["Water and electrolytes / जल एवं इलेक्ट्रोलाइट्स","Proteins / प्रोटीन","Oxygen / ऑक्सीजन","Bile / पित्त"],"A"],
+
+["The functional unit of the kidney is the:","गुर्दे की क्रियात्मक इकाई है:",["Alveolus / वायुकोष्ठ","Nephron / नेफ्रॉन","Neuron / न्यूरॉन","Osteon / ऑस्टिओन"],"B"],
+["Filtration of blood in the nephron occurs initially in the:","नेफ्रॉन में रक्त का filtration प्रारंभ में कहाँ होता है?",["Loop of Henle / हेनले लूप","Collecting duct / संग्रह नलिका","Glomerulus / ग्लोमेरुलस","Ureter / मूत्रवाहिनी"],"C"],
+["The glomerulus is enclosed by:","ग्लोमेरुलस किससे घिरा होता है?",["Bowman's capsule / बोमैन कैप्सूल","Renal pelvis / रीनल पेल्विस","Ureter / मूत्रवाहिनी","Bladder / मूत्राशय"],"A"],
+["Which hormone increases water reabsorption in the kidney?","कौन-सा हार्मोन गुर्दे में जल के पुनःअवशोषण को बढ़ाता है?",["Insulin / इंसुलिन","ADH / ADH","Thyroxine / थायरॉक्सिन","Glucagon / ग्लूकागॉन"],"B"],
+["Urine is stored temporarily in the:","मूत्र अस्थायी रूप से कहाँ संग्रहित होता है?",["Ureter / मूत्रवाहिनी","Urinary bladder / मूत्राशय","Urethra / मूत्रमार्ग","Renal cortex / वृक्क प्रांतस्था"],"B"],
+["Which structure carries urine from kidney to urinary bladder?","गुर्दे से मूत्राशय तक मूत्र कौन ले जाता है?",["Urethra / मूत्रमार्ग","Ureter / मूत्रवाहिनी","Renal artery / वृक्क धमनी","Collecting duct"],"B"],
+["The hormone erythropoietin is mainly produced by the:","एरिथ्रोपोइटिन हार्मोन मुख्यतः किस अंग द्वारा बनाया जाता है?",["Kidney / गुर्दा","Liver / यकृत","Pancreas / अग्न्याशय","Spleen / प्लीहा"],"A"],
+
+["Which part of the brain is responsible for higher intellectual functions?","मस्तिष्क का कौन-सा भाग उच्च बौद्धिक कार्यों के लिए जिम्मेदार है?",["Cerebrum / प्रमस्तिष्क","Medulla / मेडुला","Cerebellum / अनुमस्तिष्क","Spinal cord / मेरुरज्जु"],"A"],
+["The cerebellum mainly coordinates:","अनुमस्तिष्क मुख्यतः किसका समन्वय करता है?",["Vision only / केवल दृष्टि","Balance and muscular coordination / संतुलन एवं मांसपेशीय समन्वय","Hormone secretion / हार्मोन स्राव","Digestion / पाचन"],"B"],
+["The medulla oblongata controls many:","मेडुला ऑब्लोंगाटा कई किस प्रकार की क्रियाओं को नियंत्रित करता है?",["Voluntary skeletal movements","Involuntary vital functions / अनैच्छिक जीवनरक्षक क्रियाएँ","Memory functions only","Vision functions only"],"B"],
+["The protective membranes covering the brain and spinal cord are called:","मस्तिष्क और मेरुरज्जु को ढकने वाली सुरक्षात्मक झिल्लियाँ कहलाती हैं:",["Meninges / मेनिन्जीस","Pleura / प्लूरा","Peritoneum / पेरिटोनियम","Pericardium / पेरिकार्डियम"],"A"],
+["The spinal cord is protected by the:","मेरुरज्जु किससे सुरक्षित रहती है?",["Cranium / कपाल","Vertebral column / कशेरुक स्तंभ","Sternum / उरोस्थि","Pelvis / श्रोणि"],"B"],
+["The autonomic nervous system primarily regulates:","स्वायत्त तंत्रिका तंत्र मुख्यतः क्या नियंत्रित करता है?",["Voluntary movement only","Involuntary functions / अनैच्छिक क्रियाएँ","Bone growth only","Speech only"],"B"],
+["The sympathetic nervous system is associated with:","सिम्पेथेटिक तंत्रिका तंत्र किससे संबंधित है?",["Rest and digestion","Fight-or-flight response / तनाव या fight-or-flight प्रतिक्रिया","Sleep only","Bone formation"],"B"],
+["The parasympathetic system generally promotes:","पैरासिम्पेथेटिक तंत्र सामान्यतः किसे बढ़ावा देता है?",["Rest and digestion / विश्राम एवं पाचन","Fight-or-flight","Increased heart rate only","Pupil dilation only"],"A"],
+
+["The master endocrine gland is commonly called the:","मुख्य अंतःस्रावी ग्रंथि को सामान्यतः क्या कहा जाता है?",["Thyroid / थायरॉयड","Pituitary / पीयूष ग्रंथि","Adrenal / अधिवृक्क","Pineal / पीनियल"],"B"],
+["Which hormone lowers blood glucose concentration?","कौन-सा हार्मोन रक्त ग्लूकोज को कम करता है?",["Glucagon / ग्लूकागॉन","Insulin / इंसुलिन","Cortisol / कॉर्टिसोल","Adrenaline / एड्रेनालिन"],"B"],
+["Insulin is produced by the:","इंसुलिन का उत्पादन किससे होता है?",["Thyroid gland","Pancreatic beta cells / अग्न्याशय की बीटा कोशिकाएँ","Adrenal cortex","Pituitary gland"],"B"],
+["Thyroxine is secreted by the:","थायरॉक्सिन किस ग्रंथि द्वारा स्रावित होता है?",["Thyroid gland / थायरॉयड ग्रंथि","Pituitary / पीयूष","Adrenal / अधिवृक्क","Pancreas / अग्न्याशय"],"A"],
+["Parathyroid hormone mainly increases blood:","पैराथायरॉयड हार्मोन मुख्यतः रक्त में किसे बढ़ाता है?",["Sodium / सोडियम","Calcium / कैल्शियम","Glucose / ग्लूकोज","Potassium / पोटैशियम"],"B"],
+["Adrenaline is secreted mainly by the:","एड्रेनालिन मुख्यतः किससे स्रावित होता है?",["Adrenal medulla / अधिवृक्क मज्जा","Adrenal cortex / अधिवृक्क प्रांतस्था","Thyroid","Pancreas"],"A"],
+["ADH is released from the:","ADH कहाँ से released होता है?",["Anterior pituitary","Posterior pituitary / पश्च पीयूष","Thyroid","Adrenal cortex"],"B"],
+
+["Which part of the eye controls the amount of light entering?","आँख में प्रवेश करने वाले प्रकाश की मात्रा को कौन नियंत्रित करता है?",["Retina / रेटिना","Iris / आइरिस","Cornea / कॉर्निया","Lens / लेंस"],"B"],
+["The photoreceptor cells of the retina are:","रेटिना की photoreceptor कोशिकाएँ कौन-सी हैं?",["Rods and cones / रॉड्स एवं कोन्स","Neurons and glia","Osteocytes and osteoblasts","Platelets and RBCs"],"A"],
+["Which structure focuses light onto the retina?","कौन-सी संरचना प्रकाश को रेटिना पर केंद्रित करती है?",["Lens / लेंस","Iris / आइरिस","Sclera / स्क्लेरा","Optic nerve"],"A"],
+["The optic nerve carries impulses from the eye to the:","ऑप्टिक नर्व आँख से आवेग कहाँ ले जाती है?",["Heart / हृदय","Brain / मस्तिष्क","Spinal cord only","Ear / कान"],"B"],
+["The organ responsible for hearing and balance is the:","श्रवण और संतुलन के लिए मुख्य अंग है:",["Eye / आँख","Ear / कान","Nose / नाक","Tongue / जीभ"],"B"],
+["The semicircular canals are mainly concerned with:","Semicircular canals मुख्यतः किससे संबंधित हैं?",["Hearing / श्रवण","Balance / संतुलन","Smell / गंध","Taste / स्वाद"],"B"],
+["The organ of Corti is located in the:","Organ of Corti कहाँ स्थित होता है?",["Cochlea / कॉक्लिया","Semicircular canal","Middle ear","Eustachian tube"],"A"],
+
+["Which organ is the largest internal organ of the human body?","मानव शरीर का सबसे बड़ा आंतरिक अंग कौन-सा है?",["Liver / यकृत","Heart / हृदय","Kidney / गुर्दा","Spleen / प्लीहा"],"A"],
+["The spleen is primarily associated with:","प्लीहा मुख्यतः किससे संबंधित है?",["Blood filtration and immune function / रक्त छनाई एवं प्रतिरक्षा","Urine production","Insulin secretion","Gas exchange"],"A"],
+["The thymus is important for maturation of:","थाइमस किसके maturation के लिए महत्वपूर्ण है?",["T lymphocytes / T लिम्फोसाइट्स","RBCs / लाल रक्त कोशिकाएँ","Platelets / प्लेटलेट्स","Neutrophils only"],"A"],
+["Lymph nodes primarily:","लसीका ग्रंथियाँ मुख्यतः:",["Filter lymph / लसीका को छानती हैं","Produce bile","Store urine","Produce insulin"],"A"],
+["The body's first line of defense includes:","शरीर की first line of defense में शामिल है:",["Skin and mucous membranes / त्वचा एवं श्लेष्म झिल्लियाँ","Antibodies only","T cells only","Bone marrow only"],"A"],
+
+["The female reproductive organ that produces ova is the:","अंडाणु उत्पन्न करने वाला महिला प्रजनन अंग है:",["Uterus / गर्भाशय","Ovary / अंडाशय","Vagina / योनि","Fallopian tube / फैलोपियन ट्यूब"],"B"],
+["Fertilization normally occurs in the:","निषेचन सामान्यतः कहाँ होता है?",["Uterus / गर्भाशय","Ovary / अंडाशय","Fallopian tube / फैलोपियन ट्यूब","Vagina / योनि"],"C"],
+["The hormone primarily responsible for maintaining the uterine lining after ovulation is:","Ovulation के बाद uterine lining को बनाए रखने वाला प्रमुख हार्मोन है:",["Progesterone / प्रोजेस्टेरोन","Insulin / इंसुलिन","Thyroxine / थायरॉक्सिन","ADH"],"A"],
+["The male reproductive organ that produces sperm is the:","शुक्राणु उत्पन्न करने वाला पुरुष प्रजनन अंग है:",["Prostate / प्रोस्टेट","Testis / वृषण","Penis / लिंग","Seminal vesicle"],"B"],
+["Sperm are produced in the:","शुक्राणु कहाँ बनते हैं?",["Seminiferous tubules / शुक्रजनक नलिकाएँ","Prostate gland","Epididymis only","Vas deferens"],"A"],
+["Testosterone is mainly produced by:","टेस्टोस्टेरोन मुख्यतः किससे बनता है?",["Sertoli cells","Leydig cells / लेडिग कोशिकाएँ","Spermatids","Epididymal cells"],"B"],
+
+["The normal pH of arterial blood is approximately:","धमनी रक्त का सामान्य pH लगभग कितना होता है?",["5.5–6.0","6.5–6.9","7.35–7.45","8.5–9.0"],"C"],
+["Which organ plays the major role in maintaining acid-base balance through bicarbonate handling?","बाइकार्बोनेट के नियंत्रण द्वारा acid-base balance बनाए रखने में कौन-सा अंग प्रमुख भूमिका निभाता है?",["Kidneys / गुर्दे","Skin / त्वचा","Spleen / प्लीहा","Gallbladder / पित्ताशय"],"A"],
+["Which electrolyte is the major extracellular cation?","मुख्य extracellular cation कौन-सा है?",["Potassium / पोटैशियम","Sodium / सोडियम","Calcium / कैल्शियम","Magnesium / मैग्नीशियम"],"B"],
+["Which electrolyte is the major intracellular cation?","मुख्य intracellular cation कौन-सा है?",["Sodium / सोडियम","Potassium / पोटैशियम","Chloride / क्लोराइड","Bicarbonate / बाइकार्बोनेट"],"B"],
+["Normal body temperature is approximately:","सामान्य शरीर का तापमान लगभग कितना होता है?",["27°C","32°C","37°C","42°C"],"C"],
+
+["The term tachycardia means:","Tachycardia का अर्थ है:",["Abnormally slow heart rate","Abnormally fast heart rate / असामान्य रूप से तेज हृदयगति","Low blood pressure","Slow breathing"],"B"],
+["Bradycardia refers to:","Bradycardia का अर्थ है:",["Fast heart rate","Slow heart rate / धीमी हृदयगति","High fever","High respiratory rate"],"B"],
+["The normal resting adult respiratory rate is approximately:","वयस्क की सामान्य resting respiratory rate लगभग कितनी होती है?",["2–5/min","12–20/min","30–40/min","50–60/min"],"B"],
+["The normal resting adult pulse rate is commonly about:","वयस्क की सामान्य resting pulse rate सामान्यतः लगभग कितनी होती है?",["20–40/min","60–100/min","120–160/min","160–200/min"],"B"],
+["Which blood pressure value represents systolic pressure?","कौन-सा blood pressure value systolic pressure दर्शाता है?",["Lower number","Upper number / ऊपरी संख्या","Pulse pressure only","Mean pressure only"],"B"],
+
+["Which hormone stimulates red blood cell production?","लाल रक्त कोशिकाओं के उत्पादन को कौन-सा हार्मोन उत्तेजित करता है?",["Erythropoietin / एरिथ्रोपोइटिन","Insulin / इंसुलिन","Calcitonin / कैल्सीटोनिन","Oxytocin / ऑक्सीटोसिन"],"A"],
+["Bone-forming cells are called:","हड्डी बनाने वाली कोशिकाएँ कहलाती हैं:",["Osteoclasts / ऑस्टियोक्लास्ट","Osteoblasts / ऑस्टियोब्लास्ट","Osteocytes only","Chondrocytes"],"B"],
+["Bone-resorbing cells are called:","हड्डी को resorb करने वाली कोशिकाएँ कहलाती हैं:",["Osteoblasts","Osteoclasts / ऑस्टियोक्लास्ट","Fibroblasts","Chondroblasts"],"B"],
+["Vitamin D primarily helps absorption of:","विटामिन D मुख्यतः किसके absorption में सहायता करता है?",["Calcium and phosphate / कैल्शियम एवं फॉस्फेट","Iron only","Sodium only","Glucose only"],"A"],
+["Which mineral is most abundant in human bone?","मानव हड्डी में सबसे अधिक मात्रा में कौन-सा mineral पाया जाता है?",["Calcium / कैल्शियम","Sodium / सोडियम","Iron / आयरन","Potassium / पोटैशियम"],"A"],
+
+["Which part of the brain regulates body temperature and hunger?","मस्तिष्क का कौन-सा भाग शरीर का तापमान और भूख नियंत्रित करता है?",["Hypothalamus / हाइपोथैलेमस","Cerebellum / अनुमस्तिष्क","Medulla / मेडुला","Occipital lobe"],"A"],
+["Which lobe of the cerebrum is primarily associated with vision?","प्रमस्तिष्क का कौन-सा lobe मुख्यतः vision से संबंधित है?",["Frontal lobe","Temporal lobe","Occipital lobe / ऑक्सिपिटल लोब","Parietal lobe"],"C"],
+["Which lobe is strongly associated with hearing?","कौन-सा lobe hearing से प्रमुख रूप से संबंधित है?",["Temporal lobe / टेम्पोरल लोब","Occipital lobe","Frontal lobe","Parietal lobe"],"A"],
+["The primary motor cortex is located mainly in the:","Primary motor cortex मुख्यतः कहाँ स्थित होता है?",["Precentral gyrus / प्रीसेंट्रल जाइरस","Postcentral gyrus","Occipital cortex","Temporal pole"],"A"],
+["The primary somatosensory cortex is located mainly in the:","Primary somatosensory cortex मुख्यतः कहाँ स्थित होता है?",["Precentral gyrus","Postcentral gyrus / पोस्टसेंट्रल जाइरस","Occipital lobe","Cerebellum"],"B"],
+
+["Which structure connects the two cerebral hemispheres?","दो cerebral hemispheres को कौन जोड़ता है?",["Corpus callosum / कॉर्पस कैलोसुम","Medulla","Pituitary","Optic nerve"],"A"],
+["Which cranial nerve is responsible for vision?","दृष्टि के लिए कौन-सी cranial nerve जिम्मेदार है?",["Optic nerve (II) / ऑप्टिक नर्व","Vagus nerve (X)","Facial nerve (VII)","Trigeminal nerve (V)"],"A"],
+["The vagus nerve is cranial nerve number:","Vagus nerve कौन-सी cranial nerve है?",["V","VII","IX","X"],"D"],
+["Which cranial nerve is primarily responsible for facial expression?","चेहरे की अभिव्यक्ति के लिए मुख्यतः कौन-सी cranial nerve जिम्मेदार है?",["Trigeminal nerve","Facial nerve / Facial nerve","Optic nerve","Vagus nerve"],"B"],
+["The trigeminal nerve is cranial nerve number:","Trigeminal nerve कौन-सी cranial nerve है?",["II","V","VII","X"],"B"],
+
+["Which type of immunity develops after exposure to an antigen and production of antibodies by the person?","एंटीजन के संपर्क के बाद व्यक्ति द्वारा antibodies बनाने से विकसित immunity है:",["Active immunity / सक्रिय प्रतिरक्षा","Passive immunity / निष्क्रिय प्रतिरक्षा","Innate immunity only","Mechanical immunity"],"A"],
+["Antibodies are also called:","Antibodies को और किस नाम से जाना जाता है?",["Immunoglobulins / इम्यूनोग्लोबुलिन","Interferons only","Cytokines only","Albumins"],"A"],
+["Which immunoglobulin is most abundant in normal plasma?","सामान्य plasma में सबसे अधिक पाया जाने वाला immunoglobulin कौन-सा है?",["IgA","IgE","IgG","IgM"],"C"],
+["Which immunoglobulin is prominent in mucosal secretions?","Mucosal secretions में प्रमुख immunoglobulin कौन-सा है?",["IgA","IgG","IgE","IgD"],"A"],
+["Which immunoglobulin is associated with immediate hypersensitivity reactions?","Immediate hypersensitivity reactions से कौन-सा immunoglobulin संबंधित है?",["IgG","IgA","IgM","IgE"],"D"],
+
+["The lymphatic system returns excess tissue fluid to the:","Lymphatic system अतिरिक्त tissue fluid को वापस किसमें पहुँचाता है?",["Blood circulation / रक्त परिसंचरण","Stomach","Urinary bladder","Alveoli"],"A"],
+["Which organ is responsible for most detoxification of drugs and toxins?","Drugs और toxins के अधिकांश detoxification के लिए कौन-सा अंग जिम्मेदार है?",["Liver / यकृत","Spleen / प्लीहा","Heart / हृदय","Thyroid / थायरॉयड"],"A"],
+["Which organ produces bile salts and many plasma proteins?","Bile salts और कई plasma proteins का निर्माण कौन-सा अंग करता है?",["Kidney","Liver / यकृत","Pancreas","Spleen"],"B"],
+["The pancreas has both endocrine and:","Pancreas में endocrine के साथ कौन-सा कार्य भी होता है?",["Exocrine function / बहिःस्रावी कार्य","Sensory function","Respiratory function","Skeletal function"],"A"],
+["Which pancreatic hormone raises blood glucose?","कौन-सा pancreatic hormone blood glucose बढ़ाता है?",["Insulin","Glucagon / ग्लूकागॉन","ADH","Calcitonin"],"B"],
+
+["The normal process of cell division producing two genetically similar daughter cells is:","दो आनुवंशिक रूप से समान daughter cells बनाने वाली सामान्य cell division है:",["Meiosis / अर्धसूत्री विभाजन","Mitosis / समसूत्री विभाजन","Fertilization / निषेचन","Mutation / उत्परिवर्तन"],"B"],
+["Meiosis produces cells containing:","Meiosis से बनने वाली कोशिकाओं में chromosome number होता है:",["Diploid number","Haploid number / अगुणित संख्या","Triploid number","Tetraploid number"],"B"],
+["Human somatic cells normally contain:","मानव somatic cells में सामान्यतः कितने chromosomes होते हैं?",["23","44","46","48"],"C"],
+["Human gametes normally contain:","मानव gametes में सामान्यतः कितने chromosomes होते हैं?",["46","23","44","92"],"B"],
+["The sex chromosomes in a typical human male are:","सामान्य मानव पुरुष में sex chromosomes होते हैं:",["XX","XY","YY","XO"],"B"],
+
+["Which part of the nephron is primarily responsible for reabsorbing the largest fraction of filtered water and solutes?","नेफ्रॉन का कौन-सा भाग filtered water और solutes के सबसे बड़े अंश का reabsorption करता है?",["Proximal convoluted tubule / प्रॉक्सिमल कन्वोल्यूटेड ट्यूब्यूल","Distal tubule","Collecting duct","Loop of Henle only"],"A"],
+["The loop of Henle is especially important for:","Loop of Henle विशेष रूप से किसके लिए महत्वपूर्ण है?",["Concentrating urine / मूत्र को concentrated करना","Producing bile","Producing insulin","Gas exchange"],"A"],
+["A decrease in blood calcium stimulates secretion of:","Blood calcium कम होने पर किस hormone का secretion बढ़ता है?",["Parathyroid hormone / पैराथायरॉयड हार्मोन","Calcitonin","Insulin","ADH"],"A"],
+["Calcitonin generally tends to:","Calcitonin सामान्यतः:",["Increase blood calcium","Decrease blood calcium / रक्त कैल्शियम कम करता है","Increase blood glucose","Increase sodium only"],"B"],
+["The hormone that stimulates uterine contractions during labor is:","प्रसव के दौरान uterine contractions को कौन-सा hormone उत्तेजित करता है?",["Oxytocin / ऑक्सीटोसिन","Prolactin / प्रोलैक्टिन","Insulin","Thyroxine"],"A"],
+
+["Which hormone is mainly responsible for milk production?","दूध के उत्पादन के लिए मुख्यतः कौन-सा hormone जिम्मेदार है?",["Oxytocin","Prolactin / प्रोलैक्टिन","Progesterone only","FSH"],"B"],
+["FSH in females primarily promotes:","महिलाओं में FSH मुख्यतः किसे बढ़ावा देता है?",["Follicular development / ovarian follicles का विकास","Milk ejection","Uterine contraction","Ovulation directly only"],"A"],
+["LH surge in the female menstrual cycle triggers:","महिला menstrual cycle में LH surge किसे trigger करता है?",["Ovulation / अंडोत्सर्जन","Menstruation only","Implantation","Milk production"],"A"],
+["The hormone responsible for development of male secondary sexual characteristics is:","पुरुषों के secondary sexual characteristics के विकास के लिए मुख्य hormone है:",["Estrogen","Testosterone / टेस्टोस्टेरोन","Prolactin","Oxytocin"],"B"],
+["Estrogen is mainly associated with:","Estrogen मुख्यतः किससे संबंधित है?",["Female secondary sexual characteristics / महिला secondary sexual characteristics","Blood clot dissolution","Urine formation","Vision"],"A"],
+
+["Which structure prevents food from entering the nasal cavity during swallowing?","निगलते समय भोजन को nasal cavity में जाने से रोकने में कौन-सी संरचना सहायता करती है?",["Soft palate / soft palate","Diaphragm","Epiglottis only","Vocal cords"],"A"],
+["The exchange of oxygen and carbon dioxide across the alveolar membrane occurs mainly by:","Alveolar membrane के पार oxygen और carbon dioxide का exchange मुख्यतः किस प्रक्रिया से होता है?",["Diffusion / विसरण","Active transport","Filtration","Osmosis only"],"A"],
+["Oxygen is primarily transported in blood bound to:","रक्त में oxygen मुख्यतः किससे bound होकर transport होती है?",["Albumin","Hemoglobin / हीमोग्लोबिन","Fibrinogen","Globulin"],"B"],
+["Carbon dioxide binding to hemoglobin forms:","Hemoglobin से carbon dioxide के binding से बनता है:",["Oxyhemoglobin","Carbaminohemoglobin / कार्बामिनोहीमोग्लोबिन","Methemoglobin only","Carboxyhemoglobin"],"B"],
+["A deficiency of hemoglobin most directly reduces the blood's ability to transport:","Hemoglobin की कमी से रक्त की कौन-सी क्षमता सबसे अधिक प्रभावित होती है?",["Oxygen / ऑक्सीजन","Sodium","Glucose","Urea"],"A"]
+];
+
+const quiz=document.getElementById("quiz");
+const key=document.getElementById("answerKey");
+const letters=["A","B","C","D"];
+
+function render(){
+quiz.innerHTML="";
+key.innerHTML="";
+questions.forEach((item,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.dataset.search=(item[0]+" "+item[1]+" "+item[2].join(" ")).toLowerCase();
+let html=`<span class="badge">Question ${i+1}</span>
+<div class="question">${item[0]}</div>
+<div class="hindi">${item[1]}</div>
+<div class="options">`;
+item[2].forEach((op,j)=>{
+html+=`<button class="option" data-q="${i}" data-opt="${letters[j]}">${letters[j]}. ${op}</button>`;
+});
+html+=`</div><div class="answer hidden" id="ans${i}">Answer: ${item[3]}. ${item[2][letters.indexOf(item[3])]}</div>`;
+card.innerHTML=html;
+quiz.appendChild(card);
+
+item[2].forEach((_,j)=>{
+card.querySelectorAll(".option")[j].addEventListener("click",()=>checkAnswer(i,letters[j],card));
+});
+
+const k=document.createElement("div");
+k.className="key-item";
+k.textContent=`Q${i+1} → ${item[3]}`;
+key.appendChild(k);
+});
+updateCounter();
+}
+
+function checkAnswer(q,selected,card){
+const correct=questions[q][3];
+const buttons=card.querySelectorAll(".option");
+buttons.forEach(b=>{
+b.disabled=true;
+if(b.dataset.opt===correct)b.classList.add("correct");
+});
+if(selected!==correct)card.querySelector(`[data-opt="${selected}"]`).classList.add("wrong");
+const ans=document.getElementById("ans"+q);
+ans.classList.remove("hidden");
+updateCounter();
+}
+
+function updateCounter(){
+const answered=document.querySelectorAll(".option.correct").length;
+document.getElementById("answered").textContent=answered;
+document.getElementById("counter").textContent=`${answered} / 110`;
+document.getElementById("progress").style.width=(answered/110*100)+"%";
+}
+
+function showAll(){
+questions.forEach((q,i)=>{
+const card=document.querySelectorAll(".card")[i];
+if(card){
+card.querySelectorAll(".option").forEach(b=>{
+b.disabled=true;
+if(b.dataset.opt===q[3])b.classList.add("correct");
+});
+document.getElementById("ans"+i).classList.remove("hidden");
+}
+});
+updateCounter();
+}
+
+function hideAll(){
+questions.forEach((q,i)=>{
+const card=document.querySelectorAll(".card")[i];
+if(card){
+card.querySelectorAll(".option").forEach(b=>{
+b.disabled=false;
+b.classList.remove("correct","wrong");
+});
+document.getElementById("ans"+i).classList.add("hidden");
+}
+});
+updateCounter();
+}
+
+function redoQuiz(){
+hideAll();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleDark(){
+document.body.classList.toggle("light");
+if(document.body.classList.contains("light")){
+document.body.style.background="linear-gradient(135deg,#dbeafe,#f8fafc)";
+document.body.style.color="#111827";
+}else{
+document.body.style.background="linear-gradient(135deg,#0b1020,#121826 55%,#1e293b)";
+document.body.style.color="#fff";
+}
+}
+
+function topPage(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function copyKey(){
+const text=questions.map((q,i)=>`Q${i+1} → ${q[3]}`).join("\n");
+navigator.clipboard.writeText(text).then(()=>alert("Answer key copied successfully!"));
+}
+
+document.getElementById("search").addEventListener("input",function(){
+const term=this.value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.dataset.search.includes(term)?"block":"none";
+});
+});
+
+render();
+</script></body>
+</html>

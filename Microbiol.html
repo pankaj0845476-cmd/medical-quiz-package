@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microbiology - 110 MCQ Quiz</title>
+<style>
+:root{
+  --bg:#0b1020;--bg2:#121826;--card:rgba(255,255,255,.08);
+  --text:#fff;--muted:#b9c4d4;--accent:#00d4ff;
+  --correct:#00ff88;--wrong:#ff4d6d;--border:rgba(255,255,255,.12)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);
+ background:linear-gradient(135deg,#0b1020 0%,#121826 55%,#071a31 100%);
+ min-height:100vh
+}
+.container{max-width:1150px;margin:auto;padding:20px}
+header{
+ padding:28px 20px;text-align:center;
+ background:linear-gradient(135deg,rgba(0,212,255,.12),rgba(20,30,60,.5));
+ border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;
+ backdrop-filter:blur(18px)
+}
+h1{margin:0;color:var(--accent);font-size:clamp(25px,5vw,42px);text-shadow:0 0 20px rgba(0,212,255,.35)}
+.subtitle{color:var(--muted);margin:8px 0 18px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input,button{
+ border:1px solid var(--border);border-radius:10px;padding:11px 15px;
+ background:rgba(255,255,255,.07);color:#fff;font-size:14px
+}
+input{min-width:230px;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 15px rgba(0,212,255,.15)}
+button{cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 0 15px rgba(0,212,255,.18)}
+.stats{max-width:1150px;margin:20px auto 5px;padding:0 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--border);padding:10px 15px;border-radius:12px;color:var(--muted)}
+.stat b{color:var(--accent)}
+#quiz{max-width:1150px;margin:20px auto;padding:0 20px}
+.card{
+ background:var(--card);border:1px solid var(--border);border-radius:18px;
+ padding:24px;margin:20px 0;box-shadow:0 15px 45px rgba(0,0,0,.22);
+ backdrop-filter:blur(15px);transition:.3s
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.35)}
+.badge{display:inline-block;padding:7px 12px;border-radius:20px;background:rgba(0,212,255,.13);color:var(--accent);font-weight:700;font-size:13px;margin-bottom:14px}
+.qtext{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:7px}
+.hindi{color:#cbd5e1;font-size:15px;margin-bottom:17px;line-height:1.5}
+.option{
+ display:block;width:100%;text-align:left;margin:9px 0;padding:14px 15px;
+ border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.2);
+ color:#fff;border-radius:12px;cursor:pointer;transition:.2s
+}
+.option:hover{border-color:var(--accent);background:rgba(0,212,255,.08)}
+.option.correct{background:rgba(0,255,136,.16);border-color:var(--correct);color:#fff}
+.option.wrong{background:rgba(255,77,109,.16);border-color:var(--wrong)}
+.option:disabled{cursor:default}
+.answer{display:none;margin-top:14px;padding:12px 15px;border-left:3px solid var(--correct);background:rgba(0,255,136,.07);border-radius:7px;color:var(--correct);font-weight:700}
+.answer.show{display:block}
+footer{max-width:1150px;margin:35px auto;padding:30px 20px}
+.key{
+ background:var(--card);border:1px solid var(--border);border-radius:18px;padding:25px
+}
+.key h2{color:var(--accent);margin-top:0}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.keyitem{padding:9px;border-radius:8px;background:rgba(255,255,255,.05);font-size:13px}
+.hidden{display:none!important}
+.top{position:fixed;right:20px;bottom:20px;background:var(--accent);color:#001018;border:0;font-weight:800;z-index:30}
+@media(max-width:600px){
+ header{padding:20px 12px}
+ .container,#quiz,.stats,footer{padding-left:12px;padding-right:12px}
+ .card{padding:18px}
+ .qtext{font-size:16px}
+ input{width:100%;min-width:0}
+ .controls button{flex:1}
+}
+</style>
+</head>
+<body><header>
+<h1>Microbiology Quiz</h1>
+<div class="subtitle">Microbiology MCQ Practice • English + Hindi</div>
+<div class="controls">
+<input id="search" type="text" placeholder="Search questions / प्रश्न खोजें..." oninput="searchQuestions()">
+<button onclick="redoQuiz()">↻ Redo</button>
+<button onclick="showAll()">✓ Show All Answers</button>
+<button onclick="hideAll()">✓ Hide All Answers</button>
+<button onclick="toggleDark()">☾ Dark Mode</button>
+<button onclick="topPage()">↑ Back To Top</button>
+</div>
+</header><div class="stats">
+<div class="stat">Topic: <b>Microbiology</b></div>
+<div class="stat">Total: <b>110</b></div>
+<div class="stat">Answered: <b id="answered">0</b>/110</div>
+<div class="stat">Visible: <b id="visible">110</b></div>
+</div><main id="quiz"></main><footer>
+<div class="key">
+<h2>FULL ANSWER KEY</h2>
+<div class="keygrid" id="answerKey"></div>
+<br>
+<button onclick="copyKey()">COPY ANSWER KEY</button>
+</div>
+</footer><button class="top" onclick="topPage()">↑</button>
+
+<script>
+const questions=[
+["Which scientist is known as the father of microbiology?","सूक्ष्मजीवविज्ञान के जनक के रूप में किस वैज्ञानिक को जाना जाता है?","Antonie van Leeuwenhoek","Louis Pasteur","Robert Koch","Edward Jenner","A"],
+["Who first observed bacteria using a microscope?","माइक्रोस्कोप से बैक्टीरिया को पहली बार किसने देखा?","Robert Koch","Antonie van Leeuwenhoek","Joseph Lister","Alexander Fleming","B"],
+["Which instrument is commonly used to sterilize laboratory glassware by moist heat?","प्रयोगशाला के काँच के सामान को नम ऊष्मा से स्टेरिलाइज़ करने के लिए कौन-सा उपकरण प्रयोग होता है?","Hot-air oven","Incubator","Autoclave","Water bath","C"],
+["The standard autoclave condition for many culture media is:","कई कल्चर मीडिया के लिए मानक ऑटोक्लेव स्थिति क्या है?","121°C at about 15 psi for 15 minutes","100°C for 5 minutes","160°C for 30 minutes","80°C for 10 minutes","A"],
+["Which organism is a prokaryote?","निम्न में से कौन-सा जीव प्रोकैरियोट है?","Yeast","Amoeba","Bacterium","Mucor","C"],
+["Which structure is absent in typical bacterial cells?","सामान्य बैक्टीरियल कोशिका में कौन-सी संरचना अनुपस्थित होती है?","Ribosome","Cell membrane","Membrane-bound nucleus","DNA","C"],
+["The bacterial cell wall is mainly composed of:","बैक्टीरियल कोशिका भित्ति मुख्यतः किससे बनी होती है?","Chitin","Peptidoglycan","Cellulose","Keratin","B"],
+["Gram-positive bacteria retain which stain?","Gram-positive बैक्टीरिया कौन-सा स्टेन बनाए रखते हैं?","Crystal violet","Safranin only","Carbol fuchsin only","Methylene blue","A"],
+["Gram-negative bacteria possess:","Gram-negative बैक्टीरिया में क्या पाया जाता है?","A thick peptidoglycan layer only","An outer membrane containing lipopolysaccharide","No cell wall","Only chitin","B"],
+["The toxic component of Gram-negative endotoxin is:","Gram-negative endotoxin का विषैला भाग कौन-सा है?","O antigen","Core polysaccharide","Lipid A","Capsule","C"],
+["Which bacterial shape is spherical?","गोलाकार बैक्टीरियल आकार को क्या कहा जाता है?","Bacillus","Coccus","Vibrio","Spirillum","B"],
+["Rod-shaped bacteria are called:","छड़ के आकार के बैक्टीरिया कहलाते हैं:","Cocci","Bacilli","Spirochetes","Vibrios","B"],
+["Comma-shaped bacteria are called:","अल्पविराम जैसे आकार वाले बैक्टीरिया कहलाते हैं:","Vibrios","Cocci","Bacilli","Spirilla","A"],
+["Which bacterial structure is mainly responsible for motility?","बैक्टीरिया की गतिशीलता के लिए मुख्यतः कौन-सी संरचना जिम्मेदार है?","Capsule","Flagellum","Ribosome","Endospore","B"],
+["Fimbriae are mainly involved in:","Fimbriae मुख्यतः किस कार्य में शामिल होते हैं?","ATP synthesis","Attachment to surfaces","DNA replication","Protein digestion","B"],
+["A bacterial capsule may help in:","बैक्टीरियल कैप्सूल किसमें सहायता कर सकता है?","Phagocytosis by host","Resistance to phagocytosis","Spore formation only","Photosynthesis","B"],
+["Which bacterial structure contains the genetic material?","बैक्टीरिया की आनुवंशिक सामग्री कहाँ पाई जाती है?","Nucleoid","Golgi body","Lysosome","Mitochondrion","A"],
+["Bacterial ribosomes are of which type?","बैक्टीरियल राइबोसोम किस प्रकार के होते हैं?","80S","70S","60S","90S","B"],
+["Which bacterial component is especially useful for survival in harsh conditions?","कठिन परिस्थितियों में जीवित रहने के लिए कौन-सी बैक्टीरियल संरचना विशेष रूप से उपयोगी है?","Endospore","Fimbria","Plasmid","Ribosome","A"],
+["Bacterial endospores are commonly produced by:","बैक्टीरियल एंडोस्पोर सामान्यतः किनके द्वारा बनाए जाते हैं?","Bacillus and Clostridium","Staphylococcus and Streptococcus","Neisseria and Vibrio","Mycoplasma and Chlamydia","A"],
+["Which bacterium is acid-fast?","निम्न में से कौन-सा बैक्टीरिया acid-fast है?","Escherichia coli","Mycobacterium tuberculosis","Staphylococcus aureus","Vibrio cholerae","B"],
+["The stain commonly used for Mycobacterium is:","Mycobacterium की पहचान के लिए सामान्यतः कौन-सा stain प्रयोग होता है?","Gram stain","Ziehl-Neelsen stain","India ink","Albert stain","B"],
+["The causative agent of tuberculosis is:","क्षय रोग का कारक कौन-सा है?","Mycobacterium leprae","Mycobacterium tuberculosis","Corynebacterium diphtheriae","Streptococcus pneumoniae","B"],
+["Tuberculosis primarily affects the:","Tuberculosis मुख्यतः किस अंग को प्रभावित करता है?","Lungs","Liver","Kidneys only","Skin only","A"],
+["The causative organism of cholera is:","हैजा रोग का कारक जीव कौन-सा है?","Salmonella Typhi","Vibrio cholerae","Shigella dysenteriae","E. coli","B"],
+["Cholera is mainly transmitted through:","हैजा मुख्यतः किस माध्यम से फैलता है?","Contaminated food and water","Mosquito bite","Air only","Animal bite","A"],
+["Typhoid fever is caused by:","टाइफाइड बुखार किसके कारण होता है?","Salmonella Typhi","Vibrio cholerae","Shigella sonnei","Clostridium tetani","A"],
+["The Widal test is associated with diagnosis of:","Widal test किस रोग के निदान से संबंधित है?","Typhoid fever","Tuberculosis","Malaria","Diphtheria","A"],
+["Diphtheria is caused by:","डिप्थीरिया किसके कारण होता है?","Corynebacterium diphtheriae","Bordetella pertussis","Clostridium botulinum","Bacillus anthracis","A"],
+["The major toxin responsible for diphtheria is:","डिप्थीरिया के लिए प्रमुख विष कौन-सा है?","Endotoxin","Diphtheria exotoxin","Botulinum toxin","Tetanospasmin","B"],
+["Who developed the first successful rabies vaccine?","रेबीज़ का पहला सफल टीका किसने विकसित किया?","Louis Pasteur","Robert Koch","Joseph Lister","Paul Ehrlich","A"],
+["Tetanus is caused by:","टेटनस किस जीवाणु के कारण होता है?","Clostridium tetani","Clostridium botulinum","Bacillus cereus","Staphylococcus aureus","A"],
+["The characteristic toxin of tetanus is:","टेटनस का प्रमुख विष कौन-सा है?","Tetanospasmin","Enterotoxin","Shiga toxin","Diphtheria toxin","A"],
+["Botulism is caused by toxin produced by:","Botulism किस जीवाणु के विष से होता है?","Clostridium botulinum","Clostridium tetani","Bacillus anthracis","Listeria monocytogenes","A"],
+["Anthrax is caused by:","Anthrax किसके कारण होता है?","Bacillus anthracis","Bacillus subtilis","Yersinia pestis","Francisella tularensis","A"],
+["The plague is caused by:","Plague रोग किसके कारण होता है?","Yersinia pestis","Vibrio cholerae","Salmonella Typhi","Neisseria meningitidis","A"],
+["The vector commonly associated with plague transmission is:","Plague के प्रसार से सामान्यतः कौन-सा vector जुड़ा है?","Flea","Mosquito","Tick","Housefly","A"],
+["Meningococcal meningitis is caused by:","Meningococcal meningitis किसके कारण होता है?","Neisseria meningitidis","Neisseria gonorrhoeae","Haemophilus influenzae only","Streptococcus pyogenes","A"],
+["Gonorrhea is caused by:","Gonorrhea किसके कारण होता है?","Neisseria gonorrhoeae","Treponema pallidum","Chlamydia trachomatis","Haemophilus ducreyi","A"],
+["Syphilis is caused by:","Syphilis किसके कारण होता है?","Treponema pallidum","Neisseria gonorrhoeae","Borrelia burgdorferi","Leptospira interrogans","A"],
+["Which organism causes whooping cough?","Whooping cough (काली खाँसी) किस जीव के कारण होता है?","Bordetella pertussis","Corynebacterium diphtheriae","Mycobacterium tuberculosis","Bacillus anthracis","A"],
+["Which bacterium is commonly associated with peptic ulcer disease?","Peptic ulcer disease से कौन-सा बैक्टीरिया सामान्यतः जुड़ा है?","Helicobacter pylori","Salmonella Typhi","Shigella flexneri","Vibrio parahaemolyticus","A"],
+["Which organism causes bacillary dysentery?","Bacillary dysentery किसके कारण होती है?","Shigella","Vibrio","Staphylococcus","Clostridium","A"],
+["Food poisoning due to preformed toxin is classically associated with:","पहले से बने toxin के कारण food poisoning किससे संबंधित है?","Staphylococcus aureus","Mycobacterium tuberculosis","Treponema pallidum","Neisseria meningitidis","A"],
+["Which organism is a common cause of urinary tract infection?","Urinary tract infection का सामान्य कारण कौन-सा है?","Escherichia coli","Vibrio cholerae","Bacillus anthracis","Clostridium tetani","A"],
+["The most common cause of bacterial pneumonia in many settings is:","कई परिस्थितियों में bacterial pneumonia का सामान्य कारण कौन-सा है?","Streptococcus pneumoniae","Vibrio cholerae","Clostridium tetani","Shigella dysenteriae","A"],
+["Streptococcus pyogenes belongs to which group?","Streptococcus pyogenes किस group से संबंधित है?","Group A streptococci","Group B streptococci","Group D only","Enterococci only","A"],
+["Rheumatic fever is a possible complication of infection by:","Rheumatic fever किस संक्रमण की संभावित complication है?","Streptococcus pyogenes","Staphylococcus epidermidis","E. coli","Vibrio cholerae","A"],
+["Staphylococcus aureus typically appears as:","Staphylococcus aureus सामान्यतः किस रूप में दिखाई देता है?","Grape-like clusters","Long chains","Pairs of rods","Spiral chains","A"],
+["Which test differentiates Staphylococcus from Streptococcus?","Staphylococcus और Streptococcus में अंतर करने के लिए कौन-सा test उपयोगी है?","Catalase test","Oxidase test only","Urease test only","Indole test only","A"],
+["A coagulase-positive Staphylococcus is usually:","Coagulase-positive Staphylococcus सामान्यतः कौन-सा होता है?","Staphylococcus aureus","Staphylococcus epidermidis","Staphylococcus saprophyticus","Micrococcus luteus","A"],
+["Which Staphylococcus is commonly associated with catheter-related infections?","Catheter-related infections से कौन-सा Staphylococcus जुड़ा होता है?","Staphylococcus epidermidis","Staphylococcus aureus only","Staphylococcus pyogenes","Staphylococcus pneumoniae","A"],
+["Which bacterium is naturally without a cell wall?","कौन-सा बैक्टीरिया प्राकृतिक रूप से cell wall के बिना होता है?","Mycoplasma","Bacillus","Staphylococcus","Corynebacterium","A"],
+["Mycoplasma is resistant to beta-lactam antibiotics mainly because it lacks:","Mycoplasma beta-lactam antibiotics के प्रति मुख्यतः इसलिए resistant होता है क्योंकि इसमें क्या नहीं होता?","Cell wall","Ribosomes","DNA","Cell membrane","A"],
+["Which bacterium is associated with leprosy?","कुष्ठ रोग से कौन-सा बैक्टीरिया जुड़ा है?","Mycobacterium leprae","Mycobacterium tuberculosis","Corynebacterium diphtheriae","Nocardia asteroides","A"],
+["The causative organism of brucellosis belongs to genus:","Brucellosis का कारक किस genus से संबंधित है?","Brucella","Borrelia","Bordetella","Bacillus","A"],
+["Leptospirosis is caused by:","Leptospirosis किसके कारण होता है?","Leptospira","Listeria","Legionella","Lactobacillus","A"],
+["Lyme disease is caused by:","Lyme disease किसके कारण होता है?","Borrelia burgdorferi","Treponema pallidum","Leptospira interrogans","Rickettsia prowazekii","A"],
+["Which organism is transmitted by ticks and causes Lyme disease?","कौन-सा जीव ticks द्वारा फैलकर Lyme disease करता है?","Borrelia burgdorferi","Vibrio cholerae","Salmonella Typhi","Clostridium tetani","A"],
+["Which organism causes Legionnaires' disease?","Legionnaires' disease किसके कारण होती है?","Legionella pneumophila","Listeria monocytogenes","Bordetella pertussis","Coxiella burnetii","A"],
+["Listeria monocytogenes is particularly important in:","Listeria monocytogenes विशेष रूप से किस स्थिति में महत्वपूर्ण है?","Pregnancy and neonates","Only athletes","Only elderly men","Only dental disease","A"],
+["Which bacterium is associated with foodborne infection and can grow at refrigeration temperatures?","कौन-सा बैक्टीरिया foodborne infection से जुड़ा है और refrigeration temperature पर बढ़ सकता है?","Listeria monocytogenes","Clostridium tetani","Neisseria gonorrhoeae","Treponema pallidum","A"],
+["Which organism is a common cause of bacterial meningitis in neonates?","नवजातों में bacterial meningitis का एक सामान्य कारण कौन-सा है?","Group B Streptococcus","Vibrio cholerae","Staphylococcus epidermidis only","Shigella sonnei","A"],
+["The principal component of fungal cell walls is:","Fungi की cell wall का प्रमुख घटक क्या है?","Chitin","Peptidoglycan","LPS","Mycolic acid","A"],
+["Yeast is generally:","Yeast सामान्यतः क्या होता है?","Unicellular fungus","Multicellular bacterium","Virus","Protozoan","A"],
+["A common method of asexual reproduction in yeast is:","Yeast में asexual reproduction की सामान्य विधि क्या है?","Budding","Binary fission only","Fragmentation of bacteria","Conjugation","A"],
+["Candida albicans commonly causes:","Candida albicans सामान्यतः क्या cause करता है?","Candidiasis","Tuberculosis","Cholera","Typhoid","A"],
+["Aspergillus is a:","Aspergillus क्या है?","Filamentous fungus","Bacterium","Virus","Protozoan","A"],
+["The thread-like structures of filamentous fungi are called:","Filamentous fungi की धागेनुमा संरचनाओं को क्या कहते हैं?","Hyphae","Spores only","Capsules","Flagella","A"],
+["A mass of fungal hyphae is called:","Fungal hyphae के mass को क्या कहा जाता है?","Mycelium","Capsule","Plasmid","Nucleoid","A"],
+["Ringworm is caused by:","Ringworm किसके कारण होता है?","Dermatophyte fungi","Bacteria","Protozoa","Viruses only","A"],
+["Which fungus commonly causes athlete's foot?","Athlete's foot सामान्यतः किस fungus से होता है?","Dermatophytes","Candida only","Aspergillus only","Mucor only","A"],
+["Protozoa are generally:","Protozoa सामान्यतः क्या होते हैं?","Unicellular eukaryotes","Prokaryotes","Multicellular bacteria","Non-cellular particles","A"],
+["Malaria is caused by:","Malaria किसके कारण होता है?","Plasmodium","Entamoeba","Giardia","Trichomonas","A"],
+["The vector of malaria is:","Malaria का vector कौन है?","Female Anopheles mosquito","Male Anopheles mosquito","Housefly","Flea","A"],
+["The infective stage of Plasmodium for humans is:","मनुष्य के लिए Plasmodium की infective stage कौन-सी है?","Sporozoite","Merozoite","Trophozoite","Gametocyte","A"],
+["Amoebic dysentery is caused by:","Amoebic dysentery किसके कारण होती है?","Entamoeba histolytica","Giardia lamblia","Plasmodium vivax","Trichomonas vaginalis","A"],
+["Giardiasis is caused by:","Giardiasis किसके कारण होती है?","Giardia lamblia","Entamoeba histolytica","Leishmania donovani","Trypanosoma","A"],
+["Kala-azar is caused by:","Kala-azar किसके कारण होता है?","Leishmania donovani","Giardia lamblia","Entamoeba coli","Plasmodium falciparum","A"],
+["Which protozoan causes trichomoniasis?","Trichomoniasis किस protozoan के कारण होती है?","Trichomonas vaginalis","Entamoeba histolytica","Giardia lamblia","Plasmodium malariae","A"],
+["Viruses are best described as:","Viruses का सर्वोत्तम वर्णन क्या है?","Obligate intracellular parasites","Free-living cells","Prokaryotic cells","Fungal cells","A"],
+["The genetic material of viruses may be:","Viruses में genetic material क्या हो सकता है?","DNA or RNA","Only DNA","Only RNA","Only protein","A"],
+["The protein coat of a virus is called:","Virus के protein coat को क्या कहते हैं?","Capsid","Capsule","Cell wall","Envelope only","A"],
+["The complete infectious viral particle is called:","पूर्ण infectious viral particle को क्या कहते हैं?","Virion","Viroid","Prion","Capsomere","A"],
+["Which virus causes AIDS?","AIDS किस virus के कारण होता है?","HIV","HBV","HCV","Influenza virus","A"],
+["HIV primarily attacks:","HIV मुख्यतः किसे प्रभावित करता है?","CD4 T lymphocytes","Red blood cells","Platelets","Neutrophils only","A"],
+["Hepatitis B is caused by:","Hepatitis B किस virus के कारण होता है?","HBV","HIV","HAV","HEV","A"],
+["Hepatitis C is caused by:","Hepatitis C किस virus के कारण होता है?","HCV","HBV","HAV","HDV","A"],
+["Which hepatitis virus is a DNA virus?","कौन-सा hepatitis virus DNA virus है?","HBV","HAV","HCV","HEV","A"],
+["Influenza is caused by:","Influenza किसके कारण होता है?","Influenza viruses","Bacteria only","Fungi","Protozoa","A"],
+["Which viral disease is characterized by painful vesicular skin lesions and caused by herpesviruses?","दर्दनाक vesicular skin lesions वाला कौन-सा viral disease herpesviruses से होता है?","Herpes","Cholera","Typhoid","Tetanus","A"],
+["Rabies is caused by a virus belonging to:","Rabies virus किस group से संबंधित है?","Rhabdoviruses","Adenoviruses","Poxviruses","Retroviruses","A"],
+["Which disease is caused by a coronavirus?","निम्न में से कौन-सा रोग coronavirus से होता है?","COVID-19","Malaria","Typhoid","Cholera","A"],
+["The bacterial growth curve includes which sequence?","Bacterial growth curve में कौन-सा क्रम होता है?","Lag, log, stationary, death","Log, lag, death, stationary","Death, lag, log, stationary","Stationary, lag, death, log","A"],
+["During the log phase bacteria:","Log phase में bacteria क्या करते हैं?","Multiply rapidly","Do not divide","All die","Form only spores","A"],
+["The phase with no net increase in bacterial cell number is:","जिस phase में bacterial cell number में net increase नहीं होता, वह कौन-सा है?","Stationary phase","Log phase","Lag phase","Acceleration phase","A"],
+["An organism that grows best in absence of oxygen is called:","ऑक्सीजन की अनुपस्थिति में अच्छी तरह बढ़ने वाले जीव को क्या कहते हैं?","Obligate anaerobe","Obligate aerobe","Microaerophile","Facultative phototroph","A"],
+["An organism that requires oxygen for growth is:","वृद्धि के लिए oxygen आवश्यक रखने वाला organism क्या कहलाता है?","Obligate aerobe","Obligate anaerobe","Aerotolerant anaerobe","Fermenter only","A"],
+["A facultative anaerobe can:","Facultative anaerobe क्या कर सकता है?","Grow with or without oxygen","Grow only in oxygen","Grow only without oxygen","Never grow in culture","A"],
+["Bacteria that prefer low oxygen concentrations are called:","कम oxygen concentration पसंद करने वाले bacteria कहलाते हैं:","Microaerophiles","Obligate anaerobes","Strict aerobes","Psychrophiles","A"],
+["Organisms that grow best at moderate temperatures are:","मध्यम तापमान पर सबसे अच्छी वृद्धि करने वाले organisms कहलाते हैं:","Mesophiles","Psychrophiles","Thermophiles","Halophiles","A"],
+["Organisms that grow at very high temperatures are:","बहुत अधिक तापमान पर बढ़ने वाले organisms कहलाते हैं:","Thermophiles","Psychrophiles","Mesophiles","Acidophiles","A"],
+["Organisms adapted to very low temperatures are called:","बहुत कम तापमान के अनुकूल organisms कहलाते हैं:","Psychrophiles","Thermophiles","Mesophiles","Halophiles","A"],
+["An organism that prefers high salt concentration is a:","उच्च salt concentration पसंद करने वाला organism क्या कहलाता है?","Halophile","Acidophile","Alkaliphile","Psychrophile","A"],
+["An organism that grows best at low pH is an:","कम pH पर अच्छी वृद्धि करने वाला organism क्या कहलाता है?","Acidophile","Alkaliphile","Halophile","Neutrophile","A"],
+["The main purpose of culture media is to:","Culture media का मुख्य उद्देश्य क्या है?","Grow and isolate microorganisms","Destroy all microbes","Measure blood pressure","Identify viruses only","A"],
+["A medium that inhibits some bacteria while allowing others to grow is called:","जो medium कुछ bacteria को रोकता और कुछ को बढ़ने देता है, उसे क्या कहते हैं?","Selective medium","Transport medium","Simple stain","Indicator strip","A"],
+["A differential medium is designed to:","Differential medium किस उद्देश्य से बनाया जाता है?","Distinguish microorganisms by visible biochemical reactions","Sterilize cultures","Prevent all growth","Count viruses only","A"],
+["MacConkey agar is commonly used for:","MacConkey agar सामान्यतः किसके लिए प्रयोग होता है?","Gram-negative enteric bacteria","Fungi only","Mycobacteria only","Viruses only","A"],
+["Lactose-fermenting colonies on MacConkey agar are usually:","MacConkey agar पर lactose-fermenting colonies सामान्यतः कैसी होती हैं?","Pink","Black","Colorless only","Blue","A"],
+["Blood agar is useful for observing:","Blood agar किस observation के लिए उपयोगी है?","Hemolysis","Acid-fastness only","Viral capsids","Spore staining only","A"],
+["Chocolate agar is commonly used for growing:","Chocolate agar का उपयोग सामान्यतः किसके growth के लिए होता है?","Haemophilus and Neisseria","Clostridium only","Fungi only","Mycoplasma only","A"],
+["The Kirby-Bauer method is used for:","Kirby-Bauer method किसके लिए प्रयोग होता है?","Antibiotic susceptibility testing","Blood grouping","Viral culture","Fungal staining","A"],
+["A clear zone around an antibiotic disc indicates:","Antibiotic disc के आसपास clear zone क्या दर्शाता है?","Inhibition of bacterial growth","Increased bacterial growth","Spore formation","Hemolysis only","A"],
+["The process of destroying all forms of microbial life, including spores, is:","Spores सहित सभी microbial forms को नष्ट करने की प्रक्रिया क्या है?","Sterilization","Disinfection","Antisepsis","Pasteurization","A"],
+["Disinfection is generally performed on:","Disinfection सामान्यतः किस पर की जाती है?","Inanimate objects","Living tissue only","Blood cells","Food only","A"],
+["Antisepsis refers to use of antimicrobial agents on:","Antisepsis में antimicrobial agents का प्रयोग किस पर किया जाता है?","Living tissues","Metal instruments only","Laboratory floors only","Air only","A"],
+["Pasteurization is primarily used to:","Pasteurization का मुख्य उद्देश्य क्या है?","Reduce harmful microorganisms in foods/liquids","Sterilize surgical instruments completely","Produce antibiotics","Destroy all spores","A"],
+["Which chemical is commonly used as an antiseptic?","निम्न में से कौन-सा chemical सामान्यतः antiseptic के रूप में प्रयोग होता है?","Chlorhexidine","Peptidoglycan","Agar","LPS","A"],
+["Penicillin was discovered by:","Penicillin की खोज किसने की?","Alexander Fleming","Louis Pasteur","Robert Koch","Joseph Lister","A"],
+["Penicillin primarily targets bacterial:","Penicillin मुख्यतः bacterial किस प्रक्रिया को target करता है?","Cell wall synthesis","DNA transcription only","Capsule production only","Flagellar movement","A"],
+["Resistance to an antibiotic can arise through:","Antibiotic resistance किससे उत्पन्न हो सकती है?","Mutation and acquisition of resistance genes","Only increased body temperature","Only dehydration","Loss of all DNA","A"],
+["Plasmids are important because they can carry:","Plasmids महत्वपूर्ण हैं क्योंकि वे क्या carry कर सकते हैं?","Antibiotic resistance genes","Only ribosomal proteins","Only carbohydrates","Only cell wall lipids","A"],
+["Transfer of bacterial DNA through direct cell-to-cell contact is called:","Direct cell-to-cell contact द्वारा bacterial DNA transfer को क्या कहते हैं?","Conjugation","Transformation","Transduction","Translation","A"],
+["Transfer of bacterial DNA by bacteriophages is called:","Bacteriophages द्वारा bacterial DNA transfer को क्या कहते हैं?","Transduction","Conjugation","Transformation","Replication","A"],
+["Uptake of naked DNA from the environment by bacteria is:","Environment से naked DNA को bacteria द्वारा ग्रहण करने की प्रक्रिया क्या है?","Transformation","Conjugation","Transduction","Translation","A"],
+["Viruses that infect bacteria are called:","Bacteria को infect करने वाले viruses कहलाते हैं:","Bacteriophages","Mycoplasmas","Viroids","Prions","A"],
+["A virus that can integrate its genome into a bacterial chromosome is called a:","जो virus अपना genome bacterial chromosome में integrate कर सकता है, उसे क्या कहते हैं?","Temperate phage","Lytic enzyme","Plasmid","Viroid","A"],
+["The lytic cycle of a bacteriophage ultimately results in:","Bacteriophage के lytic cycle का अंतिम परिणाम क्या होता है?","Lysis of the host cell","Permanent host survival","Spore formation only","Fungal growth","A"],
+["Koch's postulates are used to establish:","Koch's postulates का उपयोग किस संबंध को स्थापित करने के लिए किया जाता है?","A causal relationship between a microbe and disease","Antibiotic dosage","Blood group","Vaccine storage","A"],
+["The first step in Gram staining is application of:","Gram staining का पहला step क्या है?","Crystal violet","Safranin","Alcohol","Iodine","A"],
+["The mordant in Gram staining is:","Gram staining में mordant कौन-सा है?","Gram's iodine","Safranin","Alcohol","Crystal violet","A"],
+["The decolorizer in Gram staining is usually:","Gram staining में decolorizer सामान्यतः क्या होता है?","Alcohol or acetone-alcohol","Iodine","Safranin","Crystal violet","A"],
+["The counterstain in Gram staining is:","Gram staining में counterstain कौन-सा है?","Safranin","Iodine","Crystal violet","Carbol fuchsin","A"],
+["Gram-positive bacteria appear:","Gram-positive bacteria किस रंग के दिखाई देते हैं?","Purple","Pink","Green","Yellow","A"],
+["Gram-negative bacteria appear after Gram staining:","Gram-negative bacteria Gram staining के बाद किस रंग के दिखाई देते हैं?","Pink/red","Purple","Black","Blue","A"],
+["The usual stain used to demonstrate bacterial capsules is:","Bacterial capsules दिखाने के लिए सामान्यतः कौन-सा staining approach प्रयोग होता है?","Negative staining","Gram staining only","Acid-fast staining only","Endospore staining only","A"],
+["Endospore staining commonly uses:","Endospore staining में सामान्यतः क्या प्रयोग होता है?","Malachite green","Safranin only","India ink only","Methylene blue only","A"],
+["The primary purpose of a microscope immersion oil is to:","Microscope immersion oil का मुख्य उद्देश्य क्या है?","Increase numerical aperture and resolution","Kill bacteria","Stain cells","Reduce specimen size","A"],
+["The objective lens commonly used with immersion oil is:","Immersion oil के साथ सामान्यतः कौन-सा objective lens प्रयोग होता है?","100×","10×","4×","40×","A"],
+["Which microscope is especially useful for viewing unstained living cells?","Unstained living cells को देखने के लिए कौन-सा microscope विशेष रूप से उपयोगी है?","Phase-contrast microscope","Simple light microscope only","Electron microscope only","X-ray microscope","A"],
+["Electron microscopes use:","Electron microscopes किसका उपयोग करते हैं?","Electron beams","Visible light only","Sound waves","Radio waves only","A"],
+["SEM primarily provides information about:","SEM मुख्यतः किस प्रकार की जानकारी देता है?","Surface structure","Internal molecular sequence only","Blood pressure","DNA sequence only","A"],
+["TEM is particularly useful for viewing:","TEM विशेष रूप से किसे देखने के लिए उपयोगी है?","Ultrastructure inside cells","Only colony color","Only surface texture","Patient temperature","A"],
+["The term normal microbiota refers to:","Normal microbiota से क्या तात्पर्य है?","Microorganisms normally associated with the body","Only disease-causing organisms","Only viruses in blood","Only laboratory contaminants","A"],
+["An organism that benefits while the host is generally unaffected is involved in:","जब organism को लाभ हो और host सामान्यतः अप्रभावित रहे, तो इसे क्या कहते हैं?","Commensalism","Mutualism","Parasitism","Predation","A"],
+["A relationship in which both organisms benefit is called:","जिस संबंध में दोनों organisms को लाभ होता है, उसे क्या कहते हैं?","Mutualism","Commensalism","Parasitism","Amensalism","A"],
+["An organism that causes disease is called a:","रोग उत्पन्न करने वाले organism को क्या कहते हैं?","Pathogen","Saprophyte","Commensal","Producer","A"],
+["The ability of a microorganism to cause disease is called:","Microorganism की disease पैदा करने की क्षमता को क्या कहते हैं?","Pathogenicity","Immunity","Sterility","Fermentation","A"],
+["The degree of pathogenicity is termed:","Pathogenicity की degree को क्या कहा जाता है?","Virulence","Sterility","Tolerance","Specificity","A"],
+["A microbial toxin secreted by living bacterial cells is usually called:","जीवित bacterial cells द्वारा secreted toxin को सामान्यतः क्या कहते हैं?","Exotoxin","Endotoxin","Capsid","Antibody","A"],
+["Endotoxin is mainly associated with:","Endotoxin मुख्यतः किससे associated है?","Gram-negative outer membrane","Gram-positive capsule","Fungal cell wall","Viral envelope","A"],
+["Which immunoglobulin is most abundant in serum?","Serum में सबसे अधिक मात्रा में कौन-सा immunoglobulin होता है?","IgG","IgM","IgA","IgE","A"],
+["Which immunoglobulin is usually the first produced in a primary immune response?","Primary immune response में सामान्यतः सबसे पहले कौन-सा immunoglobulin बनता है?","IgM","IgG","IgA","IgE","A"],
+["Secretory antibody important in mucosal immunity is:","Mucosal immunity में महत्वपूर्ण secretory antibody कौन-सा है?","IgA","IgG","IgM","IgD","A"],
+["The antibody class associated strongly with allergic reactions is:","Allergic reactions से strongly associated antibody class कौन-सा है?","IgE","IgG","IgM","IgA","A"],
+["Vaccination primarily produces:","Vaccination मुख्यतः क्या उत्पन्न करती है?","Specific protective immune memory","Immediate antibiotic action","Bacterial spores","Toxins","A"],
+["A vaccine containing killed microorganisms is called:","Killed microorganisms वाली vaccine को क्या कहते हैं?","Inactivated vaccine","Live attenuated vaccine","Toxoid only","Antiserum","A"],
+["A vaccine containing weakened living microorganisms is called:","Weak living microorganisms वाली vaccine को क्या कहते हैं?","Live attenuated vaccine","Inactivated vaccine","Antibiotic vaccine","Antiseptic vaccine","A"],
+["A toxoid vaccine is made from:","Toxoid vaccine किससे बनाई जाती है?","Inactivated bacterial toxin","Killed red cells","Live viruses only","Fungal spores only","A"],
+["The process by which microbes convert organic substrates into products such as acids or alcohols is:","Microbes द्वारा organic substrates को acids या alcohols जैसे products में बदलने की प्रक्रिया क्या है?","Fermentation","Phagocytosis","Sporulation","Conjugation","A"],
+["Lactic acid fermentation is carried out by many species of:","Lactic acid fermentation कई species द्वारा की जाती है जो किस group से संबंधित हैं?","Lactic acid bacteria","Mycobacteria only","Spirochetes only","Protozoa only","A"],
+["Which microorganism is widely used in bread making?","Bread making में व्यापक रूप से कौन-सा microorganism प्रयोग होता है?","Saccharomyces cerevisiae","E. coli","Vibrio cholerae","Plasmodium","A"],
+["The microorganism used in alcoholic fermentation of many beverages is commonly:","कई alcoholic fermentation processes में सामान्यतः कौन-सा microorganism प्रयोग होता है?","Saccharomyces cerevisiae","Mycobacterium tuberculosis","Neisseria gonorrhoeae","Streptococcus pyogenes","A"],
+["Agar used in microbiological culture media is obtained mainly from:","Microbiological culture media में प्रयोग होने वाला agar मुख्यतः कहाँ से प्राप्त होता है?","Red algae","Bacteria","Mushrooms","Protozoa","A"],
+["A culture containing only one species of microorganism is called:","केवल एक species के microorganism वाली culture को क्या कहते हैं?","Pure culture","Mixed culture","Contaminated culture","Stock mixture","A"],
+["A culture containing more than one microbial species is called:","एक से अधिक microbial species वाली culture को क्या कहते हैं?","Mixed culture","Pure culture","Axenic culture only","Sterile culture","A"],
+["The transfer of microorganisms from one culture medium to another is called:","एक culture medium से दूसरे में microorganisms transfer करने की प्रक्रिया क्या कहलाती है?","Subculturing","Pasteurization","Fixation","Staining","A"],
+["Aseptic technique is used primarily to:","Aseptic technique का मुख्य उद्देश्य क्या है?","Prevent contamination","Increase contamination","Kill all microbes on skin","Produce toxins","A"],
+["Which method is best for sterilizing heat-sensitive liquids?","Heat-sensitive liquids को sterilize करने के लिए कौन-सी विधि उपयुक्त है?","Membrane filtration","Autoclaving at high temperature","Dry heat at 200°C","Flaming","A"],
+["HEPA filters are commonly used to remove microorganisms from:","HEPA filters का उपयोग microorganisms को किससे हटाने के लिए किया जाता है?","Air","Blood serum only","Metal instruments only","Culture media only","A"],
+["The decimal reduction time (D-value) represents the time needed to:","D-value किस समय को दर्शाता है?","Reduce a microbial population by 90% under specified conditions","Double the microbial population","Kill exactly one organism","Change bacterial shape","A"],
+["A biological indicator for autoclave monitoring commonly contains spores of:","Autoclave monitoring के biological indicator में सामान्यतः किसके spores होते हैं?","Geobacillus stearothermophilus","E. coli","Staphylococcus aureus","Candida albicans","A"],
+["Which organism is a common indicator of fecal contamination of water?","Water में fecal contamination का सामान्य indicator organism कौन-सा है?","Escherichia coli","Staphylococcus aureus","Bacillus anthracis","Candida albicans","A"],
+["The presence of coliforms in drinking water suggests:","Drinking water में coliforms की उपस्थिति क्या संकेत देती है?","Possible fecal contamination","Complete sterility","High oxygen only","Absence of bacteria","A"],
+["Which organism is commonly used as an indicator of food hygiene?","Food hygiene के indicator के रूप में कौन-सा organism सामान्यतः उपयोग होता है?","Coliform bacteria","Plasmodium","Mycobacterium leprae","Treponema pallidum","A"],
+["A biofilm is:","Biofilm क्या है?","A microbial community attached to a surface in a matrix","A single free-floating cell","A viral capsule only","A sterile film","A"],
+["Biofilms can increase microbial resistance to:","Biofilms microorganisms की resistance किसके प्रति बढ़ा सकते हैं?","Antimicrobials and host defenses","Only sunlight","Only oxygen","Only water","A"],
+["Quorum sensing allows bacteria to:","Quorum sensing bacteria को क्या करने देता है?","Coordinate behavior according to population density","Produce red blood cells","Become viruses","Lose all DNA","A"],
+["Which bacterial enzyme breaks down hydrogen peroxide?","Hydrogen peroxide को तोड़ने वाला bacterial enzyme कौन-सा है?","Catalase","Coagulase","Urease","Lipase","A"],
+["The catalase test differentiates many Staphylococci from:","Catalase test कई Staphylococci को किससे differentiate करता है?","Streptococci","Bacilli only","Mycobacteria only","Viruses","A"],
+["The oxidase test detects the presence of:","Oxidase test किस enzyme की उपस्थिति detect करता है?","Cytochrome c oxidase","Catalase","Urease","Coagulase","A"],
+["Indole test detects the ability of bacteria to:","Indole test bacteria की किस क्षमता को detect करता है?","Produce indole from tryptophan","Ferment lactose only","Produce spores","Form capsules","A"],
+["Urease-positive bacteria hydrolyze:","Urease-positive bacteria किस substance को hydrolyze करते हैं?","Urea","Lactose","Glucose only","Starch only","A"],
+["Which organism is classically urease positive?","कौन-सा organism classically urease positive है?","Proteus","Shigella","Salmonella Typhi","E. coli","A"],
+["A major cause of hospital-acquired infections is:","Hospital-acquired infections का प्रमुख कारण क्या हो सकता है?","Multidrug-resistant microorganisms","Only parasites","Only fungi","Only harmless microbiota","A"],
+["MRSA stands for:","MRSA का पूरा नाम क्या है?","Methicillin-resistant Staphylococcus aureus","Multiple-resistant Streptococcus aureus","Methicillin-resistant Salmonella aureus","Multidrug-resistant Staphylococcus albus","A"],
+["VRE stands for:","VRE का पूरा नाम क्या है?","Vancomycin-resistant Enterococci","Viral resistant Escherichia","Vancomycin-related E. coli","Variable resistant Enterobacter","A"],
+["The most effective basic measure for preventing healthcare-associated infections is:","Healthcare-associated infections को रोकने का सबसे प्रभावी basic measure क्या है?","Proper hand hygiene","Routine antibiotics for everyone","Avoiding all vaccines","Using antibiotics without indication","A"],
+["A microorganism that normally lives harmlessly in the body but may cause disease when defenses are weakened is called:","जो microorganism सामान्यतः harmless रहता है लेकिन defenses कमजोर होने पर disease कर सकता है, उसे क्या कहते हैं?","Opportunistic pathogen","Obligate pathogen","Virus","Antibody","A"],
+["An infection acquired in a hospital is called:","Hospital में acquired infection को क्या कहा जाता है?","Healthcare-associated infection","Community immunity","Food intoxication","Vector infection","A"],
+["The term nosocomial infection is traditionally used for:","Nosocomial infection शब्द traditionally किसके लिए प्रयोग होता है?","Hospital-acquired infection","Foodborne infection","Vector-borne infection only","Congenital infection only","A"],
+["Which of the following is an example of a zoonotic disease?","निम्न में से कौन-सा zoonotic disease का उदाहरण है?","Rabies","Cholera","Tetanus","Typhoid","A"],
+["A disease transmitted from animals to humans is called:","Animals से humans में फैलने वाली disease को क्या कहते हैं?","Zoonosis","Autoimmunity","Sporulation","Fermentation","A"],
+["Which organism causes Q fever?","Q fever किस organism के कारण होता है?","Coxiella burnetii","Borrelia burgdorferi","Bordetella pertussis","Brucella melitensis","A"],
+["Which bacterium is associated with food poisoning from reheated rice?","Reheated rice से होने वाली food poisoning से कौन-सा bacterium जुड़ा है?","Bacillus cereus","Clostridium tetani","Mycobacterium tuberculosis","Neisseria meningitidis","A"],
+["Clostridium perfringens is associated with:","Clostridium perfringens किससे जुड़ा है?","Food poisoning and gas gangrene","Tuberculosis","Cholera","Syphilis","A"],
+["Which organism causes gas gangrene?","Gas gangrene किसके कारण हो सकती है?","Clostridium perfringens","Vibrio cholerae","Salmonella Typhi","Neisseria gonorrhoeae","A"],
+["Which bacterium is associated with pseudomembranous colitis after antibiotic use?","Antibiotic use के बाद pseudomembranous colitis से कौन-सा bacterium जुड़ा है?","Clostridioides difficile","E. coli","Vibrio cholerae","Bacillus anthracis","A"],
+["The major diagnostic method for many bacterial infections is:","कई bacterial infections के लिए प्रमुख diagnostic method क्या है?","Culture and identification","Blood pressure measurement","ECG only","X-ray only","A"],
+["A colony on solid agar generally develops from:","Solid agar पर एक colony सामान्यतः किससे विकसित होती है?","A viable microbial cell or clump","A virus particle only","A red blood cell","A chemical molecule","A"],
+["The term CFU means:","CFU का अर्थ क्या है?","Colony-forming unit","Cell-free unit","Culture filtration unit","Colony-fixing unit","A"],
+["The standard plate count is used to estimate:","Standard plate count का उपयोग किसका अनुमान लगाने के लिए होता है?","Viable microorganisms","Total viruses only","Blood cells","Protein concentration only","A"],
+["Which medium is commonly used for fungal culture?","Fungal culture के लिए कौन-सा medium सामान्यतः प्रयोग होता है?","Sabouraud dextrose agar","MacConkey agar","Lowenstein-Jensen only","Nutrient broth only","A"],
+["Lowenstein-Jensen medium is commonly used for:","Lowenstein-Jensen medium का उपयोग सामान्यतः किसके लिए होता है?","Mycobacterium tuberculosis","Candida albicans","E. coli","Staphylococcus aureus","A"],
+["The causative organism of diphtheria is usually identified by its characteristic:","Diphtheria के causative organism की पहचान में कौन-सी विशेषता उपयोगी है?","Club-shaped Gram-positive rods","Gram-negative cocci in pairs","Spiral bacteria","Acid-fast rods only","A"],
+["Which organism is associated with pseudomembrane formation in the throat?","Throat में pseudomembrane formation से कौन-सा organism जुड़ा है?","Corynebacterium diphtheriae","Vibrio cholerae","Salmonella Typhi","Clostridium tetani","A"],
+["The best example of an obligate intracellular bacterium is:","Obligate intracellular bacterium का उदाहरण कौन-सा है?","Chlamydia","Bacillus","Staphylococcus","Streptococcus","A"],
+["Chlamydia trachomatis commonly causes:","Chlamydia trachomatis सामान्यतः क्या cause करता है?","Sexually transmitted infections and trachoma","Tuberculosis","Cholera","Tetanus","A"],
+["Which organism causes trachoma?","Trachoma किस organism के कारण होता है?","Chlamydia trachomatis","Treponema pallidum","Neisseria gonorrhoeae","Mycobacterium leprae","A"],
+["A spirochete has a:","Spirochete की विशेषता क्या है?","Spiral-shaped body","Coccus shape","Rod shape only","Square shape","A"],
+["Treponema pallidum is a:","Treponema pallidum क्या है?","Spirochete","Coccus","Bacillus","Vibrio","A"],
+["Which organism causes sexually transmitted syphilis?","Sexually transmitted syphilis किस organism से होता है?","Treponema pallidum","Chlamydia pneumoniae","Neisseria meningitidis","Bacillus cereus","A"],
+["A pathogen that requires a vector for transmission is described as:","जिस pathogen को transmission के लिए vector की आवश्यकता होती है, उसे क्या कहा जाता है?","Vector-borne pathogen","Foodborne pathogen only","Waterborne pathogen only","Airborne pathogen only","A"],
+["Malaria transmission depends on:","Malaria transmission किस पर निर्भर करती है?","Anopheles mosquito","Housefly","Flea only","Louse only","A"],
+["The dormant liver stage of Plasmodium is called:","Plasmodium की dormant liver stage को क्या कहा जाता है?","Hypnozoite","Sporozoite","Gametocyte","Merozoite","A"],
+["Which Plasmodium species is most commonly associated with severe malaria?","Severe malaria से कौन-सी Plasmodium species सबसे अधिक जुड़ी है?","Plasmodium falciparum","Plasmodium malariae","Plasmodium ovale","Plasmodium vivax only","A"],
+["The vector of dengue virus is commonly:","Dengue virus का common vector कौन है?","Aedes mosquito","Anopheles mosquito","Flea","Housefly","A"],
+["Dengue is caused by a:","Dengue किस प्रकार के pathogen के कारण होता है?","Virus","Bacterium","Fungus","Protozoan","A"],
+["Which disease is caused by a flavivirus transmitted by Aedes mosquitoes?","Aedes mosquitoes द्वारा transmitted flavivirus से कौन-सा disease होता है?","Dengue","Typhoid","Tetanus","Cholera","A"],
+["The study of fungi is called:","Fungi के अध्ययन को क्या कहा जाता है?","Mycology","Virology","Bacteriology","Parasitology","A"],
+["The study of viruses is called:","Viruses के अध्ययन को क्या कहा जाता है?","Virology","Mycology","Bacteriology","Immunology","A"],
+["The study of bacteria is called:","Bacteria के अध्ययन को क्या कहा जाता है?","Bacteriology","Mycology","Virology","Entomology","A"],
+["The study of parasites is called:","Parasites के अध्ययन को क्या कहा जाता है?","Parasitology","Bacteriology","Mycology","Virology","A"],
+["The study of host defense against microorganisms is:","Microorganisms के विरुद्ध host defense के अध्ययन को क्या कहते हैं?","Immunology","Mycology","Virology","Taxonomy","A"],
+["The classification and naming of microorganisms is part of:","Microorganisms के classification और naming का अध्ययन किसका भाग है?","Microbial taxonomy","Histology","Physiology only","Anatomy","A"],
+["A virus requires a host cell mainly for:","Virus को host cell मुख्यतः किसके लिए चाहिए?","Replication","Independent respiration","Binary fission","Fermentation","A"],
+["Viruses cannot generally reproduce:","Viruses सामान्यतः कहाँ reproduce नहीं कर सकते?","Independently outside living cells","Inside host cells","In susceptible tissues","Using host machinery","A"],
+["Prions are composed primarily of:","Prions मुख्यतः किससे बने होते हैं?","Abnormally folded protein","DNA","RNA","Bacteria","A"],
+["Viroids consist mainly of:","Viroids मुख्यतः किससे बने होते हैं?","Small circular RNA","Protein only","DNA only","Bacteria","A"],
+["Which infectious agent lacks both DNA and RNA?","किस infectious agent में DNA और RNA दोनों नहीं होते?","Prion","Viroid","Virus","Bacterium","A"],
+["The term incubation period refers to:","Incubation period से क्या तात्पर्य है?","Time between infection and appearance of symptoms","Time needed for sterilization","Time between two vaccines","Time needed for bacterial staining","A"],
+["The period during which an infected person can transmit a pathogen is called:","जिस अवधि में infected person pathogen transmit कर सकता है, उसे क्या कहते हैं?","Communicable period","Lag phase","Incubation only","Sterile period","A"],
+["The ability of a pathogen to invade and multiply in host tissues is associated with:","Host tissues में invade और multiply करने की क्षमता किससे संबंधित है?","Infectivity","Sterility","Pasteurization","Fermentation","A"],
+["A disease constantly present in a particular geographic area is called:","किसी geographic area में लगातार मौजूद disease को क्या कहते हैं?","Endemic","Epidemic","Pandemic","Sporadic","A"],
+["A sudden increase in disease cases above expected levels is called:","Expected level से disease cases में अचानक वृद्धि को क्या कहते हैं?","Epidemic","Endemic","Sporadic","Eradication","A"],
+["A disease spread across countries or continents is called:","Countries या continents में फैली disease को क्या कहते हैं?","Pandemic","Endemic","Sporadic","Local","A"],
+["A disease occurring occasionally and irregularly is described as:","कभी-कभी और irregularly होने वाली disease को क्या कहते हैं?","Sporadic","Endemic","Pandemic","Constant","A"],
+["The elimination of a disease worldwide is called:","Disease को worldwide समाप्त करने को क्या कहा जाता है?","Eradication","Isolation","Quarantine","Sterilization","A"],
+["Separation of infected individuals from healthy people is:","Infected individuals को healthy लोगों से अलग करने को क्या कहते हैं?","Isolation","Quarantine","Immunization","Surveillance","A"],
+["Restriction of people who may have been exposed to an infection is called:","जिन लोगों के infection exposure की संभावना हो, उनके movement restriction को क्या कहते हैं?","Quarantine","Isolation","Sterilization","Pasteurization","A"],
+["The systematic collection and analysis of disease data is:","Disease data का systematic collection और analysis क्या कहलाता है?","Surveillance","Sterilization","Fermentation","Culture","A"],
+["Which antimicrobial targets bacterial folate synthesis?","कौन-सा antimicrobial bacterial folate synthesis को target करता है?","Sulfonamides","Penicillin only","Vancomycin only","Polymyxin only","A"],
+["Vancomycin primarily interferes with:","Vancomycin मुख्यतः किस प्रक्रिया में बाधा डालता है?","Cell wall synthesis","Protein synthesis only","DNA replication only","Folate synthesis","A"],
+["Aminoglycosides primarily inhibit:","Aminoglycosides मुख्यतः किसे inhibit करते हैं?","Protein synthesis","Cell wall synthesis","Folate synthesis","Capsule formation","A"],
+["Macrolides primarily bind to the bacterial:","Macrolides मुख्यतः bacterial किससे bind करते हैं?","50S ribosomal subunit","30S ribosomal subunit","Cell wall","DNA gyrase","A"],
+["Tetracyclines primarily act on the:","Tetracyclines मुख्यतः किस पर कार्य करते हैं?","30S ribosomal subunit","50S ribosomal subunit","Cell membrane only","DNA polymerase only","A"],
+["Fluoroquinolones target bacterial:","Fluoroquinolones bacterial किसे target करते हैं?","DNA gyrase/topoisomerase","Peptidoglycan only","50S ribosome only","Capsule","A"],
+["The major target of beta-lactam antibiotics is:","Beta-lactam antibiotics का major target क्या है?","Peptidoglycan cross-linking","RNA synthesis","Capsid formation","Fungal ergosterol","A"],
+["Antifungal drugs may target:","Antifungal drugs किसे target कर सकते हैं?","Ergosterol or its synthesis","Peptidoglycan only","Bacterial flagella","Viral capsid only","A"],
+["Amphotericin B acts mainly by binding to:","Amphotericin B मुख्यतः किससे bind करता है?","Ergosterol","Peptidoglycan","LPS","DNA gyrase","A"],
+["An antiviral drug may inhibit:","Antiviral drug किस process को inhibit कर सकती है?","Viral polymerase or protease","Bacterial peptidoglycan only","Fungal chitin only","Bacterial flagella only","A"],
+["The main purpose of antimicrobial susceptibility testing is to:","Antimicrobial susceptibility testing का मुख्य उद्देश्य क्या है?","Guide effective antimicrobial therapy","Identify blood group","Measure hemoglobin","Detect blood pressure","A"]
+];
+
+const letters=["A","B","C","D"];
+let answered=new Set();
+
+function render(){
+ const q=document.getElementById("quiz");
+ q.innerHTML="";
+ questions.forEach((x,i)=>{
+  const card=document.createElement("section");
+  card.className="card";
+  card.dataset.text=(x[0]+" "+x[1]+" "+x[2]+" "+x[3]+" "+x[4]+" "+x[5]).toLowerCase();
+  card.id="q"+(i+1);
+  let opts="";
+  for(let j=0;j<4;j++){
+    opts+=`<button class="option" data-q="${i}" data-choice="${letters[j]}" onclick="checkAnswer(${i},'${letters[j]}',this)">${letters[j]}. ${x[j+2]}</button>`;
+  }
+  card.innerHTML=`
+    <div class="badge">Question ${i+1}</div>
+    <div class="qtext">${x[0]}</div>
+    <div class="hindi">${x[1]}</div>
+    <div>${opts}</div>
+    <div class="answer" id="ans${i}">Answer: ________</div>
+  `;
+  q.appendChild(card);
+ });
+ buildKey();
+ updateStats();
+}
+function checkAnswer(i,choice,btn){
+ if(answered.has(i))return;
+ answered.add(i);
+ const correct=questions[i][6];
+ const card=document.getElementById("q"+(i+1));
+ card.querySelectorAll(".option").forEach(b=>{
+   b.disabled=true;
+   if(b.dataset.choice===correct)b.classList.add("correct");
+ });
+ if(choice!==correct)btn.classList.add("wrong");
+ const ans=document.getElementById("ans"+i);
+ ans.textContent="Answer: "+correct+". "+questions[i][correct==="A"?2:correct==="B"?3:correct==="C"?4:5];
+ ans.classList.add("show");
+ updateStats();
+}
+function showAll(){
+ questions.forEach((x,i)=>{
+  const ans=document.getElementById("ans"+i);
+  const c=x[6];
+  ans.textContent="Answer: "+c+". "+x[c==="A"?2:c==="B"?3:c==="C"?4:5];
+  ans.classList.add("show");
+ });
+}
+function hideAll(){
+ questions.forEach((x,i)=>{
+  const ans=document.getElementById("ans"+i);
+  if(!answered.has(i))ans.classList.remove("show");
+ });
+}
+function searchQuestions(){
+ const term=document.getElementById("search").value.toLowerCase().trim();
+ let count=0;
+ document.querySelectorAll(".card").forEach(card=>{
+   const match=card.dataset.text.includes(term);
+   card.classList.toggle("hidden",!match);
+   if(match)count++;
+ });
+ document.getElementById("visible").textContent=count;
+}
+function redoQuiz(){
+ answered.clear();
+ document.getElementById("search").value="";
+ document.querySelectorAll(".card").forEach((card,i)=>{
+   card.classList.remove("hidden");
+   card.querySelectorAll(".option").forEach(b=>{
+     b.disabled=false;b.classList.remove("correct","wrong");
+   });
+   document.getElementById("ans"+i).textContent="Answer: ________";
+   document.getElementById("ans"+i).classList.remove("show");
+ });
+ document.getElementById("visible").textContent=110;
+ updateStats();
+ topPage();
+}
+function updateStats(){
+ document.getElementById("answered").textContent=answered.size;
+}
+function buildKey(){
+ const key=document.getElementById("answerKey");
+ key.innerHTML=questions.map((x,i)=>`<div class="keyitem">Q${i+1} → <b>${x[6]}</b></div>`).join("");
+}
+function copyKey(){
+ const text=questions.map((x,i)=>`Q${i+1} → ${x[6]}`).join("\n");
+ navigator.clipboard.writeText(text).then(()=>alert("Answer key copied successfully."));
+}
+function topPage(){window.scrollTo({top:0,behavior:"smooth"})}
+function toggleDark(){
+ document.body.classList.toggle("light");
+ if(document.body.classList.contains("light")){
+   document.documentElement.style.setProperty("--bg","#eaf2f8");
+   document.documentElement.style.setProperty("--bg2","#dce8f2");
+   document.documentElement.style.setProperty("--card","rgba(0,0,0,.07)");
+   document.documentElement.style.setProperty("--text","#101827");
+   document.documentElement.style.setProperty("--muted","#334155");
+ }else{
+   document.documentElement.style.setProperty("--bg","#0b1020");
+   document.documentElement.style.setProperty("--bg2","#121826");
+   document.documentElement.style.setProperty("--card","rgba(255,255,255,.08)");
+   document.documentElement.style.setProperty("--text","#fff");
+   document.documentElement.style.setProperty("--muted","#b9c4d4");
+ }
+}
+render();
+</script></body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Quality Control - 110 MCQs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#0b1020,#121826 55%,#1e293b);color:#fff;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.9);backdrop-filter:blur(15px);border-bottom:1px solid rgba(0,212,255,.25);padding:20px}
+.header-inner{max-width:1100px;margin:auto}
+h1{color:#00d4ff;font-size:30px;margin-bottom:5px}
+.subtitle{color:#b9c5d6;margin-bottom:15px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:white;outline:none}
+button{border:0;border-radius:9px;padding:11px 14px;background:#17243a;color:#fff;border:1px solid #334155;cursor:pointer;transition:.2s}
+button:hover{background:#00d4ff;color:#06101a;transform:translateY(-1px)}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px;color:#dbeafe;font-size:14px}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(0,212,255,.16);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 10px 35px rgba(0,0,0,.25);transition:.25s;animation:fade .35s ease}
+.card:hover{transform:translateY(-2px);border-color:rgba(0,212,255,.45)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;background:#00d4ff;color:#06101a;font-weight:bold;border-radius:20px;padding:7px 12px;margin-bottom:15px}
+.q{font-size:17px;line-height:1.55;margin-bottom:5px}
+.hi{font-size:15px;color:#b9c5d6;margin-bottom:17px;line-height:1.5}
+.option{display:block;width:100%;text-align:left;background:rgba(15,23,42,.72);margin:9px 0;padding:13px;border:1px solid #334155;border-radius:10px;color:#fff}
+.option.correct{background:rgba(0,255,136,.18);border-color:#00ff88;color:#baffd9}
+.option.wrong{background:rgba(255,77,109,.18);border-color:#ff4d6d;color:#ffd1da}
+.answer{margin-top:14px;padding:12px;border-radius:9px;background:rgba(0,212,255,.08);border-left:3px solid #00d4ff;color:#dffaff}
+footer{max-width:1100px;margin:35px auto;padding:25px 15px}
+.key{background:rgba(255,255,255,.07);border:1px solid #334155;border-radius:15px;padding:20px}
+.key h2{color:#00d4ff;margin-bottom:15px}
+.key-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;color:#dbeafe}
+.key-grid span{padding:7px;background:#101a2d;border-radius:7px}
+@media(max-width:600px){
+h1{font-size:23px}.card{padding:16px}.q{font-size:16px}.controls button{flex:1}.stats{font-size:12px}
+}
+.hidden{display:none}
+</style>
+</head>
+<body><header>
+<div class="header-inner">
+<h1>Quality Control</h1>
+<div class="subtitle">110 Exam-Oriented MCQs • Quality Control / गुणवत्ता नियंत्रण</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search questions / प्रश्न खोजें...">
+<button onclick="redo()">✓ Redo</button>
+<button onclick="showAll()">✓ Show All Answers</button>
+<button onclick="hideAll()">✓ Hide All Answers</button>
+<button onclick="toggleDark()">✓ Dark Mode</button>
+<button onclick="topPage()">✓ Back To Top</button>
+</div>
+<div class="stats">
+<span>Total: <b>110</b></span>
+<span>Visible: <b id="visible">110</b></span>
+<span>Answered: <b id="answered">0</b></span>
+<span>Progress: <b id="progress">0%</b></span>
+</div>
+</div>
+</header><main id="quiz"></main><footer>
+<div class="key">
+<h2>FULL ANSWER KEY</h2>
+<div class="key-grid" id="key"></div>
+<br>
+<button onclick="copyKey()">COPY ANSWER KEY</button>
+</div>
+</footer><script>
+const questions=[
+["What is the primary purpose of quality control in a laboratory?","प्रयोगशाला में गुणवत्ता नियंत्रण का मुख्य उद्देश्य क्या है?","A. Increase workload","B. Detect errors and ensure reliable results","C. Reduce documentation","D. Eliminate all testing","B"],
+["Which type of error is usually unpredictable and varies from one measurement to another?","कौन-सी त्रुटि सामान्यतः अनियमित होती है और माप से माप बदलती रहती है?","A. Random error","B. Systematic error","C. Gross error","D. Calibration error","A"],
+["A constant shift in laboratory results is most suggestive of:","प्रयोगशाला परिणामों में लगातार बदलाव किसका संकेत है?","A. Random error","B. Sampling error","C. Systematic error","D. Transcription error","C"],
+["Precision refers to:","Precision का अर्थ क्या है?","A. Closeness to the true value","B. Closeness of repeated results to each other","C. Speed of testing","D. Cost of testing","B"],
+["Accuracy refers to:","Accuracy का अर्थ क्या है?","A. Closeness of a result to the true value","B. Reproducibility only","C. Number of tests performed","D. Size of the sample","A"],
+["Which material is commonly used to monitor analytical performance in internal QC?","Internal QC में analytical performance की निगरानी के लिए किस material का उपयोग होता है?","A. Patient identification card","B. Control material","C. Requisition form","D. Distilled water only","B"],
+["A control sample should generally be:","Control sample सामान्यतः कैसा होना चाहिए?","A. Treated differently from patient samples","B. Tested only once a year","C. Similar to patient samples in the analytical process","D. Used instead of calibration","C"],
+["The term 'bias' refers to:","'Bias' किसे कहते हैं?","A. Random variation","B. A systematic deviation from the true value","C. Instrument warm-up","D. Sample labeling","B"],
+["Which chart is commonly used to monitor QC results over time?","समय के साथ QC results की निगरानी के लिए कौन-सा chart सामान्यतः प्रयोग होता है?","A. Levey-Jennings chart","B. Pie chart","C. Flow chart only","D. Bar code chart","A"],
+["The center line on a Levey-Jennings chart usually represents the:","Levey-Jennings chart की center line सामान्यतः क्या दर्शाती है?","A. Median patient age","B. Mean of control values","C. Maximum value","D. Minimum value","B"],
+["On a Levey-Jennings chart, the lines around the mean commonly represent:","Levey-Jennings chart पर mean के आसपास की lines क्या दर्शाती हैं?","A. Standard deviations","B. Patient ranges","C. Reference laboratories","D. Sample volumes","A"],
+["Westgard rules are primarily used for:","Westgard rules का मुख्य उपयोग किस लिए होता है?","A. Patient registration","B. Interpretation of laboratory QC results","C. Blood collection","D. Inventory counting","B"],
+["The 1-2s rule is generally considered a:","1-2s rule को सामान्यतः क्या माना जाता है?","A. Rejection rule by itself in many applications","B. Mandatory rejection rule always","C. Calibration rule","D. Safety rule","A"],
+["The 1-3s Westgard rule means:","1-3s Westgard rule का क्या अर्थ है?","A. One control exceeds ±1 SD","B. One control exceeds ±3 SD","C. Three controls exceed ±1 SD","D. Three runs are averaged","B"],
+["The 2-2s rule generally indicates:","2-2s rule सामान्यतः क्या दर्शाता है?","A. Two consecutive control results exceed the same ±2 SD limit","B. Two controls are exactly at mean","C. Two patient samples are rejected","D. Two calibrators are used","A"],
+["The R-4s rule is concerned with:","R-4s rule किससे संबंधित है?","A. Range between two control results exceeding 4 SD","B. Four results at the mean","C. Four patient samples","D. Four calibrations","A"],
+["The 4-1s rule generally refers to:","4-1s rule का सामान्य अर्थ क्या है?","A. Four consecutive controls exceeding the same 1 SD side","B. Four controls at zero","C. One control exceeding 4 SD","D. Four calibrators","A"],
+["The 10x rule indicates:","10x rule क्या दर्शाता है?","A. Ten consecutive control results on one side of the mean","B. Ten patient samples rejected","C. Ten calibrations per day","D. Ten SDs from mean","A"],
+["A shift in QC results means:","QC results में shift का क्या अर्थ है?","A. A sudden change to a new level","B. Random scatter around mean","C. Complete absence of error","D. A change in patient age","A"],
+["A trend in QC results is characterized by:","QC results में trend किससे पहचाना जाता है?","A. Gradual movement in one direction","B. Immediate return to mean","C. Results being identical","D. No change over time","A"],
+["Standard deviation measures:","Standard deviation क्या मापता है?","A. Central tendency only","B. Dispersion of observations around the mean","C. Accuracy alone","D. Bias alone","B"],
+["Coefficient of variation is calculated as:","Coefficient of variation की गणना कैसे की जाती है?","A. Mean ÷ SD × 100","B. SD ÷ Mean × 100","C. SD + Mean","D. Mean − SD","B"],
+["A lower coefficient of variation generally indicates:","कम coefficient of variation सामान्यतः क्या दर्शाता है?","A. Greater imprecision","B. Better precision","C. Greater bias","D. More contamination","B"],
+["The mean is calculated by:","Mean की गणना कैसे की जाती है?","A. Sum of observations divided by number of observations","B. Highest value minus lowest value","C. Middle value only","D. SD divided by CV","A"],
+["The median is:","Median क्या है?","A. Most frequent value","B. Middle value when observations are ordered","C. Average of extremes","D. Difference between two values","B"],
+["The mode is:","Mode क्या है?","A. Most frequently occurring value","B. Middle value","C. Arithmetic average","D. Standard deviation","A"],
+["Reference materials are mainly used to:","Reference materials का मुख्य उपयोग क्या है?","A. Establish or assess measurement performance","B. Replace patient samples","C. Label specimens","D. Clean instruments","A"],
+["Calibration is performed to:","Calibration क्यों की जाती है?","A. Relate instrument response to known standards","B. Destroy control materials","C. Increase sample volume","D. Replace QC","A"],
+["Quality assurance is broader than quality control because it:","Quality assurance, quality control से व्यापक क्यों है?","A. Covers the entire quality system","B. Applies only to instruments","C. Means only statistics","D. Excludes preanalytical processes","A"],
+["The three major phases of laboratory testing are:","Laboratory testing के तीन प्रमुख phases कौन-से हैं?","A. Preanalytical, analytical, postanalytical","B. Morning, afternoon, evening","C. Collection, storage, disposal only","D. Screening, diagnosis, treatment","A"],
+["Most laboratory errors occur in which phase?","अधिकांश laboratory errors किस phase में होते हैं?","A. Preanalytical phase","B. Analytical phase only","C. Postanalytical phase only","D. Calibration phase","A"],
+["An incorrectly labeled specimen is an example of:","गलत label वाला specimen किस प्रकार की समस्या है?","A. Preanalytical error","B. Analytical error","C. Postanalytical error","D. Statistical error","A"],
+["Reporting a result to the wrong patient is primarily a:","गलत patient को result report करना मुख्यतः किस प्रकार की error है?","A. Preanalytical error","B. Postanalytical error","C. Calibration error","D. Random error","B"],
+["Hemolysis in a specimen may affect:","Specimen में hemolysis किसे प्रभावित कर सकता है?","A. Certain analytical results","B. Patient identity only","C. Instrument serial number","D. Room temperature only","A"],
+["An acceptable control range should be based on:","Acceptable control range किस आधार पर होना चाहिए?","A. Established laboratory data and statistical criteria","B. Patient's name","C. Instrument color","D. Random guessing","A"],
+["When QC is out of control, the first priority is to:","जब QC out of control हो तो पहली प्राथमिकता क्या होनी चाहिए?","A. Release all patient results","B. Investigate the problem before reporting affected results","C. Delete QC data","D. Change patient values","B"],
+["A control result outside ±3 SD is commonly considered:","±3 SD से बाहर control result सामान्यतः क्या माना जाता है?","A. A significant warning of possible analytical error","B. Always normal","C. A patient result","D. A calibration standard","A"],
+["Internal quality control primarily monitors:","Internal quality control मुख्यतः क्या monitor करता है?","A. Daily analytical performance","B. Hospital finances","C. Patient diet","D. Staff attendance","A"],
+["External quality assessment commonly involves:","External quality assessment में सामान्यतः क्या शामिल होता है?","A. Comparison of laboratory performance with an external program","B. Daily cleaning only","C. Patient registration","D. Internal temperature recording only","A"],
+["Proficiency testing evaluates:","Proficiency testing किसका मूल्यांकन करता है?","A. Laboratory performance using unknown or blinded samples","B. Staff salaries","C. Sample transport vehicles only","D. Laboratory furniture","A"],
+["A major advantage of proficiency testing is:","Proficiency testing का प्रमुख लाभ क्या है?","A. External comparison of performance","B. Elimination of all errors","C. Replacement of calibration","D. Avoidance of documentation","A"],
+["Quality indicators are used to:","Quality indicators का उपयोग किस लिए होता है?","A. Monitor important processes and performance","B. Replace laboratory tests","C. Determine blood group only","D. Calculate patient age","A"],
+["A critical value is a result that:","Critical value क्या होता है?","A. Requires prompt clinical attention","B. Is always analytically wrong","C. Must be discarded","D. Is always within reference range","A"],
+["Documentation in quality management is important because it:","Quality management में documentation क्यों महत्वपूर्ण है?","A. Provides evidence of procedures and actions","B. Increases random error","C. Replaces training","D. Prevents calibration","A"],
+["A Standard Operating Procedure is commonly abbreviated as:","Standard Operating Procedure का सामान्य abbreviation क्या है?","A. SPC","B. SOP","C. SD","D. CV","B"],
+["An SOP should be:","SOP कैसी होनी चाहिए?","A. Current, clear and accessible","B. Secret and outdated","C. Optional for critical procedures","D. Written only after an error","A"],
+["Change control is used to:","Change control का उपयोग किस लिए होता है?","A. Manage and document changes affecting quality","B. Avoid all modifications","C. Replace QC charts","D. Delete old records without review","A"],
+["Corrective action is intended to:","Corrective action का उद्देश्य क्या है?","A. Address the cause of an identified problem","B. Hide an error","C. Increase workload","D. Avoid investigation","A"],
+["Preventive action aims to:","Preventive action का उद्देश्य क्या है?","A. Prevent potential problems from occurring","B. Report incorrect results","C. Repeat every test","D. Remove all controls","A"],
+["Root cause analysis is performed to:","Root cause analysis क्यों किया जाता है?","A. Identify the underlying cause of a problem","B. Assign blame immediately","C. Increase sample volume","D. Replace staff","A"],
+["A nonconformity is:","Nonconformity क्या है?","A. Failure to meet a specified requirement","B. A perfect result","C. A normal control value","D. A reference interval","A"],
+["An audit is primarily conducted to:","Audit मुख्यतः क्यों किया जाता है?","A. Evaluate compliance with defined requirements","B. Increase test requests","C. Change patient results","D. Replace training","A"],
+["Internal audits are performed by:","Internal audit सामान्यतः किसके द्वारा किया जाता है?","A. Personnel within the organization or its designated audit team","B. Patients only","C. Instrument manufacturers only","D. Visitors only","A"],
+["A quality manual generally describes:","Quality manual सामान्यतः क्या describe करता है?","A. The laboratory's quality management system","B. Individual patient histories","C. Only reagent prices","D. Only staff holidays","A"],
+["Personnel competency assessment is used to determine whether staff:","Personnel competency assessment किस बात को निर्धारित करता है?","A. Can perform assigned tasks correctly","B. Have the longest working hours","C. Need no training","D. Can change patient results","A"],
+["Training records should document:","Training records में क्या document होना चाहिए?","A. Relevant training and competency activities","B. Patient diagnosis only","C. Instrument color","D. Personal hobbies","A"],
+["A reagent lot change may require:","Reagent lot change होने पर क्या आवश्यक हो सकता है?","A. Verification of performance before routine use","B. Immediate disposal of all samples","C. No documentation","D. Stopping all laboratory work permanently","A"],
+["Reagent storage conditions should be:","Reagents को किस प्रकार store करना चाहिए?","A. According to manufacturer requirements","B. At any convenient temperature","C. In direct sunlight","D. Without labels","A"],
+["Expired reagents should generally be:","Expired reagents को सामान्यतः क्या करना चाहिए?","A. Used quickly","B. Removed from routine use","C. Mixed with fresh reagents","D. Relabeled with a new date","B"],
+["A lot number helps with:","Lot number किस कार्य में मदद करता है?","A. Traceability","B. Patient diagnosis","C. Microscopy magnification","D. Blood pressure measurement","A"],
+["Traceability means the ability to:","Traceability का अर्थ क्या है?","A. Follow the history or location of an item through records","B. Hide laboratory records","C. Remove all identifiers","D. Avoid documentation","A"],
+["Temperature monitoring in a laboratory is important because:","Laboratory में temperature monitoring क्यों महत्वपूर्ण है?","A. Some reagents and instruments are temperature-sensitive","B. Temperature never affects testing","C. It replaces calibration","D. It is needed only for decoration","A"],
+["A refrigerator temperature log is an example of:","Refrigerator temperature log किसका उदाहरण है?","A. Quality monitoring record","B. Patient report","C. Calibration certificate only","D. Diagnostic result","A"],
+["A pipette should be periodically checked for:","Pipette को समय-समय पर किसके लिए check करना चाहिए?","A. Accuracy and precision","B. Color only","C. Label design","D. Weight of operator","A"],
+["Improper pipetting can cause:","गलत pipetting से क्या हो सकता है?","A. Analytical error","B. Improved accuracy","C. Better traceability","D. Automatic calibration","A"],
+["Instrument maintenance should be:","Instrument maintenance कैसी होनी चाहिए?","A. Planned, documented and performed according to requirements","B. Done only after complete failure","C. Undocumented","D. Performed randomly","A"],
+["Preventive maintenance is performed:","Preventive maintenance कब की जाती है?","A. Before failure occurs, according to a schedule","B. Only after an accident","C. Never","D. Only during audits","A"],
+["A calibration verification checks whether:","Calibration verification क्या check करता है?","A. The calibration remains suitable for the intended measurement range","B. Staff are present","C. Samples are labeled","D. The laboratory is clean","A"],
+["Analytical measurement range refers to:","Analytical measurement range क्या दर्शाता है?","A. Range over which an analytical method can provide acceptable results","B. Number of staff","C. Room dimensions","D. Number of patients","A"],
+["A reference interval is:","Reference interval क्या है?","A. Range of values expected in a defined reference population","B. Instrument error range","C. QC rejection range only","D. Sample storage time","A"],
+["Delta check compares:","Delta check किसकी तुलना करता है?","A. Current patient result with a previous result","B. Two instruments only","C. Two reagents only","D. Two QC charts only","A"],
+["A sudden large change in a patient's result may trigger:","Patient result में अचानक बड़ा बदलाव किसे trigger कर सकता है?","A. Delta check investigation","B. Calibration deletion","C. Reagent disposal always","D. Audit cancellation","A"],
+["A sample rejection criterion should be:","Sample rejection criterion कैसी होनी चाहिए?","A. Defined in laboratory procedures","B. Based on personal preference only","C. Kept secret","D. Changed for every patient","A"],
+["A clotted EDTA blood sample may be unsuitable for:","Clotted EDTA blood sample किस test के लिए unsuitable हो सकता है?","A. CBC","B. Serum sodium only","C. Urine glucose","D. Blood gas only","A"],
+["Quality control materials should be stored:","QC materials को कैसे store करना चाहिए?","A. According to manufacturer instructions","B. In direct sunlight","C. Without temperature control","D. With patient samples randomly","A"],
+["A new analytical method should undergo:","नई analytical method को क्या करना चाहिए?","A. Appropriate verification or validation before routine use","B. Immediate reporting without evaluation","C. No documentation","D. Only visual inspection","A"],
+["Method validation is especially important when:","Method validation विशेष रूप से कब महत्वपूर्ण है?","A. A laboratory introduces a new or modified method requiring validation","B. A patient changes doctors","C. The laboratory opens late","D. A report is printed","A"],
+["Method verification generally confirms that:","Method verification सामान्यतः क्या confirm करती है?","A. An established method performs acceptably in the user's laboratory","B. All methods are identical","C. Patients are healthy","D. Staff need no training","A"],
+["Sensitivity in analytical measurement relates to:","Analytical measurement में sensitivity किससे संबंधित है?","A. Ability to detect small changes or low concentrations, depending on context","B. Ability to store samples","C. Number of reports printed","D. Room temperature","A"],
+["Specificity of an analytical method refers to its ability to:","Analytical method की specificity का अर्थ क्या है?","A. Measure the intended analyte without significant interference","B. Produce results rapidly only","C. Use the largest sample volume","D. Avoid calibration","A"],
+["An interference is a factor that:","Interference क्या है?","A. Alters measurement of the analyte without being the intended target","B. Improves all results","C. Replaces the analyte","D. Defines the reference interval","A"],
+["Carryover occurs when:","Carryover कब होता है?","A. Material from one sample affects a subsequent sample","B. A control is stored correctly","C. A reagent expires","D. An SOP is updated","A"],
+["A blank measurement is commonly used to assess:","Blank measurement का उपयोग सामान्यतः किसके assessment में होता है?","A. Background signal or contamination","B. Patient identity","C. Staff competency","D. Sample collection time only","A"],
+["Linearity describes:","Linearity क्या describe करती है?","A. Ability of a method to produce results proportional to analyte concentration over a defined range","B. Shape of the laboratory building","C. Staff reporting hierarchy","D. Sample transport route","A"],
+["Precision can be assessed by repeated measurements of:","Precision का assessment किससे किया जा सकता है?","A. The same material under defined conditions","B. Different patients only","C. Different laboratories only","D. Expired reagents","A"],
+["Repeatability refers to precision under:","Repeatability किस प्रकार की precision है?","A. Same conditions over a short interval","B. Different laboratories","C. Different methods","D. Different instruments only","A"],
+["Reproducibility generally involves precision under:","Reproducibility में सामान्यतः किस प्रकार की conditions शामिल होती हैं?","A. Changed conditions such as different laboratories or operators","B. Identical conditions only","C. One measurement only","D. No measurements","A"],
+["A control chart primarily helps detect:","Control chart मुख्यतः क्या detect करने में मदद करता है?","A. Changes and patterns in analytical performance","B. Patient symptoms","C. Staff attendance","D. Hospital billing errors","A"],
+["When control results show a gradual upward trend, the laboratory should:","जब control results धीरे-धीरे ऊपर की ओर trend दिखाएँ तो laboratory को क्या करना चाहिए?","A. Investigate the possible cause","B. Ignore it until failure","C. Delete previous results","D. Change patient values","A"],
+["A sudden shift in QC values may be associated with:","QC values में sudden shift किससे associated हो सकता है?","A. Reagent lot change or calibration change","B. Normal patient variation only","C. Staff lunch break","D. Report printing","A"],
+["Random error mainly affects:","Random error मुख्यतः किसे प्रभावित करती है?","A. Precision","B. Systematic bias only","C. Reference population","D. Patient identification","A"],
+["Systematic error mainly affects:","Systematic error मुख्यतः किसे प्रभावित करती है?","A. Accuracy","B. Randomization","C. Sample volume only","D. Room lighting only","A"],
+["If repeated measurements are close together but far from the true value, the method is:","यदि repeated measurements आपस में close हों लेकिन true value से दूर हों, तो method कैसी है?","A. Precise but inaccurate","B. Accurate but imprecise","C. Neither precise nor accurate","D. Perfectly accurate","A"],
+["If repeated measurements vary widely but their average is near the true value, the method is:","यदि repeated measurements बहुत vary करें लेकिन average true value के पास हो, तो method कैसी है?","A. Precise and biased","B. Imprecise but potentially accurate on average","C. Always invalid","D. Perfectly precise","B"],
+["A QC rule violation should generally lead to:","QC rule violation होने पर सामान्यतः क्या करना चाहिए?","A. Investigation according to laboratory policy","B. Automatic release of all results","C. Deletion of QC records","D. Ignoring the control","A"],
+["The purpose of a control limit is to:","Control limit का उद्देश्य क्या है?","A. Define acceptable statistical boundaries for QC performance","B. Define patient diagnosis","C. Replace reference intervals","D. Set staff salaries","A"],
+["A laboratory should establish control ranges using:","Laboratory को control ranges किस आधार पर establish करनी चाहिए?","A. Appropriate statistical evaluation of control material","B. Patient names","C. Instrument brand color","D. Random numbers","A"],
+["Quality control frequency depends on:","Quality control की frequency किस पर depend करती है?","A. Test system, risk, regulations and laboratory policy","B. Patient age only","C. Weather only","D. Staff preference only","A"],
+["If a control result is outside the established range, the laboratory should first:","यदि control result established range से बाहर हो तो laboratory को पहले क्या करना चाहिए?","A. Assess the cause and validity of the run","B. Report all patient results immediately","C. Discard the control chart","D. Change the range without investigation","A"],
+["A good QC program should include:","एक अच्छे QC program में क्या शामिल होना चाहिए?","A. Defined procedures, controls, records and corrective actions","B. Only control samples","C. Only an instrument","D. Only an annual audit","A"],
+["Quality management system aims to:","Quality management system का उद्देश्य क्या है?","A. Consistently provide reliable services and results","B. Increase errors","C. Eliminate documentation","D. Avoid monitoring","A"],
+["Continual improvement means:","Continual improvement का अर्थ क्या है?","A. Ongoing efforts to improve processes and performance","B. Never changing procedures","C. Stopping audits","D. Removing quality indicators","A"],
+["A process map can help identify:","Process map किसकी पहचान करने में मदद कर सकता है?","A. Steps, responsibilities and potential failure points","B. Patient blood group only","C. Instrument color","D. Staff age","A"],
+["A fishbone diagram is also called:","Fishbone diagram को और किस नाम से जाना जाता है?","A. Ishikawa diagram","B. Levey-Jennings diagram","C. Pareto chart","D. Scatter chart","A"],
+["The fishbone diagram is commonly used for:","Fishbone diagram का उपयोग सामान्यतः किस लिए होता है?","A. Root cause analysis","B. Blood grouping","C. Calibration only","D. Patient registration","A"],
+["Pareto analysis is based on the idea that:","Pareto analysis किस विचार पर आधारित है?","A. A small number of causes may account for a large proportion of problems","B. All causes are equally important","C. No cause can be identified","D. Every error is random","A"],
+["A corrective action should be evaluated for:","Corrective action का evaluation किस लिए किया जाना चाहिए?","A. Effectiveness","B. Color","C. Patient age","D. Instrument size","A"],
+["Risk assessment in laboratory quality management helps to:","Laboratory quality management में risk assessment किसमें मदद करता है?","A. Identify and control potential hazards or failures","B. Increase analytical bias","C. Avoid documentation","D. Replace all QC materials","A"],
+["A high-risk process generally requires:","High-risk process को सामान्यतः क्या चाहिए?","A. Greater control and monitoring","B. Less documentation","C. No QC","D. No competency assessment","A"],
+["The best way to reduce preanalytical errors is to:","Preanalytical errors कम करने का सबसे अच्छा तरीका क्या है?","A. Standardize collection, identification, transport and handling","B. Ignore specimen quality","C. Report results faster","D. Remove patient identifiers","A"],
+["A specimen identification system should primarily ensure:","Specimen identification system का मुख्य उद्देश्य क्या होना चाहिए?","A. Correct linkage between specimen and patient","B. Faster billing","C. More reagent use","D. Higher sample volume","A"],
+["Turnaround time is commonly abbreviated as:","Turnaround time का सामान्य abbreviation क्या है?","A. TAT","B. SOP","C. IQC","D. EQA","A"],
+["Monitoring turnaround time can serve as a:","Turnaround time की monitoring किसका कार्य कर सकती है?","A. Quality indicator","B. Calibration standard","C. Control material","D. Reference interval","A"],
+["A corrective action report should include:","Corrective action report में क्या शामिल होना चाहिए?","A. Problem, investigation, action and follow-up","B. Only the patient's name","C. Only the final result","D. No documentation","A"],
+["QC records should be retained according to:","QC records को किसके अनुसार retain करना चाहिए?","A. Applicable regulations and laboratory policy","B. Personal preference","C. Patient request only","D. Instrument color","A"],
+["Confidentiality of laboratory records means:","Laboratory records की confidentiality का क्या अर्थ है?","A. Protecting patient and laboratory information from unauthorized access","B. Destroying all records","C. Sharing reports publicly","D. Removing all documentation","A"],
+["A quality audit finding should be:","Quality audit finding को क्या होना चाहिए?","A. Documented and followed up appropriately","B. Hidden from management","C. Ignored permanently","D. Deleted immediately","A"],
+["The ultimate goal of laboratory quality control is to ensure:","Laboratory quality control का ultimate goal क्या है?","A. Reliable, accurate and clinically useful results","B. Maximum number of tests regardless of quality","C. Minimum documentation","D. Zero workload","A"],
+["Which statement best distinguishes QC from QA?","QC और QA में सबसे सही अंतर कौन-सा है?","A. QC monitors specific processes/results; QA covers the broader quality system","B. QC is broader than QA","C. QA applies only to instruments","D. They are always identical terms","A"],
+["Which control strategy is most useful for detecting both random and systematic analytical errors?","Random और systematic दोनों analytical errors detect करने के लिए कौन-सी strategy सबसे उपयोगी है?","A. Properly designed internal QC with statistical rules and trend monitoring","B. Testing one patient sample","C. Avoiding control charts","D. Using expired controls","A"],
+["When two consecutive control values exceed the same ±2 SD limit, which Westgard rule is commonly violated?","जब दो consecutive control values same ±2 SD limit को exceed करें, कौन-सा Westgard rule violate होता है?","A. 1-2s","B. 2-2s","C. R-4s","D. 10x","B"],
+["Four consecutive control results on the same side beyond 1 SD suggest violation of:","चार consecutive control results एक ही side पर 1 SD से आगे हों तो कौन-सा rule suggest होता है?","A. 4-1s","B. 1-3s","C. R-4s","D. 2-2s","A"],
+["Ten consecutive QC results on one side of the mean represent:","Mean की एक ही side पर ten consecutive QC results किस rule को दर्शाते हैं?","A. 10x rule","B. 1-3s rule","C. R-4s rule","D. 2-2s rule","A"],
+["A control result exceeding +3 SD is an example of:","+3 SD से अधिक control result किसका उदाहरण है?","A. 1-3s rule violation","B. 10x rule","C. 4-1s rule","D. R-4s rule","A"],
+["If two control measurements in the same run differ by more than 4 SD, this suggests:","यदि same run में दो control measurements में 4 SD से अधिक difference हो तो क्या suggest होता है?","A. R-4s rule violation","B. 10x rule","C. 1-2s warning only","D. 4-1s rule","A"],
+["The most appropriate response to an unacceptable QC run is to:","Unacceptable QC run पर सबसे appropriate response क्या है?","A. Withhold affected patient results and investigate","B. Release all results immediately","C. Delete the QC data","D. Change the control limits without review","A"],
+["Which factor can create a systematic shift after reagent replacement?","Reagent replacement के बाद systematic shift किस factor से हो सकता है?","A. Different reagent lot characteristics","B. Patient age","C. Report font","D. Room number","A"],
+["Which measure is most appropriate for comparing imprecision between assays with different means?","Different means वाले assays की imprecision compare करने के लिए कौन-सा measure सबसे appropriate है?","A. Coefficient of variation","B. Median","C. Mode","D. Range only","A"],
+["A laboratory observes increasing QC values over several days. This pattern is best described as:","कई दिनों में QC values लगातार बढ़ रही हों तो यह pattern क्या कहलाता है?","A. Trend","B. Shift","C. Random error only","D. Outlier only","A"],
+["A laboratory observes a sudden jump in QC values followed by stable results at a new level. This is a:","QC values अचानक नए level पर jump करके stable हो जाएँ तो इसे क्या कहते हैं?","A. Shift","B. Trend","C. Random variation only","D. Carryover","A"],
+["Which activity is most directly related to external quality assessment?","External quality assessment से कौन-सी activity सबसे directly related है?","A. Comparing performance with other participating laboratories","B. Checking daily temperature only","C. Writing an SOP","D. Cleaning a pipette","A"],
+["Which document most directly describes how a laboratory test should be performed?","Laboratory test कैसे perform करना है, यह सबसे directly कौन-सा document बताता है?","A. SOP","B. Quality indicator","C. Audit finding","D. QC chart","A"],
+["Which practice improves traceability of reagents?","Reagents की traceability सुधारने के लिए कौन-सी practice useful है?","A. Recording lot number, expiry date and receipt details","B. Removing labels","C. Mixing lots without records","D. Discarding documentation","A"],
+["Which is an example of postanalytical quality control?","Postanalytical quality control का example कौन-सा है?","A. Checking reports before release and ensuring critical values are communicated","B. Correct patient identification during collection","C. Proper centrifugation","D. Reagent preparation","A"],
+["Which is an example of analytical quality control?","Analytical quality control का example कौन-सा है?","A. Running and evaluating control materials with patient testing","B. Correcting a patient's address","C. Scheduling an appointment","D. Collecting consent","A"],
+["Which is an example of preanalytical quality control?","Preanalytical quality control का example कौन-सा है?","A. Correct patient identification and specimen collection","B. Reviewing final reports","C. Evaluating Levey-Jennings charts","D. Performing statistical analysis after testing","A"],
+["A laboratory's quality objectives should ideally be:","Laboratory के quality objectives कैसे होने चाहिए?","A. Measurable and aligned with quality goals","B. Secret and impossible to measure","C. Changed every hour","D. Unrelated to laboratory processes","A"],
+["The effectiveness of a quality system is best demonstrated by:","Quality system की effectiveness सबसे अच्छी तरह किससे demonstrate होती है?","A. Measurable improvement and consistent performance","B. Number of posters on the wall","C. Amount of paperwork alone","D. Number of staff uniforms","A"],
+["Which approach is most appropriate when an instrument produces repeated QC failures?","Instrument repeated QC failures दे तो सबसे appropriate approach क्या है?","A. Stop affected testing and investigate instrument, reagents, calibration and procedure","B. Ignore the failures","C. Change patient results","D. Remove QC from the system","A"],
+["The term 'outlier' refers to:","'Outlier' किसे कहते हैं?","A. An observation markedly different from the others","B. The average value","C. The median value","D. A reference interval","A"],
+["A single outlier should be:","Single outlier के साथ क्या करना चाहिए?","A. Investigated before being automatically excluded","B. Always deleted","C. Always accepted","D. Used as the new mean","A"],
+["The purpose of establishing a QC mean is to:","QC mean establish करने का उद्देश्य क्या है?","A. Provide a central reference for monitoring control performance","B. Determine patient diagnosis","C. Replace calibration","D. Measure room temperature","A"],
+["A QC program should be reviewed periodically to ensure it:","QC program को periodically review क्यों करना चाहिए?","A. Remains appropriate for current methods, risks and requirements","B. Never changes","C. Avoids documentation","D. Removes all controls","A"],
+["Which principle is essential to continuous quality improvement?","Continuous quality improvement के लिए कौन-सा principle essential है?","A. Plan, implement, evaluate and improve","B. Test once and stop","C. Ignore failures","D. Avoid measurement","A"],
+["A laboratory should not report patient results when:","Laboratory को patient results कब report नहीं करने चाहिए?","A. The analytical run is invalid and results may be affected","B. The patient is waiting","C. The report is printed","D. The result is normal","A"],
+["The primary role of QC personnel is to:","QC personnel की primary role क्या है?","A. Monitor quality and initiate appropriate action when performance is unacceptable","B. Diagnose patients independently","C. Change patient identities","D. Avoid documentation","A"],
+["A reliable QC system ultimately supports:","Reliable QC system ultimately किसे support करता है?","A. Patient safety and clinical decision-making","B. Increased analytical error","C. Unnecessary testing","D. Loss of traceability","A"]
+];
+
+const quiz=document.getElementById("quiz");
+const key=document.getElementById("key");
+let answered=new Set();
+
+function render(list=questions){
+quiz.innerHTML="";
+list.forEach((x,i)=>{
+let n=questions.indexOf(x)+1;
+let c=document.createElement("div");
+c.className="card";
+c.dataset.q=n;
+c.innerHTML=`<div class="badge">Question ${n}</div>
+<div class="q">${x[0]}</div>
+<div class="hi">${x[1]}</div>
+<div class="options">
+<button class="option" onclick="check(this,${n},'A')">${x[2]}</button>
+<button class="option" onclick="check(this,${n},'B')">${x[3]}</button>
+<button class="option" onclick="check(this,${n},'C')">${x[4]}</button>
+<button class="option" onclick="check(this,${n},'D')">${x[5]}</button>
+</div>
+<div class="answer" id="ans${n}">Answer: __________</div>`;
+quiz.appendChild(c);
+});
+document.getElementById("visible").textContent=list.length;
+}
+
+function check(btn,n,opt){
+if(answered.has(n))return;
+answered.add(n);
+let q=questions[n-1], card=btn.closest(".card");
+let buttons=[...card.querySelectorAll(".option")];
+buttons.forEach(b=>{
+let letter=b.textContent.trim().charAt(0);
+if(letter===q[6])b.classList.add("correct");
+});
+if(opt!==q[6])btn.classList.add("wrong");
+document.getElementById("ans"+n).innerHTML=`Answer: <b>${q[6]}. ${q[2+["A","B","C","D"].indexOf(q[6])].replace(/^[A-D]\.\s*/,"")}</b>`;
+updateStats();
+}
+
+function updateStats(){
+document.getElementById("answered").textContent=answered.size;
+document.getElementById("progress").textContent=Math.round(answered.size/questions.length*100)+"%";
+}
+
+function showAll(){
+document.querySelectorAll(".answer").forEach((a,i)=>{
+let q=questions[i];
+let idx=["A","B","C","D"].indexOf(q[6]);
+a.innerHTML=`Answer: <b>${q[6]}. ${q[2+idx].replace(/^[A-D]\.\s*/,"")}</b>`;
+a.dataset.shown="1";
+});
+}
+function hideAll(){
+document.querySelectorAll(".answer").forEach((a,i)=>{
+if(!answered.has(i+1))a.innerHTML="Answer: __________";
+});
+}
+function redo(){
+answered.clear();
+render();
+updateStats();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function topPage(){window.scrollTo({top:0,behavior:"smooth"})}
+function toggleDark(){
+document.body.classList.toggle("light");
+if(document.body.classList.contains("light")){
+document.body.style.background="#e8eef7";
+document.body.style.color="#101827";
+}else{
+document.body.style.background="linear-gradient(135deg,#0b1020,#121826 55%,#1e293b)";
+document.body.style.color="#fff";
+}
+}
+document.getElementById("search").addEventListener("input",function(){
+let s=this.value.toLowerCase();
+render(questions.filter(q=>q.join(" ").toLowerCase().includes(s)));
+answered.clear();
+updateStats();
+});
+
+questions.forEach((q,i)=>{
+let s=document.createElement("span");
+s.textContent=`Q${i+1} → ${q[6]}`;
+key.appendChild(s);
+});
+
+function copyKey(){
+let text=questions.map((q,i)=>`Q${i+1} → ${q[6]}`).join("\n");
+navigator.clipboard.writeText(text).then(()=>alert("Answer key copied successfully."));
+}
+render();
+</script></body>
+</html>
