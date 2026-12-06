@@ -80,7 +80,9 @@ button {
 <h2>Medical Quiz Package</h2>
 <p>Practice • Learn • Improve</p>
 </header>
-
+<p id="status" style="text-align:center;color:#123b67;padding:10px;">
+Checking login...
+</p>
 <div id="loginBox">
 <h3>Login to Continue</h3>
 
@@ -148,6 +150,7 @@ const db = getFirestore(app);
 const loginBox = document.getElementById("loginBox");
 const subjectsBox = document.getElementById("subjectsBox");
 const message = document.getElementById("message");
+const status = document.getElementById("status");
 const userInfo = document.getElementById("userInfo");
 const loginBtn = document.getElementById("loginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
@@ -157,6 +160,9 @@ async function checkUser(user) {
   loginBox.style.display = "none";
   subjectsBox.style.display = "none";
   logoutBtn.style.display = "none";
+
+  status.style.display = "block";
+  status.textContent = "Checking user in database...";
 
   try {
 
@@ -169,7 +175,7 @@ async function checkUser(user) {
 
     if (result.empty) {
       await signOut(auth);
-      message.textContent = "User record not found.";
+      status.textContent = "User record not found.";
       loginBox.style.display = "block";
       return;
     }
@@ -178,7 +184,7 @@ async function checkUser(user) {
 
     if (userData.active !== true) {
       await signOut(auth);
-      message.textContent = "Your account is inactive.";
+      status.textContent = "Account inactive.";
       loginBox.style.display = "block";
       return;
     }
@@ -186,7 +192,7 @@ async function checkUser(user) {
     if (userData.role !== "admin" &&
         userData.role !== "user") {
       await signOut(auth);
-      message.textContent = "Invalid user role.";
+      status.textContent = "Invalid user role.";
       loginBox.style.display = "block";
       return;
     }
@@ -194,64 +200,19 @@ async function checkUser(user) {
     userInfo.textContent =
       userData.role.toUpperCase() + " LOGIN: " + user.email;
 
+    status.style.display = "none";
     subjectsBox.style.display = "block";
     logoutBtn.style.display = "block";
 
   } catch (error) {
 
-    message.textContent = "Database Error: " + error.message;
+    status.textContent = "Database Error: " + error.message;
+
     await signOut(auth);
     loginBox.style.display = "block";
 
   }
 }
-
-loginBtn.addEventListener("click", async () => {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  message.textContent = "";
-
-  if (!email || !password) {
-    message.textContent = "Enter email and password.";
-    return;
-  }
-
-  loginBtn.disabled = true;
-  loginBtn.textContent = "Please wait...";
-
-  try {
-
-    await signInWithEmailAndPassword(auth, email, password);
-
-  } catch (error) {
-
-    message.textContent = "Login Error: " + error.message;
-
-  } finally {
-
-    loginBtn.disabled = false;
-    loginBtn.textContent = "Login";
-
-  }
-});
-
-onAuthStateChanged(auth, async (user) => {
-
-  if (user) {
-    await checkUser(user);
-  } else {
-    loginBox.style.display = "block";
-    subjectsBox.style.display = "none";
-    logoutBtn.style.display = "none";
-  }
-
-});
-
-logoutBtn.addEventListener("click", async () => {
-  await signOut(auth);
-});
 
 </script>
 
